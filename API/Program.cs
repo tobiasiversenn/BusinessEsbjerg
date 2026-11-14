@@ -1,4 +1,5 @@
 ﻿ 
+using API.Security;
 using Infrastructure;
 using Infrastructure.BE;
 using Infrastructure.Database;
@@ -32,6 +33,7 @@ builder.Services.AddControllers();
 
 
 builder.Services.AddScoped<MyDatabaseConnection>();
+builder.Services.AddScoped<IPasswordHasher, Argon2PasswordHasher>();
 
 builder.WebHost.UseUrls("http://localhost:5000");
 
@@ -135,6 +137,7 @@ using (var scope = app.Services.CreateScope())
 
 app.UseCors("AllowFrontend");
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.UseOpenApi();
