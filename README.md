@@ -2,7 +2,9 @@
 The system contains 3 roles which are Employee, accountant and admin. When an Employee logs in, they can only access employee related things. When an Admin logs in they can only access admin related things. And when an accountant logs in they can only access things related to the accountant role. 
 When logging in, if the credentials are incorrect and do not match an account from the system, they will not be logged in to anything. If the login is from an account from Employee, Accountant or Admin they will be signed the role they log in as and they will also get a token. This will be stored in the browsers sessionStorage.
 The system is protected so if you are in the /loginpage and you try to change the url to /adminpage, then it will not work since you need the admin role to access /adminpage. 
-
+The program also contains security policies in the controller endpoints. For example, the admin controller contains this line of code: 
+[Authorize(Roles = "Admin")]
+This does so only an Admin can use these HTTP-requests in the admin controller. Same thing is done in the employee controller and accountant controller queries but just different roles used in there for the protected controller endpoints
 Summarize the current state of the project (what works, known bugs, etc)
 
 
