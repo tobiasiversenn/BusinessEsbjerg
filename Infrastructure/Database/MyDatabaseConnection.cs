@@ -9,8 +9,10 @@ namespace Infrastructure.Database;
 
 public class MyDatabaseConnection(DataOptions<MyDatabaseConnection> dataopts) : DataConnection(dataopts.Options)
 {
-    public ITable<User> Users() => this.GetTable<User>();
+    public ITable<Employee> Employees() => this.GetTable<Employee>();
     public ITable<Admin> Admins() => this.GetTable<Admin>();
+    public ITable<Accountant> Accountants() => this.GetTable<Accountant>();
+
     public ITable<HolidayRequest> HolidayRequests() => this.GetTable<HolidayRequest>();
 
 }

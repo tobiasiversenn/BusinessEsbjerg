@@ -10,7 +10,31 @@
  * ---------------------------------------------------------------
  */
 
-export interface User {
+export interface Admin {
+  id?: string;
+  name?: string;
+  passwordHash?: string;
+  email?: string;
+}
+
+export interface LoginResponse {
+  token?: string;
+  role?: string;
+}
+
+export interface LoginRequest {
+  username?: string;
+  password?: string;
+}
+
+export interface Accountant {
+  id?: string;
+  name?: string;
+  passwordHash?: string;
+  email?: string;
+}
+
+export interface Employee {
   id?: string;
   name?: string;
   passwordHash?: string;
@@ -32,52 +56,7 @@ export interface HolidayRequest {
   status?: string;
   /** @format date-time */
   createdAtUtc?: string;
-  user?: User;
-}
-
-export interface Admin {
-  id?: string;
-  name?: string;
-  passwordHash?: string;
-  email?: string;
-}
-
-export interface UserQueriesPostUserParams {
-  Id?: string;
-  Name?: string;
-  PasswordHash?: string;
-  Email?: string;
-}
-
-export interface UserQueriesDeleteUserParams {
-  userId?: string;
-}
-
-export interface UserQueriesEditUserParams {
-  userId?: string;
-  newUsername?: string;
-  newPassword?: string;
-}
-
-export interface UserQueriesCreateHolidayRequestParams {
-  Id?: string;
-  UserId?: string;
-  /** @format date-time */
-  StartDate?: string;
-  /** @format date-time */
-  EndDate?: string;
-  HolidayAccount?: string;
-  /** @format int32 */
-  RequestedDays?: number;
-  /** @format decimal */
-  RequestedHours?: number;
-  Status?: string;
-  /** @format date-time */
-  CreatedAtUtc?: string;
-  "User.Id"?: string;
-  "User.Name"?: string;
-  "User.PasswordHash"?: string;
-  "User.Email"?: string;
+  employee?: Employee;
 }
 
 export interface AdminQueriesPostAdminParams {
@@ -95,6 +74,61 @@ export interface AdminQueriesEditAdminParams {
   adminId?: string;
   newUsername?: string;
   newPassword?: string;
+}
+
+export interface AccountantQueriesPostAccountantParams {
+  Id?: string;
+  Name?: string;
+  PasswordHash?: string;
+  Email?: string;
+}
+
+export interface AccountantQueriesDeleteAccountantParams {
+  accountantId?: string;
+}
+
+export interface AccountantQueriesEditAccountantParams {
+  accountantId?: string;
+  newUsername?: string;
+  newPassword?: string;
+}
+
+export interface EmployeeQueriesPostEmployeeParams {
+  Id?: string;
+  Name?: string;
+  PasswordHash?: string;
+  Email?: string;
+}
+
+export interface EmployeeQueriesDeleteEmployeeParams {
+  employeeId?: string;
+}
+
+export interface EmployeeQueriesEditEmployeeParams {
+  employeeId?: string;
+  newUsername?: string;
+  newPassword?: string;
+}
+
+export interface HolidayRequestQueriesCreateHolidayRequestParams {
+  Id?: string;
+  UserId?: string;
+  /** @format date-time */
+  StartDate?: string;
+  /** @format date-time */
+  EndDate?: string;
+  HolidayAccount?: string;
+  /** @format int32 */
+  RequestedDays?: number;
+  /** @format decimal */
+  RequestedHours?: number;
+  Status?: string;
+  /** @format date-time */
+  CreatedAtUtc?: string;
+  "Employee.Id"?: string;
+  "Employee.Name"?: string;
+  "Employee.PasswordHash"?: string;
+  "Employee.Email"?: string;
 }
 
 export type QueryParamsType = Record<string | number, any>;
@@ -360,114 +394,6 @@ export class HttpClient<SecurityDataType = unknown> {
 export class Api<
   SecurityDataType extends unknown,
 > extends HttpClient<SecurityDataType> {
-  getAllUsers = {
-    /**
-     * No description
-     *
-     * @tags UserQueries
-     * @name UserQueriesGetAllUsers
-     * @request GET:/GetAllUsers
-     */
-    userQueriesGetAllUsers: (params: RequestParams = {}) =>
-      this.request<User[], any>({
-        path: `/GetAllUsers`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-  };
-  postUser = {
-    /**
-     * No description
-     *
-     * @tags UserQueries
-     * @name UserQueriesPostUser
-     * @request POST:/PostUser
-     */
-    userQueriesPostUser: (
-      query: UserQueriesPostUserParams = {},
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/PostUser`,
-        method: "POST",
-        query: query,
-        ...params,
-      }),
-  };
-  deleteUser = {
-    /**
-     * No description
-     *
-     * @tags UserQueries
-     * @name UserQueriesDeleteUser
-     * @request DELETE:/DeleteUser
-     */
-    userQueriesDeleteUser: (
-      query: UserQueriesDeleteUserParams = {},
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/DeleteUser`,
-        method: "DELETE",
-        query: query,
-        ...params,
-      }),
-  };
-  editUser = {
-    /**
-     * No description
-     *
-     * @tags UserQueries
-     * @name UserQueriesEditUser
-     * @request PUT:/EditUser
-     */
-    userQueriesEditUser: (
-      query: UserQueriesEditUserParams = {},
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/EditUser`,
-        method: "PUT",
-        query: query,
-        ...params,
-      }),
-  };
-  createHolidayRequest = {
-    /**
-     * No description
-     *
-     * @tags UserQueries
-     * @name UserQueriesCreateHolidayRequest
-     * @request POST:/CreateHolidayRequest
-     */
-    userQueriesCreateHolidayRequest: (
-      query: UserQueriesCreateHolidayRequestParams = {},
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/CreateHolidayRequest`,
-        method: "POST",
-        query: query,
-        ...params,
-      }),
-  };
-  getHolidayRequests = {
-    /**
-     * No description
-     *
-     * @tags UserQueries
-     * @name UserQueriesGetHolidayRequests
-     * @request GET:/GetHolidayRequests
-     */
-    userQueriesGetHolidayRequests: (params: RequestParams = {}) =>
-      this.request<HolidayRequest[], any>({
-        path: `/GetHolidayRequests`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-  };
   getAllAdmins = {
     /**
      * No description
@@ -541,6 +467,223 @@ export class Api<
         ...params,
       }),
   };
+  login = {
+    /**
+     * No description
+     *
+     * @tags Login
+     * @name LoginLogin
+     * @request POST:/Login
+     */
+    loginLogin: (data: LoginRequest, params: RequestParams = {}) =>
+      this.request<LoginResponse, any>({
+        path: `/Login`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  getAllAccountants = {
+    /**
+     * No description
+     *
+     * @tags AccountantQueries
+     * @name AccountantQueriesGetAllAccountants
+     * @request GET:/GetAllAccountants
+     */
+    accountantQueriesGetAllAccountants: (params: RequestParams = {}) =>
+      this.request<Accountant[], any>({
+        path: `/GetAllAccountants`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postAccountant = {
+    /**
+     * No description
+     *
+     * @tags AccountantQueries
+     * @name AccountantQueriesPostAccountant
+     * @request POST:/PostAccountant
+     */
+    accountantQueriesPostAccountant: (
+      query: AccountantQueriesPostAccountantParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostAccountant`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  deleteAccountant = {
+    /**
+     * No description
+     *
+     * @tags AccountantQueries
+     * @name AccountantQueriesDeleteAccountant
+     * @request DELETE:/DeleteAccountant
+     */
+    accountantQueriesDeleteAccountant: (
+      query: AccountantQueriesDeleteAccountantParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/DeleteAccountant`,
+        method: "DELETE",
+        query: query,
+        ...params,
+      }),
+  };
+  editAccountant = {
+    /**
+     * No description
+     *
+     * @tags AccountantQueries
+     * @name AccountantQueriesEditAccountant
+     * @request PUT:/EditAccountant
+     */
+    accountantQueriesEditAccountant: (
+      query: AccountantQueriesEditAccountantParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/EditAccountant`,
+        method: "PUT",
+        query: query,
+        ...params,
+      }),
+  };
+  getAllEmployees = {
+    /**
+     * No description
+     *
+     * @tags EmployeeQueries
+     * @name EmployeeQueriesGetAllEmployees
+     * @request GET:/GetAllEmployees
+     */
+    employeeQueriesGetAllEmployees: (params: RequestParams = {}) =>
+      this.request<Employee[], any>({
+        path: `/GetAllEmployees`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postEmployee = {
+    /**
+     * No description
+     *
+     * @tags EmployeeQueries
+     * @name EmployeeQueriesPostEmployee
+     * @request POST:/PostEmployee
+     */
+    employeeQueriesPostEmployee: (
+      query: EmployeeQueriesPostEmployeeParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostEmployee`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  deleteEmployee = {
+    /**
+     * No description
+     *
+     * @tags EmployeeQueries
+     * @name EmployeeQueriesDeleteEmployee
+     * @request DELETE:/DeleteEmployee
+     */
+    employeeQueriesDeleteEmployee: (
+      query: EmployeeQueriesDeleteEmployeeParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/DeleteEmployee`,
+        method: "DELETE",
+        query: query,
+        ...params,
+      }),
+  };
+  editEmployee = {
+    /**
+     * No description
+     *
+     * @tags EmployeeQueries
+     * @name EmployeeQueriesEditEmployee
+     * @request PUT:/EditEmployee
+     */
+    employeeQueriesEditEmployee: (
+      query: EmployeeQueriesEditEmployeeParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/EditEmployee`,
+        method: "PUT",
+        query: query,
+        ...params,
+      }),
+  };
+  createHolidayRequest = {
+    /**
+     * No description
+     *
+     * @tags HolidayRequestQueries
+     * @name HolidayRequestQueriesCreateHolidayRequest
+     * @request POST:/CreateHolidayRequest
+     */
+    holidayRequestQueriesCreateHolidayRequest: (
+      query: HolidayRequestQueriesCreateHolidayRequestParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/CreateHolidayRequest`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  getHolidayRequests = {
+    /**
+     * No description
+     *
+     * @tags HolidayRequestQueries
+     * @name HolidayRequestQueriesGetHolidayRequests
+     * @request GET:/GetHolidayRequests
+     */
+    holidayRequestQueriesGetHolidayRequests: (params: RequestParams = {}) =>
+      this.request<HolidayRequest[], any>({
+        path: `/GetHolidayRequests`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
 }
 
-export const api = new Api()
+export const api = new Api({
+  baseApiParams: {
+    secure: true,
+  },
+
+  securityWorker: () => {
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      return {};
+    }
+
+    return {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+  },
+});

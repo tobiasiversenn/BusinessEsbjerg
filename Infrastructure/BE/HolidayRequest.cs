@@ -37,6 +37,6 @@ public class HolidayRequest
     [Column]
     public DateTime CreatedAtUtc { get; set; }
     
-    [Association(ThisKey = nameof(UserId), OtherKey = nameof(BE.User.Id), CanBeNull = false)]
-    public User User { get; set; } = null!;
+    [Association(ThisKey = nameof(UserId), OtherKey = nameof(BE.Employee.Id), CanBeNull = false)]
+    public Employee Employee { get; set; } = null!;
 }

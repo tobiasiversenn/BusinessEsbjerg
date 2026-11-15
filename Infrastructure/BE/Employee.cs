@@ -3,10 +3,10 @@ using DataType = LinqToDB.DataType;
 
 namespace Infrastructure.BE;
 
-[Table("Users")]
+[Table("Employees")]
 
 
-public class User
+public class Employee
 {
     [PrimaryKey] public string Id { get; set; }
     [Column] public string Name { get; set; }

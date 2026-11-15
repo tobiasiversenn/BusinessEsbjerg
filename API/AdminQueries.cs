@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API;
 
-
+[Authorize(Roles = "Admin")]
 public class AdminQueries (MyDatabaseConnection db, IPasswordHasher passwordHasher) : ControllerBase
 {
     [HttpGet(nameof(GetAllAdmins))]

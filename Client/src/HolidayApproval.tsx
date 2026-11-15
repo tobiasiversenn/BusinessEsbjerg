@@ -8,7 +8,7 @@ export function HolidayApproval() {
     const [holidayRequests, setHolidayRequests] = useState<HolidayRequest[]>([])
 
     useEffect(() => {
-        api.getHolidayRequests.userQueriesGetHolidayRequests()
+        api.getHolidayRequests.employeeQueriesGetHolidayRequests()
             .then((r: HolidayRequest[]) => {
                 setHolidayRequests(r);
             })
@@ -49,7 +49,7 @@ export function HolidayApproval() {
 
                         <tbody>
                         <tr>
-                            <td className="UsersTableDesignTh">{h.user?.name}</td>
+                            <td className="UsersTableDesignTh">{h.employee?.name}</td>
                             <td className="UsersTableDesignTh">{h.startDate} - {h.endDate}</td>
                             <td className="UsersTableDesignTh">{h.requestedDays}</td>
                             <td className="UsersTableDesignTh">{h.startDate}</td>

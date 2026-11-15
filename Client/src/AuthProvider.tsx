@@ -1,8 +1,9 @@
 
 import { createContext, useContext, useState } from "react";
-import type { LoginRequest } from "./LoginRequest.ts";
-import type { LoginResponse } from "./LoginResponse.ts";
+
 import type { ReactNode } from "react";
+import type {LoginRequest, LoginResponse} from "@/api/Api.ts";
+
 
 export interface AuthContextType {
     token: string | null;
@@ -53,6 +54,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         const data: LoginResponse = await response.json();
+        if (!data.token || !data.role) {
+            throw new Error("Login response is missing token or role");
+        }
+        console.log("Backend response:", data);
+        console.log("Token:", data.token);
+        console.log("Role:", data.role);
 
         sessionStorage.setItem("token", data.token);
         sessionStorage.setItem("role", data.role);

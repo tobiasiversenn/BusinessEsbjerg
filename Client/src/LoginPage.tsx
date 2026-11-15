@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
-import type {LoginRequest} from "../LoginRequest.ts";
-import {useAuth} from "../AuthProvider.tsx"
+import type {LoginRequest} from "@/api/Api.ts";
+import {useAuth} from "@/AuthProvider.tsx";
 
 export function LoginPage(){
 
@@ -21,8 +21,11 @@ export function LoginPage(){
         try {
             const role = await login(credentials);
 
-            if (role === "User") {
-                navigate("/userpage");
+            if (role === "Employee") {
+                navigate("/employeepage");
+            }
+            else if (role === "Accountant"){
+                navigate("/accountantpage");
             }
             else if (role === "Admin") {
                 navigate("/adminpage");

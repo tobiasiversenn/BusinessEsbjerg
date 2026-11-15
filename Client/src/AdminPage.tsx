@@ -1,31 +1,34 @@
 import {useEffect, useState} from "react";
-import { api } from "@/api/Api.ts"
-import type {Admin, User} from "@/api/Api.ts";
+import {api} from "@/api/Api.ts"
+import type {Admin, Employee, Accountant} from "@/api/Api.ts";
 import "./index.css";
 
 export function AdminPage(){
-    const [user, setUsers] = useState<User[]>([])
+    const [employee, setEmployees] = useState<Employee[]>([])
     const [admin, setAdmins] = useState<Admin[]>([])
+    const [accountant, setAccountants] = useState<Accountant[]>([])
 
 
-    const [createNewUserForm, setCreateNewUserForm] = useState(false);
+    const [createNewEmployeeForm, setCreateNewEmployeeForm] = useState(false);
     const [createNewAdminForm, setCreateNewAdminForm] = useState(false);
+    const [createNewAccountantForm, setCreateNewAccountantForm] = useState(false);
 
     const [usernameToCreate, setUsernameToCreate] = useState("");
     const [passwordToCreate, setPasswordToCreate] = useState("");
 
 
-    const [editUserForm, setEditUserForm] = useState(false);
+    const [editEmployeeForm, setEditEmployeeForm] = useState(false);
     const [editAdminForm, setEditAdminForm] = useState(false);
+    const [editAccountantForm, setEditAccountantForm] = useState(false);
 
     const [editedUsername, setEditedUsername] = useState("");
     const [editedPassword, setEditedPassword] = useState("");
     const [IdOfUserToEdit, setIdOfUserToEdit] =  useState<string | undefined>(undefined)
 
     useEffect(() => {
-        api.getAllUsers.userQueriesGetAllUsers()
-            .then((r: User[]) => {
-                setUsers(r);
+        api.getAllEmployees.employeeQueriesGetAllEmployees()
+            .then((r: Employee[]) => {
+                setEmployees(r);
             })
 
     }, []);
@@ -42,21 +45,29 @@ export function AdminPage(){
     }, []);
 
 
-    const handleRegisterUser = () => {
-        api.postUser.userQueriesPostUser({
+    useEffect(() => {
+        api.getAllAccountants.accountantQueriesGetAllAccountants()
+            .then((r: Accountant[]) => {
+                setAccountants(r);
+            })
+
+    }, []);
+
+    const handleRegisterEmployee = () => {
+        api.postEmployee.employeeQueriesPostEmployee({
             Name: usernameToCreate,
             PasswordHash: passwordToCreate,
             Email: "implementlater"
         })
             .then(() => {
-                return api.getAllUsers.userQueriesGetAllUsers()
+                return api.getAllEmployees.employeeQueriesGetAllEmployees()
 
 
             })
             .then(r => {
-                setUsers(r);
+                setEmployees(r);
             })
-        setCreateNewUserForm(false);
+        setCreateNewEmployeeForm(false);
         setUsernameToCreate("");
         setPasswordToCreate("");
 
@@ -83,22 +94,42 @@ export function AdminPage(){
     }
 
 
-
-    const handleEditUser = () => {
-        api.editUser.userQueriesEditUser({
-            userId: IdOfUserToEdit,
-            newUsername: editedUsername,
-            newPassword: editedPassword,
+    const handleRegisterAccountant = () => {
+        api.postAccountant.accountantQueriesPostAccountant({
+            Name: usernameToCreate,
+            PasswordHash: passwordToCreate,
+            Email: "implementlater"
         })
             .then(() => {
-                return api.getAllUsers.userQueriesGetAllUsers()
+                return api.getAllAccountants.accountantQueriesGetAllAccountants()
 
 
             })
             .then(r => {
-                setUsers(r);
+                setAccountants(r);
             })
-        setEditUserForm(false);
+        setCreateNewAccountantForm(false);
+        setUsernameToCreate("");
+        setPasswordToCreate("");
+    }
+
+
+
+    const handleEditEmployee = () => {
+        api.editEmployee.employeeQueriesEditEmployee({
+            employeeId: IdOfUserToEdit,
+            newUsername: editedUsername,
+            newPassword: editedPassword,
+        })
+            .then(() => {
+                return api.getAllEmployees.employeeQueriesGetAllEmployees()
+
+
+            })
+            .then(r => {
+                setEmployees(r);
+            })
+        setEditEmployeeForm(false);
         setEditedUsername("");
         setEditedPassword("");
         setIdOfUserToEdit("");
@@ -127,10 +158,31 @@ export function AdminPage(){
     }
 
 
+    const handleEditAccountant = () => {
+        api.editAccountant.accountantQueriesEditAccountant({
+            accountantId: IdOfUserToEdit,
+            newUsername: editedUsername,
+            newPassword: editedPassword
+        })
+            .then(() => {
+                return api.getAllAccountants.accountantQueriesGetAllAccountants()
+
+
+            })
+            .then(r => {
+                setAccountants(r);
+            })
+        setEditAccountantForm(false);
+        setEditedUsername("");
+        setEditedPassword("");
+        setIdOfUserToEdit("");
+
+    }
+
 
     return (
         <>
-            {createNewUserForm && (
+            {createNewEmployeeForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
                         <br/>
@@ -148,7 +200,7 @@ export function AdminPage(){
                         <br/>
                         <br/>
 
-                        <button onClick={handleRegisterUser} className="Button">Register user</button>
+                        <button onClick={handleRegisterEmployee} className="Button">Register user</button>
                     </div>
                 </div>
             )
@@ -179,7 +231,32 @@ export function AdminPage(){
             }
 
 
-            {editUserForm && (
+            {createNewAccountantForm && (
+                <div className="ModalOverlay">
+                    <div className="RegisterPopUp">
+                        <br/>
+                        <h1 className="AlignTextToLeft">Register Accountant</h1>
+                        <label className="AlignTextToLeft" >Fill in the values to create a new Accountant</label>
+
+                        <br/>
+                        <label className="AlignTextToLeft">Username</label>
+                        <input className="InputField" value={usernameToCreate} onChange={(e) => setUsernameToCreate(e.target.value)}/>
+                        <br/>
+                        <br/>
+                        <label className="AlignTextToLeft">Password</label>
+                        <input className="InputField" type="password" value={passwordToCreate} onChange={(e) => setPasswordToCreate(e.target.value)}/>
+                        <br/>
+                        <br/>
+                        <br/>
+
+                        <button onClick={handleRegisterAccountant} className="Button">Register Accountant</button>
+                    </div>
+                </div>
+            )
+            }
+            
+
+            {editEmployeeForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
                         <br/>
@@ -197,7 +274,7 @@ export function AdminPage(){
                         <br/>
                         <br/>
 
-                        <button onClick={handleEditUser} className="Button">Edit user</button>
+                        <button onClick={handleEditEmployee} className="Button">Edit user</button>
                     </div>
                 </div>
             )
@@ -229,12 +306,36 @@ export function AdminPage(){
             }
 
 
+            {editAccountantForm && (
+                <div className="ModalOverlay">
+                    <div className="RegisterPopUp">
+                        <br/>
+                        <h1 className="AlignTextToLeft">Edit Accountant</h1>
+                        <label className="AlignTextToLeft" >Fill in the values to edit the Accountant</label>
+
+                        <br/>
+                        <label className="AlignTextToLeft">Username</label>
+                        <input className="InputField" value={editedUsername} onChange={(e) => setEditedUsername(e.target.value)}/>
+                        <br/>
+                        <br/>
+                        <label className="AlignTextToLeft">Password</label>
+                        <input className="InputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
+                        <br/>
+                        <br/>
+                        <br/>
+
+                        <button onClick={handleEditAccountant} className="Button">Edit Accountant</button>
+                    </div>
+                </div>
+            )
+            }
+
 
             <h2>Admin page</h2>
 
             <div className="UsersTableDesign">
                 <h2 className="TableHeader">Manage users</h2>
-                <button className="AddUser" onClick={() => setCreateNewUserForm(true)}>Create a new user</button>
+                <button className="AddUser" onClick={() => setCreateNewEmployeeForm(true)}>Create a new user</button>
 
                 <table className="Table">
                     <thead>
@@ -255,27 +356,27 @@ export function AdminPage(){
 
                     </thead>
 
-                    {user.map((u) => (
+                    {employee.map((e) => (
 
                         <tbody>
                         <tr>
-                            <td className="UsersTableDesignTh">{u.name}</td>
+                            <td className="UsersTableDesignTh">{e.name}</td>
                             <td className="UsersTableDesignTh">User</td>
                             <td className="UsersTableDesignTh">
                                 <button className="EditUserButton" onClick={() => {
-                                    setEditUserForm(true)
-                                    setIdOfUserToEdit(u.id)
+                                    setEditEmployeeForm(true)
+                                    setIdOfUserToEdit(e.id)
                                 }}>Edit</button>
                             </td>
                             <td className="UsersTableDesignTh">
                                 <button className="DeleteUserButton" onClick={() => {
-                                    api.deleteUser.userQueriesDeleteUser({
-                                        userId: u.id,
+                                    api.deleteEmployee.employeeQueriesDeleteEmployee({
+                                        employeeId: e.id,
                                     })
                                         .then(() => {
-                                            api.getAllUsers.userQueriesGetAllUsers()
+                                            api.getAllEmployees.employeeQueriesGetAllEmployees()
                                                 .then(r => {
-                                                    setUsers(r);
+                                                    setEmployees(r);
                                                 })
                                         })
                                 }}>Delete</button>
@@ -352,6 +453,64 @@ export function AdminPage(){
                 </table>
             </div>
 
+
+
+            <div className="UsersTableDesign">
+                <h2 className="TableHeader">Manage Accountants</h2>
+
+                <button className="AddUser" onClick={() => setCreateNewAccountantForm(true)}>Create a new accountant</button>
+                <table className="Table">
+                    <thead>
+                    <th className="UsersTableDesignTh">
+                        Username
+                    </th>
+                    <th className="UsersTableDesignTh">
+                        Role
+                    </th>
+                    <th className="UsersTableDesignTh">
+                        Edit user
+
+                    </th>
+
+                    <th className="UsersTableDesignTh">
+                        Delete user
+                    </th>
+
+                    </thead>
+
+
+                    {accountant.map((ac) => (
+
+                        <tbody>
+                        <tr>
+                            <td className="UsersTableDesignTh">{ac.name}</td>
+                            <td className="UsersTableDesignTh">Accountant</td>
+                            <td className="UsersTableDesignTh">
+                                <button className="EditUserButton" onClick={() => {
+                                    setEditAccountantForm(true)
+                                    setIdOfUserToEdit(ac.id)
+
+                                }}>Edit</button>
+                            </td>
+                            <td className="UsersTableDesignTh">
+                                <button className="DeleteUserButton" onClick={() => {
+                                    api.deleteAccountant.accountantQueriesDeleteAccountant({
+                                        accountantId: ac.id
+                                    })
+                                        .then(() => {
+                                            api.getAllAccountants.accountantQueriesGetAllAccountants()
+                                                .then(r => {
+                                                    setAccountants(r);
+                                                })
+                                        })
+                                }
+                                }>Delete</button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    ))}
+                </table>
+            </div>
 
 
         </>
