@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# C# / .NET
+**/bin/
+**/obj/
+TestResults/
+
+# Node / React
+**/node_modules/
+**/dist/
+
+# Environment files
+.env
+.env.*
+
+# Application settings containing secrets
+API/appsettings.json
+API/appsettings.Development.json
+API/appsettings.*.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
