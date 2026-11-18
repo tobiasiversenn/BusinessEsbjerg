@@ -5,6 +5,14 @@ import type { ReactNode } from "react";
 import type {LoginRequest, LoginResponse} from "@/api/Api.ts";
 
 
+export interface CurrentUser {
+    id: string;
+    name: string;
+    passwordhash: string;
+    email: string;
+}
+
+
 export interface AuthContextType {
     token: string | null;
     role: string | null;

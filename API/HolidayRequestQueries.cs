@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Infrastructure.BE;
 using Infrastructure.Database;
 using LinqToDB;
@@ -15,6 +16,23 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
     [HttpPost(nameof(CreateHolidayRequest))]
     public void CreateHolidayRequest(HolidayRequest holidayRequest)
     {
+        holidayRequest.Id = Guid.NewGuid().ToString();
+        
+        var userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        
+        holidayRequest.UserId = userid;
+
+         int calculateRequestedDays(DateTime startDate, DateTime endDate)
+        {
+            int totalDays = endDate.Subtract(startDate).Days;
+            Console.WriteLine("Total holiday days: " + totalDays);
+            return totalDays;
+        }
+         
+         holidayRequest.RequestedDays =  calculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate);
+
+         holidayRequest.CreatedAtUtc = DateTime.UtcNow;
+
         db.Insert(holidayRequest);
     }
     
@@ -25,4 +43,6 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
     {
         return db.HolidayRequests().LoadWith(h => h.Employee).ToList();
     }
+    
+    
 }

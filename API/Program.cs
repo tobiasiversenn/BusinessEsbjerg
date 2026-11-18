@@ -87,18 +87,13 @@ using (var scope = app.Services.CreateScope())
     {
         db.Delete(a);
     }
-    
+
     var accountants = db.Accountants().ToList();
     foreach (var a in accountants)
     {
         db.Delete(a);
     }
 
-    var holidayrequests = db.HolidayRequests().ToList();
-    foreach (var h in holidayrequests)
-    {
-        db.Delete(h);
-    }
 
 
     if (!db.Employees().Any())
@@ -157,60 +152,43 @@ using (var scope = app.Services.CreateScope())
         });
 
 
-        var james = db.Employees()
-            .FirstOrDefault(u => u.Name == "James");
 
-        if (!db.HolidayRequests().Any())
+
+        Console.WriteLine("BusinessEsbjerg program has been started");
+        Console.WriteLine("Employee accounts: ");
+        foreach (var e in employees)
         {
-            db.Insert(new HolidayRequest()
-            {
-
-                Id = Guid.NewGuid().ToString(),
-                UserId = james.Id,
-                StartDate = new DateTime(2026, 11, 11),
-                EndDate = new DateTime(2026, 11, 14),
-                HolidayAccount = "a",
-                RequestedDays = 3,
-                RequestedHours = 72,
-                Status = "Pending",
-                CreatedAtUtc = new DateTime(2026, 9, 13)
-            });
+            Console.WriteLine(e.Name);
+            Console.WriteLine(e.PasswordHash);
+            Console.WriteLine("");
         }
-    }
-    
-    Console.WriteLine("BusinessEsbjerg program has been started");
-    Console.WriteLine("Employee accounts: ");
-    foreach (var e in employees)
-    {
-        Console.WriteLine(e.Name);
-        Console.WriteLine(e.PasswordHash);
-        Console.WriteLine("");
-    }
-    
-    Console.WriteLine("");
 
-    Console.WriteLine("Admin accounts: ");
-    foreach (var a in admins)
-    {
-        Console.WriteLine(a.Name);
-        Console.WriteLine(a.PasswordHash);
         Console.WriteLine("");
 
-    }
-    Console.WriteLine("");
+        Console.WriteLine("Admin accounts: ");
+        foreach (var a in admins)
+        {
+            Console.WriteLine(a.Name);
+            Console.WriteLine(a.PasswordHash);
+            Console.WriteLine("");
 
-    
-    Console.WriteLine("Accountant accounts: ");
-    foreach (var ac in accountants)
-    {
-        Console.WriteLine(ac.Name);
-        Console.WriteLine(ac.PasswordHash);
+        }
+
         Console.WriteLine("");
 
+
+        Console.WriteLine("Accountant accounts: ");
+        foreach (var ac in accountants)
+        {
+            Console.WriteLine(ac.Name);
+            Console.WriteLine(ac.PasswordHash);
+            Console.WriteLine("");
+
+        }
+
+        Console.WriteLine("");
     }
-    Console.WriteLine("");
 }
-
 
 
 

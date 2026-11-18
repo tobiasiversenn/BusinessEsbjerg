@@ -8,6 +8,9 @@ import {AuthProvider} from "@/AuthProvider.tsx";
 import {EmployeePage} from "@/EmployeePage.tsx";
 import {ProtectedRoute} from "@/ProtectedRoute.tsx";
 import {AccountantPage} from "@/AccountantPage.tsx";
+import {SystemSettings} from "@/SystemSettings.tsx";
+import {RequestHoliday} from "@/RequestHoliday.tsx";
+import {Calender} from "@/Calender.tsx";
 
 
 export function App() {
@@ -43,31 +46,20 @@ function AppLayout() {
     return (
         <>
             {!isLoginPage && (
-                
-                
-                
-                
-                <div className="Header">
+                <div className="TopBar">
+
+
+               
                     <h1 className="WebsiteNameText">
                         Business Esbjerg
                     </h1>
 
-                    <button
-                        className="LoggedInText"
-                        onClick={handleLogout}
-                    >
-                        Log out
-                    </button>
-                </div>
-            )}
+                    <div className="TopBarLinks">
+            
 
             {role === "Employee" && (
                 <>
-                    <div className="PageLayout">
-
-                        <div className="NavigationBar">
-
-                            <p className="HeadingNavigationBar">MAIN</p>
+                    
                             <Link to="/employeepage">
                                 <button className="ButtonNavigationBar">Employee page</button>
                             </Link>
@@ -80,10 +72,11 @@ function AppLayout() {
                             <Link to="/myholidayrequests">
                                 <button className="ButtonNavigationBar">My holiday requests</button>
                             </Link>
-                            
 
-                        </div>
-                    </div>
+                    <Link to="/calender">
+                        <button className="ButtonNavigationBar">Calender</button>
+                    </Link>
+
                 </>
             )
             
@@ -91,14 +84,8 @@ function AppLayout() {
 
             {role === "Admin" && (
                 <>
-                    <div className="PageLayout">
 
-                        <div className="NavigationBar">
-
-                            <p className="HeadingNavigationBar">ADMINISTRATION</p>
-                            <Link to="/admin">
-                                <button className="ButtonNavigationBar">Admin page</button>
-                            </Link>
+                    
 
                             <Link to="/adminpage">
                                 <button className="ButtonNavigationBar">Manage users</button>
@@ -109,9 +96,11 @@ function AppLayout() {
                                 <button className="ButtonNavigationBar">System settings</button>
                             </Link>
 
+                    <Link to="/holidayrequests">
+                        <button className="ButtonNavigationBar">Holiday requests</button>
+                    </Link>
 
-                        </div>
-                    </div>
+
                 </>
             )
 
@@ -120,11 +109,8 @@ function AppLayout() {
 
             {role === "Accountant" && (
                 <>
-                    <div className="PageLayout">
 
-                        <div className="NavigationBar">
 
-                            <p className="HeadingNavigationBar">ACCOUNTING</p>
                             <Link to="/accountantpage">
                                 <button className="ButtonNavigationBar">Accountant page</button>
                             </Link>
@@ -134,15 +120,23 @@ function AppLayout() {
                             </Link>
                             
 
-
-                        </div>
-                    </div>
                 </>
             )
 
             }
+                    </div>
+                    <button
+                        className="LoggedInText"
+                        onClick={handleLogout}
+                    >
+                        Log out
+                    </button>
             
-            
+                </div>
+            )}
+
+            <div className="PageLayout">
+
             <Routes>
 
                 <Route path="/adminpage" element={
@@ -150,8 +144,31 @@ function AppLayout() {
                     <AdminPage />
                     </ProtectedRoute>}/>
 
+                <Route path="/systemsettings" element={
+                                              <ProtectedRoute allowedRoles={["Admin"]}>
+                                                 <SystemSettings />
+                                             </ProtectedRoute>}/>
 
 
+
+
+
+                <Route path="/requestholiday" element={
+                                                    <ProtectedRoute allowedRoles={["Employee"]}>
+                                                       <RequestHoliday/>
+                                                   </ProtectedRoute>}/>
+
+                <Route path="/calender" element={
+                                                   <ProtectedRoute allowedRoles={["Employee"]}>
+                                                      <Calender/>
+                                                  </ProtectedRoute>}/>
+                
+                
+                
+                
+                
+                
+                
                 <Route path="/holidayapproval" element={
                     <ProtectedRoute allowedRoles={["Accountant"]}>
                     <HolidayApproval/>
@@ -169,17 +186,25 @@ function AppLayout() {
                                                  <ProtectedRoute allowedRoles={["Accountant", "Admin"]}>
                                                     <AccountantPage/>
                                                 </ProtectedRoute>}/>
+                <Route path="/holidayrequests" element={
+                                                   <ProtectedRoute allowedRoles={["Accountant", "Admin"]}>
+                                                      <HolidayApproval/>
+                                                  </ProtectedRoute>}/>
+                
 
             </Routes>
-
-
             
+            </div>
 
+
+
+
+
+
+                </>
                 
-                
-            </>
-        
-    );
+
+                );
 }
 
 export default App;

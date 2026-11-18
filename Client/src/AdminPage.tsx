@@ -182,6 +182,7 @@ export function AdminPage(){
 
     return (
         <>
+            <div className="PageContent">
             {createNewEmployeeForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
@@ -346,6 +347,9 @@ export function AdminPage(){
                         Role
                     </th>
                     <th className="UsersTableDesignTh">
+                        Email
+                    </th>
+                    <th className="UsersTableDesignTh">
                         Edit user
 
                     </th>
@@ -362,6 +366,7 @@ export function AdminPage(){
                         <tr>
                             <td className="UsersTableDesignTh">{e.name}</td>
                             <td className="UsersTableDesignTh">User</td>
+                            <td className="UsersTableDesignTh">{e.email}</td>
                             <td className="UsersTableDesignTh">
                                 <button className="EditUserButton" onClick={() => {
                                     setEditEmployeeForm(true)
@@ -409,6 +414,9 @@ export function AdminPage(){
                         Role
                     </th>
                     <th className="UsersTableDesignTh">
+                        Email
+                    </th>
+                    <th className="UsersTableDesignTh">
                         Edit user
 
                     </th>
@@ -426,6 +434,7 @@ export function AdminPage(){
                         <tr>
                             <td className="UsersTableDesignTh">{a.name}</td>
                             <td className="UsersTableDesignTh">Admin</td>
+                            <td className="UsersTableDesignTh">{a.email}</td>
                             <td className="UsersTableDesignTh">
                                 <button className="EditUserButton" onClick={() => {
                                     setEditAdminForm(true)
@@ -468,6 +477,9 @@ export function AdminPage(){
                         Role
                     </th>
                     <th className="UsersTableDesignTh">
+                        Email
+                    </th>
+                    <th className="UsersTableDesignTh">
                         Edit user
 
                     </th>
@@ -485,6 +497,7 @@ export function AdminPage(){
                         <tr>
                             <td className="UsersTableDesignTh">{ac.name}</td>
                             <td className="UsersTableDesignTh">Accountant</td>
+                            <td className="UsersTableDesignTh">{ac.email}</td>
                             <td className="UsersTableDesignTh">
                                 <button className="EditUserButton" onClick={() => {
                                     setEditAccountantForm(true)
@@ -512,6 +525,7 @@ export function AdminPage(){
                 </table>
             </div>
 
+            </div>
 
         </>
 

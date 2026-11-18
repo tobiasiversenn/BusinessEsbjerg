@@ -8,7 +8,7 @@ export function HolidayApproval() {
     const [holidayRequests, setHolidayRequests] = useState<HolidayRequest[]>([])
 
     useEffect(() => {
-        api.getHolidayRequests.employeeQueriesGetHolidayRequests()
+        api.getHolidayRequests.holidayRequestQueriesGetHolidayRequests()
             .then((r: HolidayRequest[]) => {
                 setHolidayRequests(r);
             })
@@ -19,6 +19,8 @@ export function HolidayApproval() {
 
     return (
         <>
+            <div className="PageContent">
+
             <h2>Admin page for approving/declining holiday requests </h2>
 
             <div className="UsersTableDesign">
@@ -56,11 +58,11 @@ export function HolidayApproval() {
 
 
                             <td className="UsersTableDesignTh">
-                                <button className="EditUserButton" onClick={() => {
-
+                                <button className="ApproveButton" onClick={() => {
+                                    
                                 }}>Approve</button>
 
-                                <button className="DeleteUserButton" onClick={() => {
+                                <button className="DeclineButton" onClick={() => {
 
                                 }}>Decline</button>
 
@@ -74,7 +76,7 @@ export function HolidayApproval() {
                 </table>
 
             </div>
-
+            </div>
 
 
         </>

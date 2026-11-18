@@ -79,6 +79,7 @@ public class LoginController(MyDatabaseConnection db, IConfiguration configurati
             securityKey,
             SecurityAlgorithms.HmacSha256);
 
+        var id = employee?.Id ?? admin?.Id ?? accountant!.Id;
         var username = employee?.Name ?? admin?.Name ?? accountant!.Name;
         var role = employee != null ? "Employee" : admin != null ? "Admin" : accountant != null ? "Accountant" : null;
 
@@ -89,6 +90,7 @@ public class LoginController(MyDatabaseConnection db, IConfiguration configurati
         
         var claims = new[]
         {
+            new Claim(ClaimTypes.NameIdentifier, id),
             new Claim(ClaimTypes.Name, username),
             new Claim(ClaimTypes.Role, role)
         };

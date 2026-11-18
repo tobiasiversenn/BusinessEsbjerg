@@ -667,7 +667,6 @@ export class Api<
       }),
   };
 }
-
 export const api = new Api({
   baseApiParams: {
     secure: true,
@@ -687,3 +686,4 @@ export const api = new Api({
     };
   },
 });
+
