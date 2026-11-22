@@ -43,10 +43,10 @@ export function LoginPage(){
     return (
         <>
             <form className="LoginPage" onSubmit={handleLogin}>
-                <br/>
-                <h1 className="AlignTextToLeft">Login</h1>
-                <label className="AlignTextToLeft" >Log in with your credentials to access Kvist Bjaelke ApS</label>
+                <h1>Login</h1>
+                <label>Log in with your credentials to access Business Esbjerg</label>
 
+                <br/>
                 <br/>
                 <label className="AlignTextToLeft">Username</label>
                 <input className="InputFieldLoginPage" value={username} onChange={(e) => setUsername(e.target.value)} required/>
@@ -54,7 +54,6 @@ export function LoginPage(){
                 <br/>
                 <label className="AlignTextToLeft">Password</label>
                 <input className="InputFieldLoginPage" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
-                <br/>
                 <br/>
                 <br/>
 

@@ -11,6 +11,7 @@ import {AccountantPage} from "@/AccountantPage.tsx";
 import {SystemSettings} from "@/SystemSettings.tsx";
 import {RequestHoliday} from "@/RequestHoliday.tsx";
 import {Calender} from "@/Calender.tsx";
+import {MyHolidayRequests} from "@/MyHolidayRequests.tsx";
 
 
 export function App() {
@@ -96,9 +97,7 @@ function AppLayout() {
                                 <button className="ButtonNavigationBar">System settings</button>
                             </Link>
 
-                    <Link to="/holidayrequests">
-                        <button className="ButtonNavigationBar">Holiday requests</button>
-                    </Link>
+                    
 
 
                 </>
@@ -116,7 +115,7 @@ function AppLayout() {
                             </Link>
 
                             <Link to="/managerequests">
-                                <button className="ButtonNavigationBar">Manage holiday requests</button>
+                                <button className="ButtonNavigationBar">Holiday requests</button>
                             </Link>
                             
 
@@ -162,9 +161,13 @@ function AppLayout() {
                                                    <ProtectedRoute allowedRoles={["Employee"]}>
                                                       <Calender/>
                                                   </ProtectedRoute>}/>
-                
-                
-                
+
+
+
+                <Route path="/myholidayrequests" element={
+                                             <ProtectedRoute allowedRoles={["Employee"]}>
+                                                <MyHolidayRequests/>
+                                            </ProtectedRoute>}/>
                 
                 
                 
@@ -186,7 +189,7 @@ function AppLayout() {
                                                  <ProtectedRoute allowedRoles={["Accountant", "Admin"]}>
                                                     <AccountantPage/>
                                                 </ProtectedRoute>}/>
-                <Route path="/holidayrequests" element={
+                <Route path="/managerequests" element={
                                                    <ProtectedRoute allowedRoles={["Accountant", "Admin"]}>
                                                       <HolidayApproval/>
                                                   </ProtectedRoute>}/>
