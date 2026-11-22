@@ -44,9 +44,9 @@ export interface Employee {
 export interface HolidayRequest {
   id?: string;
   userId?: string;
-  /** @format date-time */
+  /** @format date */
   startDate?: string;
-  /** @format date-time */
+  /** @format date */
   endDate?: string;
   holidayAccount?: string;
   /** @format int32 */
@@ -54,7 +54,7 @@ export interface HolidayRequest {
   /** @format decimal */
   requestedHours?: number;
   status?: string;
-  /** @format date-time */
+  /** @format date */
   createdAtUtc?: string;
   employee?: Employee;
 }
@@ -113,9 +113,9 @@ export interface EmployeeQueriesEditEmployeeParams {
 export interface HolidayRequestQueriesCreateHolidayRequestParams {
   Id?: string;
   UserId?: string;
-  /** @format date-time */
+  /** @format date */
   StartDate?: string;
-  /** @format date-time */
+  /** @format date */
   EndDate?: string;
   HolidayAccount?: string;
   /** @format int32 */
@@ -123,12 +123,20 @@ export interface HolidayRequestQueriesCreateHolidayRequestParams {
   /** @format decimal */
   RequestedHours?: number;
   Status?: string;
-  /** @format date-time */
+  /** @format date */
   CreatedAtUtc?: string;
   "Employee.Id"?: string;
   "Employee.Name"?: string;
   "Employee.PasswordHash"?: string;
   "Employee.Email"?: string;
+}
+
+export interface HolidayRequestQueriesApproveHolidayRequestParams {
+  holidayRequestId?: string;
+}
+
+export interface HolidayRequestQueriesDeclineHolidayRequestParams {
+  holidayRequestId?: string;
 }
 
 export type QueryParamsType = Record<string | number, any>;
@@ -485,6 +493,21 @@ export class Api<
         ...params,
       }),
   };
+  getSystemSettings = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingQueries
+     * @name SystemSettingQueriesGetSystemSettings
+     * @request GET:/GetSystemSettings
+     */
+    systemSettingQueriesGetSystemSettings: (params: RequestParams = {}) =>
+      this.request<void, any>({
+        path: `/GetSystemSettings`,
+        method: "GET",
+        ...params,
+      }),
+  };
   getAllAccountants = {
     /**
      * No description
@@ -666,6 +689,62 @@ export class Api<
         ...params,
       }),
   };
+  approveHolidayRequest = {
+    /**
+     * No description
+     *
+     * @tags HolidayRequestQueries
+     * @name HolidayRequestQueriesApproveHolidayRequest
+     * @request PUT:/ApproveHolidayRequest
+     */
+    holidayRequestQueriesApproveHolidayRequest: (
+      query: HolidayRequestQueriesApproveHolidayRequestParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/ApproveHolidayRequest`,
+        method: "PUT",
+        query: query,
+        ...params,
+      }),
+  };
+  declineHolidayRequest = {
+    /**
+     * No description
+     *
+     * @tags HolidayRequestQueries
+     * @name HolidayRequestQueriesDeclineHolidayRequest
+     * @request PUT:/DeclineHolidayRequest
+     */
+    holidayRequestQueriesDeclineHolidayRequest: (
+      query: HolidayRequestQueriesDeclineHolidayRequestParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/DeclineHolidayRequest`,
+        method: "PUT",
+        query: query,
+        ...params,
+      }),
+  };
+  getHolidayRequestsForUser = {
+    /**
+     * No description
+     *
+     * @tags HolidayRequestQueries
+     * @name HolidayRequestQueriesGetHolidayRequestsForUser
+     * @request GET:/GetHolidayRequestsForUser
+     */
+    holidayRequestQueriesGetHolidayRequestsForUser: (
+      params: RequestParams = {},
+    ) =>
+      this.request<HolidayRequest[], any>({
+        path: `/GetHolidayRequestsForUser`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
 }
 export const api = new Api({
   baseApiParams: {
@@ -686,4 +765,3 @@ export const api = new Api({
     };
   },
 });
-

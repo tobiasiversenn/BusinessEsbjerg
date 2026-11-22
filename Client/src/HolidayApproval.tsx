@@ -21,7 +21,7 @@ export function HolidayApproval() {
         <>
             <div className="PageContent">
 
-            <h2>Admin page for approving/declining holiday requests </h2>
+            <h2>Accountant page for approving/declining holiday requests</h2>
 
             <div className="UsersTableDesign">
                 <h2 className="TableHeader">Manage holiday requests</h2>
@@ -54,19 +54,31 @@ export function HolidayApproval() {
                             <td className="UsersTableDesignTh">{h.employee?.name}</td>
                             <td className="UsersTableDesignTh">{h.startDate} - {h.endDate}</td>
                             <td className="UsersTableDesignTh">{h.requestedDays}</td>
-                            <td className="UsersTableDesignTh">{h.startDate}</td>
-
+                            <td className="UsersTableDesignTh">{h.createdAtUtc}</td>
+                            
 
                             <td className="UsersTableDesignTh">
+                                <div className="ApproveButtonsContainer">
                                 <button className="ApproveButton" onClick={() => {
+                                    api.approveHolidayRequest.holidayRequestQueriesApproveHolidayRequest({
+                                        holidayRequestId: h.id
+                                    }).then(() => {
+                                        setHolidayRequests(currentHolidayRequests => currentHolidayRequests.filter(holidayRequest => holidayRequest.id != h.id))
+                                    })
                                     
                                 }}>Approve</button>
 
                                 <button className="DeclineButton" onClick={() => {
+                                    api.declineHolidayRequest.holidayRequestQueriesDeclineHolidayRequest({
+                                        holidayRequestId: h.id
+                                    }).then(() => {
+                                        setHolidayRequests(currentHolidayRequests => currentHolidayRequests.filter(holidayRequest => holidayRequest.id != h.id))
+                                    })
 
                                 }}>Decline</button>
-
-
+                                </div>
+                                
+                                
                             </td>
 
                         </tr>

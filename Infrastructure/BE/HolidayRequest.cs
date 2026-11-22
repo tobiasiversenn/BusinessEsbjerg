@@ -1,3 +1,4 @@
+using System;
 using LinqToDB.Mapping;
 using DataType = LinqToDB.DataType;
 
@@ -17,10 +18,10 @@ public class HolidayRequest
     public string UserId { get; set; } = string.Empty;
 
     [Column]
-    public DateTime StartDate { get; set; }
+    public DateOnly StartDate { get; set; }
 
     [Column]
-    public DateTime EndDate { get; set; }
+    public DateOnly EndDate { get; set; }
 
     [Column]
     public string HolidayAccount { get; set; } = string.Empty;
@@ -35,7 +36,7 @@ public class HolidayRequest
     public string Status { get; set; } = "Pending";
 
     [Column]
-    public DateTime CreatedAtUtc { get; set; }
+    public DateOnly CreatedAtUtc { get; set; }
     
     [Association(ThisKey = nameof(UserId), OtherKey = nameof(BE.Employee.Id), CanBeNull = false)]
     public Employee Employee { get; set; } = null!;

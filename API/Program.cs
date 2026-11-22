@@ -71,29 +71,20 @@ using (var scope = app.Services.CreateScope())
     db.CreateTable<Admin>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<Accountant>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayRequest>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<SystemSettings>(tableOptions: TableOptions.CreateIfNotExists);
 
 
-
-    var employees = db.Employees().ToList();
-    foreach (var e in employees)
+    if (!db.GetTable<SystemSettings>().Any())
     {
-        db.Delete(e);
+        db.Insert(new SystemSettings
+        {
+            Id = Guid.NewGuid().ToString(),
+           
+        });
     }
-
-
-
-    var admins = db.Admins().ToList();
-    foreach (var a in admins)
-    {
-        db.Delete(a);
-    }
-
-    var accountants = db.Accountants().ToList();
-    foreach (var a in accountants)
-    {
-        db.Delete(a);
-    }
-
+    
 
 
     if (!db.Employees().Any())
@@ -103,7 +94,7 @@ using (var scope = app.Services.CreateScope())
             Id = Guid.NewGuid().ToString(),
             Name = "James",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "user@gmail.com"
+            Email = "james@businessesbjerg.com"
 
         });
 
@@ -113,7 +104,7 @@ using (var scope = app.Services.CreateScope())
             Id = Guid.NewGuid().ToString(),
             Name = "Michael",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "user@gmail.com"
+            Email = "michael@businessesbjerg.com"
 
         });
 
@@ -122,7 +113,7 @@ using (var scope = app.Services.CreateScope())
             Id = Guid.NewGuid().ToString(),
             Name = "Henry",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "User@gmail.com"
+            Email = "henry@businessesbjerg.com"
 
         });
     }
@@ -135,7 +126,7 @@ using (var scope = app.Services.CreateScope())
             Id = Guid.NewGuid().ToString(),
             Name = "Xenia",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "Admin@gmail.com"
+            Email = "xenia@businessesbjerg.com"
 
         });
     }
@@ -147,11 +138,15 @@ using (var scope = app.Services.CreateScope())
             Id = Guid.NewGuid().ToString(),
             Name = "Penny",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "Accountant@gmail.com"
+            Email = "penny@businessesbjerg.com"
 
         });
+        
 
 
+        var employees = db.Employees().ToList();
+        var admins = db.Admins().ToList();
+        var accountants = db.Accountants().ToList();
 
 
         Console.WriteLine("BusinessEsbjerg program has been started");
