@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Projects\\BusinessEsbjerg\\Client\\Client.csproj",
+      "projectUniqueName": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Client\\Client.csproj",
       "projectName": "Client",
-      "projectPath": "C:\\Projects\\BusinessEsbjerg\\Client\\Client.csproj",
+      "projectPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Client\\Client.csproj",
       "packagesPath": "C:\\Users\\tobyi\\.nuget\\packages\\",
-      "outputPath": "C:\\Projects\\BusinessEsbjerg\\Client\\obj\\",
+      "outputPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Client\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\tobyi\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -67,7 +67,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Users\\tobyi\\.dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

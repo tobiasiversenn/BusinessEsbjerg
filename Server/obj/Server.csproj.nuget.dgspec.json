@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Projects\\BusinessEsbjerg\\Server\\Server.csproj": {}
+    "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Server\\Server.csproj": {}
   },
   "projects": {
-    "C:\\Projects\\BusinessEsbjerg\\Server\\Server.csproj": {
+    "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Server\\Server.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\BusinessEsbjerg\\Server\\Server.csproj",
+        "projectUniqueName": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Server\\Server.csproj",
         "projectName": "Server",
-        "projectPath": "C:\\Projects\\BusinessEsbjerg\\Server\\Server.csproj",
+        "projectPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Server\\Server.csproj",
         "packagesPath": "C:\\Users\\tobyi\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\BusinessEsbjerg\\Server\\obj\\",
+        "outputPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Server\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\tobyi\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -61,7 +61,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Users\\tobyi\\.dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
