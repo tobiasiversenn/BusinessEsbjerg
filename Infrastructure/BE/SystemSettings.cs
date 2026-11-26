@@ -7,33 +7,47 @@ namespace Infrastructure.BE;
 
 public class SystemSettings
 {
-    [PrimaryKey] public string Id { get; set; }
+    [PrimaryKey]
+    public string Id { get; set; }
 
     [Column] 
-    public double Week1To5MonthlyEarnings { get; set; } = 2.08;
+    public double Week1To5MonthlyEarnings { get; set; }
     
     [Column]
-    public string Week1To5EarningPeriod { get; set; } = "1/9 - 31/8";
-    
+    public string Week1To5EarningPeriodStartDate { get; set; }
+
     [Column]
-    public string Week1To5UsuagePeriod { get; set; } = "1/9 - 31/12";
-
-    [Column] public int MainHolidayLength { get; set; } = 15;
-
-    [Column] public string MainHolidayPeriod { get; set; } = "1/5 - 30/9";
-
-    [Column] public string MainHolidayNotice { get; set; } = "3 months";
-
-    [Column] public string OtherHolidayNotice { get; set; } = "1 month";
-
-
-    [Column] public double Week6MonthlyEarnings { get; set; } = 3.083;
-
-    [Column] public string Week6MonthlyEarningPeriod { get; set; } = "1/1 - 31/12";
+    public string Week1To5EarningPeriodEndDate { get; set; }
     
-    [Column] public string Week6UsuagePeriod { get; set; } = "1/5 - 30/4";
+    [Column] public string Week1To5UsuagePeriodStartDate { get; set; }
     
+    [Column] public string Week1To5UsuagePeriodEndDate { get; set; }
+
+    [Column] public int MainHolidayLength { get; set; }
+
+    [Column] public string MainHolidayPeriodStartDate { get; set; }
     
+    [Column] public string MainHolidayPeriodEndDate { get; set; }
+
+
+    [Column] public int MainHolidayNotice { get; set; }
+
+    [Column] public int OtherHolidayNotice { get; set; }
+
+
+    [Column] public double Week6MonthlyEarnings { get; set; }
+
+    [Column] public string Week6MonthlyEarningPeriodStartDate { get; set; }
+    
+    [Column] public string Week6MonthlyEarningPeriodEndDate { get; set; }
+
+    
+    [Column] public string Week6UsuagePeriodStartDate { get; set; }
+    
+    [Column] public string Week6UsuagePeriodEndDate { get; set; }
+    
+    [Column] public DateOnly EffectiveFrom { get; set; }
+
 }
 
 

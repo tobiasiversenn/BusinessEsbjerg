@@ -8,7 +8,7 @@ import {AuthProvider} from "@/AuthProvider.tsx";
 import {EmployeePage} from "@/EmployeePage.tsx";
 import {ProtectedRoute} from "@/ProtectedRoute.tsx";
 import {AccountantPage} from "@/AccountantPage.tsx";
-import {SystemSettings} from "@/SystemSettings.tsx";
+import {SystemSettingsPage} from "@/SystemSettingsPage.tsx";
 import {RequestHoliday} from "@/RequestHoliday.tsx";
 import {Calender} from "@/Calender.tsx";
 import {MyHolidayRequests} from "@/MyHolidayRequests.tsx";
@@ -145,7 +145,7 @@ function AppLayout() {
 
                 <Route path="/systemsettings" element={
                                               <ProtectedRoute allowedRoles={["Admin"]}>
-                                                 <SystemSettings />
+                                                 <SystemSettingsPage />
                                              </ProtectedRoute>}/>
 
 

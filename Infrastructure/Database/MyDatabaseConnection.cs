@@ -15,4 +15,7 @@ public class MyDatabaseConnection(DataOptions<MyDatabaseConnection> dataopts) : 
 
     public ITable<HolidayRequest> HolidayRequests() => this.GetTable<HolidayRequest>();
 
+    public ITable<SystemSettings> SystemSettings() => this.GetTable<SystemSettings>();
+    
+    public ITable<SystemSettingChange> SystemSettingChange() => this.GetTable<SystemSettingChange>();
 }

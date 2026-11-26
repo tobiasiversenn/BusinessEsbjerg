@@ -74,16 +74,39 @@ using (var scope = app.Services.CreateScope())
     db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<SystemSettings>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<SystemSettingChange>(tableOptions: TableOptions.CreateIfNotExists);
 
-
-    if (!db.GetTable<SystemSettings>().Any())
+    if (!db.SystemSettings().Any())
     {
-        db.Insert(new SystemSettings
+        db.Insert(new SystemSettings()
         {
             Id = Guid.NewGuid().ToString(),
-           
+            Week1To5MonthlyEarnings = 2.08,
+            Week1To5EarningPeriodStartDate = "2026-9-1",
+            Week1To5EarningPeriodEndDate = "2027-8-31",
+            
+            Week1To5UsuagePeriodStartDate = "2026-9-1",
+            Week1To5UsuagePeriodEndDate = "2027-12-31",
+            
+            MainHolidayLength = 15,
+            
+            MainHolidayPeriodStartDate = "1/5",
+            MainHolidayPeriodEndDate = "30/9",
+            
+            MainHolidayNotice = 3,
+            OtherHolidayNotice = 1,
+            Week6MonthlyEarnings = 3.083,
+            
+            Week6MonthlyEarningPeriodStartDate = "1/1",
+            Week6MonthlyEarningPeriodEndDate = "31/12",
+            
+            Week6UsuagePeriodStartDate = "2026-5-1",
+            Week6UsuagePeriodEndDate = "2027-4-30",
+            
+            
         });
     }
+
     
 
 

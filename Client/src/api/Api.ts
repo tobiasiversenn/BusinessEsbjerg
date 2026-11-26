@@ -27,6 +27,40 @@ export interface LoginRequest {
   password?: string;
 }
 
+export interface SystemSettingChange {
+  id?: string;
+  changedColumn?: string;
+  newValue?: string;
+  /** @format date */
+  effectiveFrom?: string;
+}
+
+export interface SystemSettings {
+  id?: string;
+  /** @format double */
+  week1To5MonthlyEarnings?: number;
+  week1To5EarningPeriodStartDate?: string;
+  week1To5EarningPeriodEndDate?: string;
+  week1To5UsuagePeriodStartDate?: string;
+  week1To5UsuagePeriodEndDate?: string;
+  /** @format int32 */
+  mainHolidayLength?: number;
+  mainHolidayPeriodStartDate?: string;
+  mainHolidayPeriodEndDate?: string;
+  /** @format int32 */
+  mainHolidayNotice?: number;
+  /** @format int32 */
+  otherHolidayNotice?: number;
+  /** @format double */
+  week6MonthlyEarnings?: number;
+  week6MonthlyEarningPeriodStartDate?: string;
+  week6MonthlyEarningPeriodEndDate?: string;
+  week6UsuagePeriodStartDate?: string;
+  week6UsuagePeriodEndDate?: string;
+  /** @format date */
+  effectiveFrom?: string;
+}
+
 export interface Accountant {
   id?: string;
   name?: string;
@@ -74,6 +108,46 @@ export interface AdminQueriesEditAdminParams {
   adminId?: string;
   newUsername?: string;
   newPassword?: string;
+}
+
+export interface SystemSettingChangeQueriesPostSystemSettingChangeParams {
+  Id?: string;
+  ChangedColumn?: string;
+  NewValue?: string;
+  /** @format date */
+  EffectiveFrom?: string;
+}
+
+export interface SystemSettingQueriesPostSystemSettingParams {
+  Id?: string;
+  /** @format double */
+  Week1To5MonthlyEarnings?: number;
+  Week1To5EarningPeriodStartDate?: string;
+  Week1To5EarningPeriodEndDate?: string;
+  Week1To5UsuagePeriodStartDate?: string;
+  Week1To5UsuagePeriodEndDate?: string;
+  /** @format int32 */
+  MainHolidayLength?: number;
+  MainHolidayPeriodStartDate?: string;
+  MainHolidayPeriodEndDate?: string;
+  /** @format int32 */
+  MainHolidayNotice?: number;
+  /** @format int32 */
+  OtherHolidayNotice?: number;
+  /** @format double */
+  Week6MonthlyEarnings?: number;
+  Week6MonthlyEarningPeriodStartDate?: string;
+  Week6MonthlyEarningPeriodEndDate?: string;
+  Week6UsuagePeriodStartDate?: string;
+  Week6UsuagePeriodEndDate?: string;
+  /** @format date */
+  EffectiveFrom?: string;
+}
+
+export interface SystemSettingQueriesPostSystemSettingWithAChangedParameterParams {
+  parameterName?: string;
+  parameterValue?: string;
+  effectiveFrom?: string;
 }
 
 export interface AccountantQueriesPostAccountantParams {
@@ -493,18 +567,112 @@ export class Api<
         ...params,
       }),
   };
-  getSystemSettings = {
+  getSystemSettingChanges = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingChangeQueries
+     * @name SystemSettingChangeQueriesGetSystemSettingChanges
+     * @request GET:/GetSystemSettingChanges
+     */
+    systemSettingChangeQueriesGetSystemSettingChanges: (
+      params: RequestParams = {},
+    ) =>
+      this.request<SystemSettingChange[], any>({
+        path: `/GetSystemSettingChanges`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postSystemSettingChange = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingChangeQueries
+     * @name SystemSettingChangeQueriesPostSystemSettingChange
+     * @request POST:/PostSystemSettingChange
+     */
+    systemSettingChangeQueriesPostSystemSettingChange: (
+      query: SystemSettingChangeQueriesPostSystemSettingChangeParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSystemSettingChange`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  getSystemSettingsCurrentlyInUse = {
     /**
      * No description
      *
      * @tags SystemSettingQueries
-     * @name SystemSettingQueriesGetSystemSettings
-     * @request GET:/GetSystemSettings
+     * @name SystemSettingQueriesGetSystemSettingsCurrentlyInUse
+     * @request GET:/GetSystemSettingsCurrentlyInUse
      */
-    systemSettingQueriesGetSystemSettings: (params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/GetSystemSettings`,
+    systemSettingQueriesGetSystemSettingsCurrentlyInUse: (
+      params: RequestParams = {},
+    ) =>
+      this.request<SystemSettings, any>({
+        path: `/GetSystemSettingsCurrentlyInUse`,
         method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  getAllSystemSettings = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingQueries
+     * @name SystemSettingQueriesGetAllSystemSettings
+     * @request GET:/GetAllSystemSettings
+     */
+    systemSettingQueriesGetAllSystemSettings: (params: RequestParams = {}) =>
+      this.request<SystemSettings[], any>({
+        path: `/GetAllSystemSettings`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postSystemSetting = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingQueries
+     * @name SystemSettingQueriesPostSystemSetting
+     * @request POST:/PostSystemSetting
+     */
+    systemSettingQueriesPostSystemSetting: (
+      query: SystemSettingQueriesPostSystemSettingParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSystemSetting`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  postSystemSettingWithAChangedParameter = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingQueries
+     * @name SystemSettingQueriesPostSystemSettingWithAChangedParameter
+     * @request POST:/PostSystemSettingWithAChangedParameter
+     */
+    systemSettingQueriesPostSystemSettingWithAChangedParameter: (
+      query: SystemSettingQueriesPostSystemSettingWithAChangedParameterParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSystemSettingWithAChangedParameter`,
+        method: "POST",
+        query: query,
         ...params,
       }),
   };

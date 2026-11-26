@@ -136,7 +136,8 @@ body {
 
 }
 .ButtonLoginPage:hover {
-  background-color: #CE6B4c;
+  background-color: #B95A40;
+
 }
 
 
@@ -152,8 +153,10 @@ body {
   transition: 0.2s ease;
   margin-left: auto;
   margin-right: 3%
+}
 
-  
+.LoggedInText:hover {
+  background-color: #B95A40;
 
 }
 
@@ -223,6 +226,11 @@ body {
   width: 100%;
   background-color: white;
   border-radius: 6px;
+
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-top: 0.5%;
+  padding-bottom: 3%;
 }
 
 .UsersTableDesignForUser {
@@ -300,8 +308,14 @@ body {
   color: white;
   margin-bottom: 10px;
   margin-left: 10px;
+}
+
+.AddUser:hover {
+  background-color: #B95A40;
 
 }
+
+
 
 .Table {
   width: calc(100%  - 20px);
@@ -444,5 +458,203 @@ body {
   border-radius: 8px;
   padding: 10px 16px;
   font-size: 14px;
-  background-color: deepskyblue;
+  background-color: #CE6B4c;
 }
+
+.btnSubmit:hover{
+  background-color: #B95A40;
+}
+
+
+.RequestHolidayDiv {
+  width: 40%;
+  background-color: white;
+  border-radius: 6px;
+
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-top: 0.5%;
+  padding-bottom: 3%;
+
+}
+
+
+.Week1To5Div {
+    width: 40%;
+    background-color: white;
+    border-radius: 6px;
+
+    padding-left: 1%;
+    padding-right: 1%;
+    padding-top: 0.5%;
+    padding-bottom: 3%;
+  }
+
+.Week6Div {
+  width: 40%;
+  background-color: white;
+  border-radius: 6px;
+
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-top: 0.5%;
+  padding-bottom: 3%;
+}
+
+.PageContentSystemSettings {
+  display: flex;
+  gap: 50px;
+  
+}
+
+.SystemSettingsInputField {
+  box-sizing: border-box;
+  width: 100%;
+  height: 30px;
+  border-radius: 6px;
+
+  border: 1.5px solid #d1d5db;
+  margin-top: 0px;
+}
+
+.SystemSettingsInputField:hover {
+ border-color: #CE6B4c;
+}
+
+.SystemSettingsInputField:focus {
+  border-color: #CE6B4c;
+  outline: none;
+}
+
+.SystemSettingsDiv p{
+  margin-bottom: 5px;
+}
+
+.SystemSettingApplyChangesDiv{
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+
+}
+
+.ApproveButtonSystemSettings {
+  background-color: #CE6B4c;
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+  width: 100%;
+  height: 40px;
+  
+  margin-top: 10px;
+}
+
+.ApproveButtonSystemSettings:hover {
+  background-color: #B95A40;
+
+}
+
+
+.InputFieldApplyDateSystemSettings{
+  border-radius: 6px;
+  height: 20px;
+  border: 1px solid #d1d5db;
+}
+
+.EarningPeriodDivSystemSettings {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.DateFieldSystemSettingsPage {
+  
+}
+
+.DateFieldSystemSettingsPage p {
+  margin-bottom: 5px;
+}
+
+.ApplyFromDateInputField {
+  box-sizing: border-box;
+  height: 30px;
+  width: 100%;
+  border-radius: 6px;
+
+
+  border: 1.5px solid #d1d5db;
+  margin-top: 0px;
+}
+
+.ApplyFromDateInputField:hover {
+  border-color: #CE6B4c;
+}
+
+.ApplyFromDateInputField:focus {
+  border-color: #CE6B4c;
+  outline: none;
+}
+
+.IncomingSystemSettingsDiv{
+  background-color: white;
+  border-radius: 6px;
+
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-top: 0.5%;
+  padding-bottom: 3%;
+}
+
+.SystemSettingsTableDesign {
+  width: 100%;
+  background-color: white;
+  border-radius: 6px;
+}
+
+.SystemSettingsTableDesignTh {
+  padding-left: 15px;
+  padding-right: 70px;
+  text-align: left;
+  padding-bottom: 15px;
+  width: 100%;
+}
+
+.SeeSystemSettingsButton {
+  background-color: #CE6B4c;
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+  width: 100px;
+  height: 35px;
+}
+
+.DropDownMenuSystemSettingsPage{
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border-radius: 6px;
+
+  border: 1.5px solid #d1d5db;
+}
+
+.DropDownMenuSystemSettingsPage:hover {
+  border-color: #CE6B4c;
+}
+
+.DropDownMenuSystemSettingsPage:focus {
+  border-color: #CE6B4c;
+  outline: none;
+}
+.EditSystemSettingsDiv {
+  width: 40%;
+  box-sizing: border-box;
+  background-color: white;
+  border-radius: 6px;
+
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-top: 0.5%;
+  padding-bottom: 3%;
+  
+  margin-top: 3%
+}
+
