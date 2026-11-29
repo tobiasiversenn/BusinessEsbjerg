@@ -152,10 +152,11 @@ public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
             newSystemSetting.Week6UsuagePeriodEndDate = usuagePeriodEndDate;
         }
 
-        DateOnly dateToday = DateOnly.FromDateTime(DateTime.Today);
-        if (currentSystemSetting.EffectiveFrom == dateToday)
+        var existingSystemSetting = db.SystemSettings().FirstOrDefault(s => s.EffectiveFrom == effectiveFromDate);
+        
+        if (existingSystemSetting != null)
         {
-            newSystemSetting.Id = currentSystemSetting.Id;
+            newSystemSetting.Id = existingSystemSetting.Id;
             db.Update(newSystemSetting);
         }
         else

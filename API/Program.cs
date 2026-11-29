@@ -115,9 +115,9 @@ using (var scope = app.Services.CreateScope())
         db.Insert(new Employee()
         {
             Id = Guid.NewGuid().ToString(),
-            Name = "James",
+            Name = "Lars",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "james@businessesbjerg.com"
+            Email = "lars@businessesbjerg.com"
 
         });
 
@@ -125,31 +125,18 @@ using (var scope = app.Services.CreateScope())
         db.Insert(new Employee()
         {
             Id = Guid.NewGuid().ToString(),
-            Name = "Michael",
+            Name = "Anders",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "michael@businessesbjerg.com"
+            Email = "anders@businessesbjerg.com"
 
         });
 
         db.Insert(new Employee()
         {
             Id = Guid.NewGuid().ToString(),
-            Name = "Henry",
+            Name = "Sofia",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "henry@businessesbjerg.com"
-
-        });
-    }
-
-
-    if (!db.Admins().Any())
-    {
-        db.Insert(new Admin()
-        {
-            Id = Guid.NewGuid().ToString(),
-            Name = "Xenia",
-            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "xenia@businessesbjerg.com"
+            Email = "Sofia@businessesbjerg.com"
 
         });
     }
@@ -159,11 +146,23 @@ using (var scope = app.Services.CreateScope())
         db.Insert(new Accountant()
         {
             Id = Guid.NewGuid().ToString(),
-            Name = "Penny",
+            Name = "Laurits",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "penny@businessesbjerg.com"
+            Email = "laurits@businessesbjerg.com"
 
         });
+
+    if (!db.Admins().Any())
+    {
+        db.Insert(new Admin()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = "Michael",
+            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
+            Email = "michael@businessesbjerg.com"
+
+        });
+    }
         
 
 
