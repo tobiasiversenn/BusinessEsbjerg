@@ -63,13 +63,23 @@
 
 
 
-<h2>Security policies for who can access what</h2>
-The system contains 3 roles which are Employee, accountant and admin. When an Employee logs in, they can only access employee related things. When an Admin logs in they can only access admin related things. And when an accountant logs in they can only access things related to the accountant role. 
-When logging in, if the credentials are incorrect and do not match an account from the system, they will not be logged in to anything. If the login is from an account from Employee, Accountant or Admin they will be signed the role they log in as and they will also get a token. This will be stored in the browsers sessionStorage.
-The system is protected so if you are in the /loginpage and you try to change the url to /adminpage, then it will not work since you need the admin role to access /adminpage. 
-The program also contains security policies in the controller endpoints. For example, the admin controller contains this line of code: 
-[Authorize(Roles = "Admin")]
-This does so only an Admin can use these HTTP-requests in the admin controller. Same thing is done in the employee controller and accountant controller queries but just different roles used in there for the protected controller endpoints
+<h2>Security</h2>
+<h3>Authentication</h3>
+<p>The program contains authentication. This is used so when a user logs in to the system with a username and password, then the login credentials must match an existing user found in the database with that username and password. If a user logs in with an incorrect username or password, they will get an error message saying invalid login credentials. If they login with a valid username and password, they will successfully be logged in to the system and the system will check which role is tied to the account and log to either the employeepage, accountantpage or adminpage depending on what the users role is.</p>
+
+<h3>Authorization</h3>
+<p>The program uses role-based authorization. This means employee can only access employee related things. Accountants can access accountant related things and admins can access admin related things. In the API layer there are different classes which manage database related things. These classes make use of the <code>Authorize[Roles = "TheRolesThatUseThis"]</code> endpoint. For example, the systemsettingqueries in the API layer has this endpoint written in the class <code>Authorize[Roles = "Admin"]</code>. This does so only users with the <code>admin</code> role can access this in the program.</p>
+
+<h3>Password hashing</h3>
+<p>The program makes use of argon2id password hashing. Argon2id is a very strong password hashing algorithm that transforms the users password into a long encrypted string. This is useful for the application in case the database is compromised. Then all the passwords will not be stored directly in the database, but they will instead be in a hashed format so that the person that compromises the database will have no use of these hashes. When a user is registered in the program, their password is stored as a hash in the database.</p>
+
+<h3>Jwt-tokens</h3>
+<p>The program makes use of Jwt-tokens (Json web tokens) which is like a long string of charachters or number that identifies a specific user. Every time a user logs in, they are generated a token alongside with the role they are signed in as. This tokens will expire after an hour. When a user isn't logged in, they have no token. When a user logs out of the program, their token and role is removed from the browsers sessionStorage. </p>
+
+
+<h3></h3>
+
+
 Summarize the current state of the project (what works, known bugs, etc)
 
 
