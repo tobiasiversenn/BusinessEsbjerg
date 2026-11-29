@@ -6,6 +6,7 @@
 <p>You can use the program in two ways, either you can open the website from this deployed link: <code>LinkToBeInserted</code></p>
 
 <h2>Users</h2>
+
 <table>
 <thead>
   <tr>
@@ -17,7 +18,35 @@
 </thead>
   <tbody>
     <tr>
-      <td></td>
+      <td>Lars</td>
+      <td>mypassword</td>
+      <td>lars@businessesbjerg.com</td>
+      <td>Employee</td>
+    </tr>
+    <tr>
+      <td>Anders</td>
+      <td>mypassword</td>
+      <td>anders@businessesbjerg.com</td>
+      <td>Employee</td>
+    </tr>
+    <tr>
+      <td>Sofia</td>
+      <td>mypassword</td>
+      <td>Sofia@businessesbjerg.com</td>
+      <td>Employee</td>
+    </tr>
+    <tr>
+      <td>Laurits</td>
+      <td>mypassword</td>
+      <td>laurits@businessesbjerg.com</td>
+      <td>Accountant</td>
+    </tr>
+    <tr>
+      <td>michael</td>
+      <td>mypassword</td>
+      <td>michael@businessesbjerg.com</td>
+      <td>Admin</td>
+    </tr>
     </tr>
   </tbody>
 </table>
