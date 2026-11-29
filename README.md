@@ -74,7 +74,7 @@
 <p>The program makes use of argon2id password hashing. Argon2id is a very strong password hashing algorithm that transforms the users password into a long encrypted string. This is useful for the application in case the database is compromised. Then all the passwords will not be stored directly in the database, but they will instead be in a hashed format so that the person that compromises the database will have no use of these hashes. When a user is registered in the program, their password is stored as a hash in the database.</p>
 
 <h3>Jwt-tokens</h3>
-<p>The program makes use of Jwt-tokens (Json web tokens) which is like a long string of charachters or number that identifies a specific user. Every time a user logs in, they are generated a token alongside with the role they are signed in as. This tokens will expire after an hour. When a user isn't logged in, they have no token. When a user logs out of the program, their token and role is removed from the browsers sessionStorage. </p>
+<p>The program makes use of Jwt-tokens (Json web tokens) which is like a long string of charachters or number that identifies a specific user. The token contains the users id, username and role. This is great because the program can then get the id of the user logged in by decoding the id from the token of the current user logged in, as in some cases the program needs the id to do specific stuff in the program. Every time a user logs in, they are generated a token alongside with the role they are signed in as. This tokens will expire after an hour. When a user isn't logged in, they have no token. When a user logs out of the program, their token and role is removed from the browsers sessionStorage. </p>
 
 
 <h3></h3>
