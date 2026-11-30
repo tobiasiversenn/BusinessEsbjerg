@@ -86,8 +86,8 @@ Summarize the current state of the project (what works, known bugs, etc)
 
 Supply link for deployed system (API (preferably link directly to swagger) and and client app)
 
-You must disclose your testing strategy (TDD / TL)
-I used the TL (test last) for this project. The reason for that is I find it easier to just kind of program, and then test the system afterward. During programming I do check that the application works as intended, so I'm like always doing E2E tests since E2E tests means testing the application that it works as intended.
+<h3>You must disclose your testing strategy (TDD / TL)</h3>
+I used the TL (test last) for this project. The reason for that is I find it simpler to program first, and then test the system afterward. During programming I do check that the application works as intended, so I'm like always doing E2E tests since E2E tests means testing the application via its graphical components that it works as intended.
 
 
 You must show a progression of your GitHub Project board (Halfway and at the end)
