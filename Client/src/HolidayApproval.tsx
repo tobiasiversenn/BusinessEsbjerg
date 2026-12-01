@@ -63,7 +63,7 @@ export function HolidayApproval() {
                                         holidayRequestId: h.id
                                         
                                     }).then(() => {
-                                        api.subtractHolidayBalance.holidayBalanceQueriesSubtractHolidayBalance({
+                                        return api.subtractHolidayBalance.holidayBalanceQueriesSubtractHolidayBalance({
                                         holidayRequestId: h.id
                                         })
                                         
