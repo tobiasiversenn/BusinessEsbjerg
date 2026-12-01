@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Projects\\BusinessEsbjerg\\API\\API.csproj": {}
+    "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\API\\API.csproj": {}
   },
   "projects": {
-    "C:\\Projects\\BusinessEsbjerg\\API\\API.csproj": {
+    "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\API\\API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\BusinessEsbjerg\\API\\API.csproj",
+        "projectUniqueName": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\API\\API.csproj",
         "projectName": "API",
-        "projectPath": "C:\\Projects\\BusinessEsbjerg\\API\\API.csproj",
+        "projectPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\API\\API.csproj",
         "packagesPath": "C:\\Users\\tobyi\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\BusinessEsbjerg\\API\\obj\\",
+        "outputPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\API\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\tobyi\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,8 +27,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -43,7 +43,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
@@ -68,7 +68,7 @@
             },
             "linq2db": {
               "target": "Package",
-              "version": "[6.5.1, )"
+              "version": "[6.6.0, )"
             }
           },
           "imports": [
@@ -90,7 +90,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -508,14 +508,14 @@
         }
       }
     },
-    "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\tobyi\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\tobyi\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -543,7 +543,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "11.0.100"
       },
       "frameworks": {
         "net10.0": {
@@ -571,7 +571,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

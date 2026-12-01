@@ -79,11 +79,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
+      "projectUniqueName": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
       "projectName": "Infrastructure",
-      "projectPath": "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
+      "projectPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\Infrastructure.csproj",
       "packagesPath": "C:\\Users\\tobyi\\.nuget\\packages\\",
-      "outputPath": "C:\\Projects\\BusinessEsbjerg\\Infrastructure\\obj\\",
+      "outputPath": "C:\\Users\\tobyi\\RiderProjects\\BusinessEsbjerg\\Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\tobyi\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -111,7 +111,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net10.0": {
@@ -139,7 +139,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.403/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

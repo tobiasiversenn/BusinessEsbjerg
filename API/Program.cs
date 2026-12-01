@@ -74,32 +74,139 @@ using (var scope = app.Services.CreateScope())
     db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<SystemSettings>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<SystemSettingChange>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
 
-
-    if (!db.GetTable<SystemSettings>().Any())
+    if (!db.SystemSettings().Any())
     {
-        db.Insert(new SystemSettings
+        db.Insert(new SystemSettings()
         {
             Id = Guid.NewGuid().ToString(),
-           
+            Week1To5MonthlyEarnings = 2.08,
+            Week1To5EarningPeriodStartDate = "2026-9-1",
+            Week1To5EarningPeriodEndDate = "2027-8-31",
+            
+            Week1To5UsuagePeriodStartDate = "2026-9-1",
+            Week1To5UsuagePeriodEndDate = "2027-12-31",
+            
+            MainHolidayLength = 15,
+            
+            MainHolidayPeriodStartDate = "1/5",
+            MainHolidayPeriodEndDate = "30/9",
+            
+            MainHolidayNotice = 3,
+            OtherHolidayNotice = 1,
+            Week6MonthlyEarnings = 3.083,
+            
+            Week6MonthlyEarningPeriodStartDate = "1/1",
+            Week6MonthlyEarningPeriodEndDate = "31/12",
+            
+            Week6UsuagePeriodStartDate = "2026-5-1",
+            Week6UsuagePeriodEndDate = "2027-4-30",
+            
+            
         });
     }
+
     
 
 
     if (!db.Employees().Any())
     {
-        db.Insert(new Employee()
+        var charles = new Employee()
         {
             Id = Guid.NewGuid().ToString(),
-            Name = "James",
+            Name = "Charles",
             PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "james@businessesbjerg.com"
+            Email = "charles@businessesbjerg.com"
 
+        };
+        db.Insert(charles);
+
+        db.Insert(new HolidayWeek1to5Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableDays = 15.00,
+            UserId = charles.Id,
+        });
+
+        db.Insert(new HolidayWeek6Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableHours = 25,
+            UserId = charles.Id,
         });
 
 
-        db.Insert(new Employee()
+        
+        
+        var anders = new Employee()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = "Anders",
+            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
+            Email = "anders@businessesbjerg.com"
+
+        };
+        db.Insert(anders);
+        db.Insert(new HolidayWeek1to5Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableDays = 8,
+            UserId = anders.Id
+        });
+        db.Insert(new HolidayWeek6Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableHours = 13,
+            UserId = anders.Id
+            
+        });
+        
+        
+        
+        
+        var sofia = new Employee()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = "Sofia",
+            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
+            Email = "Sofia@businessesbjerg.com"
+
+        };
+        db.Insert(sofia);
+        db.Insert(new HolidayWeek1to5Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableDays = 18,
+            UserId = sofia.Id
+        });
+        db.Insert(new HolidayWeek6Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableHours = 5,
+            UserId = sofia.Id,
+
+        });
+
+    }
+
+    
+    if (!db.Accountants().Any())
+    {
+        db.Insert(new Accountant()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = "Laurits",
+            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
+            Email = "laurits@businessesbjerg.com"
+
+        });
+
+    if (!db.Admins().Any())
+    {
+        db.Insert(new Admin()
         {
             Id = Guid.NewGuid().ToString(),
             Name = "Michael",
@@ -107,40 +214,7 @@ using (var scope = app.Services.CreateScope())
             Email = "michael@businessesbjerg.com"
 
         });
-
-        db.Insert(new Employee()
-        {
-            Id = Guid.NewGuid().ToString(),
-            Name = "Henry",
-            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "henry@businessesbjerg.com"
-
-        });
     }
-
-
-    if (!db.Admins().Any())
-    {
-        db.Insert(new Admin()
-        {
-            Id = Guid.NewGuid().ToString(),
-            Name = "Xenia",
-            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "xenia@businessesbjerg.com"
-
-        });
-    }
-
-    if (!db.Accountants().Any())
-    {
-        db.Insert(new Accountant()
-        {
-            Id = Guid.NewGuid().ToString(),
-            Name = "Penny",
-            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
-            Email = "penny@businessesbjerg.com"
-
-        });
         
 
 

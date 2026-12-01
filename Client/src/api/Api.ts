@@ -17,6 +17,31 @@ export interface Admin {
   email?: string;
 }
 
+export interface HolidayWeek1To5Balance {
+  id?: string;
+  /** @format double */
+  availableDays?: number;
+  /** @format int32 */
+  availableHours?: number;
+  userId?: string;
+  employee?: Employee;
+}
+
+export interface Employee {
+  id?: string;
+  name?: string;
+  passwordHash?: string;
+  email?: string;
+}
+
+export interface HolidayWeek6Balance {
+  id?: string;
+  /** @format double */
+  availableHours?: number;
+  userId?: string;
+  employee?: Employee;
+}
+
 export interface LoginResponse {
   token?: string;
   role?: string;
@@ -27,14 +52,41 @@ export interface LoginRequest {
   password?: string;
 }
 
-export interface Accountant {
+export interface SystemSettingChange {
   id?: string;
-  name?: string;
-  passwordHash?: string;
-  email?: string;
+  changedColumn?: string;
+  newValue?: string;
+  /** @format date */
+  effectiveFrom?: string;
 }
 
-export interface Employee {
+export interface SystemSettings {
+  id?: string;
+  /** @format double */
+  week1To5MonthlyEarnings?: number;
+  week1To5EarningPeriodStartDate?: string;
+  week1To5EarningPeriodEndDate?: string;
+  week1To5UsuagePeriodStartDate?: string;
+  week1To5UsuagePeriodEndDate?: string;
+  /** @format int32 */
+  mainHolidayLength?: number;
+  mainHolidayPeriodStartDate?: string;
+  mainHolidayPeriodEndDate?: string;
+  /** @format int32 */
+  mainHolidayNotice?: number;
+  /** @format int32 */
+  otherHolidayNotice?: number;
+  /** @format double */
+  week6MonthlyEarnings?: number;
+  week6MonthlyEarningPeriodStartDate?: string;
+  week6MonthlyEarningPeriodEndDate?: string;
+  week6UsuagePeriodStartDate?: string;
+  week6UsuagePeriodEndDate?: string;
+  /** @format date */
+  effectiveFrom?: string;
+}
+
+export interface Accountant {
   id?: string;
   name?: string;
   passwordHash?: string;
@@ -51,7 +103,7 @@ export interface HolidayRequest {
   holidayAccount?: string;
   /** @format int32 */
   requestedDays?: number;
-  /** @format decimal */
+  /** @format double */
   requestedHours?: number;
   status?: string;
   /** @format date */
@@ -74,6 +126,50 @@ export interface AdminQueriesEditAdminParams {
   adminId?: string;
   newUsername?: string;
   newPassword?: string;
+}
+
+export interface HolidayBalanceQueriesSubtractHolidayBalanceParams {
+  holidayRequestId?: string;
+}
+
+export interface SystemSettingChangeQueriesPostSystemSettingChangeParams {
+  Id?: string;
+  ChangedColumn?: string;
+  NewValue?: string;
+  /** @format date */
+  EffectiveFrom?: string;
+}
+
+export interface SystemSettingQueriesPostSystemSettingParams {
+  Id?: string;
+  /** @format double */
+  Week1To5MonthlyEarnings?: number;
+  Week1To5EarningPeriodStartDate?: string;
+  Week1To5EarningPeriodEndDate?: string;
+  Week1To5UsuagePeriodStartDate?: string;
+  Week1To5UsuagePeriodEndDate?: string;
+  /** @format int32 */
+  MainHolidayLength?: number;
+  MainHolidayPeriodStartDate?: string;
+  MainHolidayPeriodEndDate?: string;
+  /** @format int32 */
+  MainHolidayNotice?: number;
+  /** @format int32 */
+  OtherHolidayNotice?: number;
+  /** @format double */
+  Week6MonthlyEarnings?: number;
+  Week6MonthlyEarningPeriodStartDate?: string;
+  Week6MonthlyEarningPeriodEndDate?: string;
+  Week6UsuagePeriodStartDate?: string;
+  Week6UsuagePeriodEndDate?: string;
+  /** @format date */
+  EffectiveFrom?: string;
+}
+
+export interface SystemSettingQueriesPostSystemSettingWithAChangedParameterParams {
+  parameterName?: string;
+  parameterValue?: string;
+  effectiveFrom?: string;
 }
 
 export interface AccountantQueriesPostAccountantParams {
@@ -120,7 +216,7 @@ export interface HolidayRequestQueriesCreateHolidayRequestParams {
   HolidayAccount?: string;
   /** @format int32 */
   RequestedDays?: number;
-  /** @format decimal */
+  /** @format double */
   RequestedHours?: number;
   Status?: string;
   /** @format date */
@@ -475,6 +571,59 @@ export class Api<
         ...params,
       }),
   };
+  getWeek1To5HolidayBalance = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesGetWeek1To5HolidayBalance
+     * @request GET:/GetWeek1To5HolidayBalance
+     */
+    holidayBalanceQueriesGetWeek1To5HolidayBalance: (
+      params: RequestParams = {},
+    ) =>
+      this.request<HolidayWeek1To5Balance, any>({
+        path: `/GetWeek1To5HolidayBalance`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  subtractHolidayBalance = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesSubtractHolidayBalance
+     * @request GET:/SubtractHolidayBalance
+     */
+    holidayBalanceQueriesSubtractHolidayBalance: (
+      query: HolidayBalanceQueriesSubtractHolidayBalanceParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/SubtractHolidayBalance`,
+        method: "GET",
+        query: query,
+        ...params,
+      }),
+  };
+  getWeek6HolidayBalance = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesGetWeek6HolidayBalance
+     * @request GET:/GetWeek6HolidayBalance
+     */
+    holidayBalanceQueriesGetWeek6HolidayBalance: (params: RequestParams = {}) =>
+      this.request<HolidayWeek6Balance, any>({
+        path: `/GetWeek6HolidayBalance`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
   login = {
     /**
      * No description
@@ -493,18 +642,112 @@ export class Api<
         ...params,
       }),
   };
-  getSystemSettings = {
+  getSystemSettingChanges = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingChangeQueries
+     * @name SystemSettingChangeQueriesGetSystemSettingChanges
+     * @request GET:/GetSystemSettingChanges
+     */
+    systemSettingChangeQueriesGetSystemSettingChanges: (
+      params: RequestParams = {},
+    ) =>
+      this.request<SystemSettingChange[], any>({
+        path: `/GetSystemSettingChanges`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postSystemSettingChange = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingChangeQueries
+     * @name SystemSettingChangeQueriesPostSystemSettingChange
+     * @request POST:/PostSystemSettingChange
+     */
+    systemSettingChangeQueriesPostSystemSettingChange: (
+      query: SystemSettingChangeQueriesPostSystemSettingChangeParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSystemSettingChange`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  getSystemSettingsCurrentlyInUse = {
     /**
      * No description
      *
      * @tags SystemSettingQueries
-     * @name SystemSettingQueriesGetSystemSettings
-     * @request GET:/GetSystemSettings
+     * @name SystemSettingQueriesGetSystemSettingsCurrentlyInUse
+     * @request GET:/GetSystemSettingsCurrentlyInUse
      */
-    systemSettingQueriesGetSystemSettings: (params: RequestParams = {}) =>
-      this.request<void, any>({
-        path: `/GetSystemSettings`,
+    systemSettingQueriesGetSystemSettingsCurrentlyInUse: (
+      params: RequestParams = {},
+    ) =>
+      this.request<SystemSettings, any>({
+        path: `/GetSystemSettingsCurrentlyInUse`,
         method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  getAllSystemSettings = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingQueries
+     * @name SystemSettingQueriesGetAllSystemSettings
+     * @request GET:/GetAllSystemSettings
+     */
+    systemSettingQueriesGetAllSystemSettings: (params: RequestParams = {}) =>
+      this.request<SystemSettings[], any>({
+        path: `/GetAllSystemSettings`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postSystemSetting = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingQueries
+     * @name SystemSettingQueriesPostSystemSetting
+     * @request POST:/PostSystemSetting
+     */
+    systemSettingQueriesPostSystemSetting: (
+      query: SystemSettingQueriesPostSystemSettingParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSystemSetting`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  postSystemSettingWithAChangedParameter = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingQueries
+     * @name SystemSettingQueriesPostSystemSettingWithAChangedParameter
+     * @request POST:/PostSystemSettingWithAChangedParameter
+     */
+    systemSettingQueriesPostSystemSettingWithAChangedParameter: (
+      query: SystemSettingQueriesPostSystemSettingWithAChangedParameterParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSystemSettingWithAChangedParameter`,
+        method: "POST",
+        query: query,
         ...params,
       }),
   };
@@ -666,7 +909,7 @@ export class Api<
       query: HolidayRequestQueriesCreateHolidayRequestParams = {},
       params: RequestParams = {},
     ) =>
-      this.request<void, any>({
+      this.request<Blob, any>({
         path: `/CreateHolidayRequest`,
         method: "POST",
         query: query,

@@ -30,7 +30,7 @@ public class HolidayRequest
     public int RequestedDays { get; set; }
 
     [Column]
-    public decimal RequestedHours { get; set; }
+    public double RequestedHours { get; set; }
 
     [Column]
     public string Status { get; set; } = "Pending";
