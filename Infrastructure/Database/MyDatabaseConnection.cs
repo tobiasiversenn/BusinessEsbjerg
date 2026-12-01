@@ -18,4 +18,8 @@ public class MyDatabaseConnection(DataOptions<MyDatabaseConnection> dataopts) : 
     public ITable<SystemSettings> SystemSettings() => this.GetTable<SystemSettings>();
     
     public ITable<SystemSettingChange> SystemSettingChange() => this.GetTable<SystemSettingChange>();
+    
+    public ITable<HolidayWeek1to5Balance> HolidayWeek1to5Balance() => this.GetTable<HolidayWeek1to5Balance>();
+    
+    public ITable<HolidayWeek6Balance> Week6Balance() => this.GetTable<HolidayWeek6Balance>();
 }

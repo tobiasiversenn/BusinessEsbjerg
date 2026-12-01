@@ -17,6 +17,31 @@ export interface Admin {
   email?: string;
 }
 
+export interface HolidayWeek1To5Balance {
+  id?: string;
+  /** @format double */
+  availableDays?: number;
+  /** @format int32 */
+  availableHours?: number;
+  userId?: string;
+  employee?: Employee;
+}
+
+export interface Employee {
+  id?: string;
+  name?: string;
+  passwordHash?: string;
+  email?: string;
+}
+
+export interface HolidayWeek6Balance {
+  id?: string;
+  /** @format double */
+  availableHours?: number;
+  userId?: string;
+  employee?: Employee;
+}
+
 export interface LoginResponse {
   token?: string;
   role?: string;
@@ -68,13 +93,6 @@ export interface Accountant {
   email?: string;
 }
 
-export interface Employee {
-  id?: string;
-  name?: string;
-  passwordHash?: string;
-  email?: string;
-}
-
 export interface HolidayRequest {
   id?: string;
   userId?: string;
@@ -85,7 +103,7 @@ export interface HolidayRequest {
   holidayAccount?: string;
   /** @format int32 */
   requestedDays?: number;
-  /** @format decimal */
+  /** @format double */
   requestedHours?: number;
   status?: string;
   /** @format date */
@@ -108,6 +126,10 @@ export interface AdminQueriesEditAdminParams {
   adminId?: string;
   newUsername?: string;
   newPassword?: string;
+}
+
+export interface HolidayBalanceQueriesSubtractHolidayBalanceParams {
+  holidayRequestId?: string;
 }
 
 export interface SystemSettingChangeQueriesPostSystemSettingChangeParams {
@@ -194,7 +216,7 @@ export interface HolidayRequestQueriesCreateHolidayRequestParams {
   HolidayAccount?: string;
   /** @format int32 */
   RequestedDays?: number;
-  /** @format decimal */
+  /** @format double */
   RequestedHours?: number;
   Status?: string;
   /** @format date */
@@ -549,6 +571,59 @@ export class Api<
         ...params,
       }),
   };
+  getWeek1To5HolidayBalance = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesGetWeek1To5HolidayBalance
+     * @request GET:/GetWeek1To5HolidayBalance
+     */
+    holidayBalanceQueriesGetWeek1To5HolidayBalance: (
+      params: RequestParams = {},
+    ) =>
+      this.request<HolidayWeek1To5Balance, any>({
+        path: `/GetWeek1To5HolidayBalance`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  subtractHolidayBalance = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesSubtractHolidayBalance
+     * @request GET:/SubtractHolidayBalance
+     */
+    holidayBalanceQueriesSubtractHolidayBalance: (
+      query: HolidayBalanceQueriesSubtractHolidayBalanceParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/SubtractHolidayBalance`,
+        method: "GET",
+        query: query,
+        ...params,
+      }),
+  };
+  getWeek6HolidayBalance = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesGetWeek6HolidayBalance
+     * @request GET:/GetWeek6HolidayBalance
+     */
+    holidayBalanceQueriesGetWeek6HolidayBalance: (params: RequestParams = {}) =>
+      this.request<HolidayWeek6Balance, any>({
+        path: `/GetWeek6HolidayBalance`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
   login = {
     /**
      * No description
@@ -834,7 +909,7 @@ export class Api<
       query: HolidayRequestQueriesCreateHolidayRequestParams = {},
       params: RequestParams = {},
     ) =>
-      this.request<void, any>({
+      this.request<Blob, any>({
         path: `/CreateHolidayRequest`,
         method: "POST",
         query: query,

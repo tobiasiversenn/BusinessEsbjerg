@@ -382,19 +382,17 @@ body {
 }
 
 .RequestHolidayDiv {
-  width: 40%;
+  width: 60%;
   background-color: white;
   border-radius: 6px;
-
   padding-left: 1%;
   padding-right: 1%;
-  padding-top: 0.5%;
   padding-bottom: 3%;
 
 }
 
 .HolidayBalanceDiv {
-  width: 40%;
+  width: 50%;
   background-color: white;
   border-radius: 8px;
 
@@ -463,19 +461,6 @@ body {
 
 .btnSubmit:hover{
   background-color: #B95A40;
-}
-
-
-.RequestHolidayDiv {
-  width: 40%;
-  background-color: white;
-  border-radius: 6px;
-
-  padding-left: 1%;
-  padding-right: 1%;
-  padding-top: 0.5%;
-  padding-bottom: 3%;
-
 }
 
 
@@ -658,3 +643,7 @@ body {
   margin-top: 3%
 }
 
+
+.SelectHolidayDiv {
+  padding-bottom: 3%;
+}

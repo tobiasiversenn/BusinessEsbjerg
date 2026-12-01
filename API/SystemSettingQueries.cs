@@ -9,7 +9,7 @@ namespace API;
 
 public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin, Employee, Accountant")]
     [HttpGet(nameof(GetSystemSettingsCurrentlyInUse))]
     public SystemSettings? GetSystemSettingsCurrentlyInUse()
     {

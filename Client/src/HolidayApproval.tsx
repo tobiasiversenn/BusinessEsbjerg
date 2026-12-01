@@ -14,8 +14,7 @@ export function HolidayApproval() {
             })
 
     }, []);
-
-
+    
 
     return (
         <>
@@ -62,7 +61,14 @@ export function HolidayApproval() {
                                 <button className="ApproveButton" onClick={() => {
                                     api.approveHolidayRequest.holidayRequestQueriesApproveHolidayRequest({
                                         holidayRequestId: h.id
+                                        
                                     }).then(() => {
+                                        api.subtractHolidayBalance.holidayBalanceQueriesSubtractHolidayBalance({
+                                        holidayRequestId: h.id
+                                        })
+                                        
+                                    })
+                                        .then(() => {
                                         setHolidayRequests(currentHolidayRequests => currentHolidayRequests.filter(holidayRequest => holidayRequest.id != h.id))
                                     })
                                     

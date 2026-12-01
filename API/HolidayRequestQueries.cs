@@ -14,20 +14,47 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
 {
     [Authorize(Roles = "Employee")]
     [HttpPost(nameof(CreateHolidayRequest))]
-    public void CreateHolidayRequest(HolidayRequest holidayRequest)
+    public IActionResult CreateHolidayRequest(HolidayRequest holidayRequest)
     {
+        var userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        int totalDaysRequested = calculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate);
+        
+        if (holidayRequest.HolidayAccount == "Weeks 1-5")
+        {
+            var holidayBalance = db.HolidayWeek1to5Balance().FirstOrDefault(hb => hb.UserId == userid);
+            var availableHolidaysOnBalance = holidayBalance.availableDays;
+            if (totalDaysRequested > availableHolidaysOnBalance)
+            {
+                return BadRequest("You don't have enough holiday available to use");
+            }
+        }
+        
+        else if (holidayRequest.HolidayAccount == "Week 6")
+        {
+            var holidayBalance = db.Week6Balance().FirstOrDefault(hb => hb.UserId == userid);
+            var availableHolidaysOnBalance = holidayBalance.availableHours;
+            if (totalDaysRequested > availableHolidaysOnBalance)
+            {
+                return BadRequest("You don't have enough holiday available to use");
+            }
+
+            
+        }
+        
+        
         holidayRequest.Id = Guid.NewGuid().ToString();
         
-        var userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
         
         holidayRequest.UserId = userid;
 
          int calculateRequestedDays(DateOnly startDate, DateOnly endDate)
         {
-            int totalDays = endDate.DayNumber  - startDate.DayNumber;
+            int totalDays = endDate.DayNumber  - startDate.DayNumber + 1;
             Console.WriteLine("Total holiday days: " + totalDays);
             return totalDays;
         }
+         
          
          holidayRequest.RequestedDays = calculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate);
 
@@ -36,6 +63,7 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
          holidayRequest.Status = "Pending";
 
         db.Insert(holidayRequest);
+        return Ok();
     }
     
     
@@ -72,5 +100,7 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         return db.HolidayRequests().LoadWith(h => h.Employee).Where(h => h.UserId == userId && (h.Status == "Pending" || h.Status == "Approved" || h.Status == "Declined")).ToList();
     }
+    
+    
     
 }

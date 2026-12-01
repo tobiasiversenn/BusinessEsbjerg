@@ -1,0 +1,17 @@
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\bin\Debug\net10.0\BusinessEsbjerg.exe
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\bin\Debug\net10.0\BusinessEsbjerg.deps.json
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\bin\Debug\net10.0\BusinessEsbjerg.runtimeconfig.json
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\bin\Debug\net10.0\BusinessEsbjerg.runtimeconfig.dev.json
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\bin\Debug\net10.0\BusinessEsbjerg.dll
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\bin\Debug\net10.0\BusinessEsbjerg.pdb
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.AssemblyInfoInputs.cache
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.AssemblyInfo.cs
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.csproj.CoreCompileInputs.cache
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.sourcelink.json
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.dll
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\refint\BusinessEsbjerg.dll
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.pdb
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\BusinessEsbjerg.genruntimeconfig.cache
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\ref\BusinessEsbjerg.dll
+C:\Users\tobyi\RiderProjects\BusinessEsbjerg\BusinessEsbjerg\obj\Debug\net10.0\Business.FCC6232F.Up2Date
