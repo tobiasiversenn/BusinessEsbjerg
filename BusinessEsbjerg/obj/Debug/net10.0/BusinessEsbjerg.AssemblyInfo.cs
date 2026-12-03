@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BusinessEsbjerg")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+40ae0c7d1fad4dc2dd32b5e18447d320fda243ef")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ddb981a55f93c6dc0db0cd61fabedac29e167af")]
 [assembly: System.Reflection.AssemblyProductAttribute("BusinessEsbjerg")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BusinessEsbjerg")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
