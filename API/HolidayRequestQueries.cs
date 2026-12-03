@@ -33,8 +33,9 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
         else if (holidayRequest.HolidayAccount == "Week 6")
         {
             var holidayBalance = db.Week6Balance().FirstOrDefault(hb => hb.UserId == userid);
-            var availableHolidaysOnBalance = holidayBalance.availableHours;
-            if (totalDaysRequested > availableHolidaysOnBalance)
+            var availableHolidayHoursOnBalance = holidayBalance.availableHours;
+            // This only assumes that the holiday is 7 hours, but Mondays-Thursdays are 7.5 hours and friday 7 hours
+            if (totalDaysRequested * 7 > availableHolidayHoursOnBalance)
             {
                 return BadRequest("You don't have enough holiday available to use");
             }
@@ -100,7 +101,23 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         return db.HolidayRequests().LoadWith(h => h.Employee).Where(h => h.UserId == userId && (h.Status == "Pending" || h.Status == "Approved" || h.Status == "Declined")).ToList();
     }
-    
-    
-    
+
+
+    [Authorize(Roles = "Accountant")]
+    [HttpPost(nameof(AssignHolidayToEveryone))]
+    public void AssignHolidayToEveryone()
+    {
+        var Employees = db.Employees().ToList();
+        foreach (var employee in Employees)
+        {
+            var week1to5balance = db.HolidayWeek1to5Balance().FirstOrDefault(hb => hb.UserId == employee.Id);
+            var week6balance =  db.Week6Balance().FirstOrDefault(hb => hb.UserId == employee.Id);
+            week1to5balance.MonthlyBalanceIncreaseHolidays();
+            week6balance.MonthlyBalanceIncreaseHolidays();
+            db.Update(week1to5balance);
+            db.Update(week6balance);
+        }
+
+        
+    }
 }

@@ -988,6 +988,23 @@ export class Api<
         ...params,
       }),
   };
+  assignHolidayToEveryone = {
+    /**
+     * No description
+     *
+     * @tags HolidayRequestQueries
+     * @name HolidayRequestQueriesAssignHolidayToEveryone
+     * @request POST:/AssignHolidayToEveryone
+     */
+    holidayRequestQueriesAssignHolidayToEveryone: (
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/AssignHolidayToEveryone`,
+        method: "POST",
+        ...params,
+      }),
+  };
 }
 export const api = new Api({
   baseApiParams: {
