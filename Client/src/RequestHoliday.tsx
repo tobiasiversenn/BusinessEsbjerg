@@ -58,7 +58,7 @@ export function RequestHoliday() {
 
                 <div className="SelectHolidayDiv">
                     <div className="FormField">
-                        <label className="RequestHolidayAlignTextToLeft">Select holiday type</label>
+                        <label className="SelectHolidayType">Select holiday type</label>
                         <select className="InputFieldRequestHoliday" value={holidayType} onChange={(e) => setHolidayType(e.target.value)} required>
                             <option value="Normal holiday" onChange={(e) => setHolidayType(e.target.value)}>Normal holiday</option>
                             <option value="Summer holiday" onChange={(e) => setHolidayType(e.target.value)}>Summer holiday</option>
@@ -107,12 +107,10 @@ export function RequestHoliday() {
                     }).then(() => {
                         setStartDate("");
                         setEndDate("")
-                        setHolidayAccount("");
                     }).catch(() => {
                         alert("You don't have enough holidays for this requested period")
                         setStartDate("");
                         setEndDate("");
-                        setHolidayAccount("");
                     })
                 }
                 }>Submit</button>
@@ -120,24 +118,83 @@ export function RequestHoliday() {
                 
             </div>
                 
+                    <div className="HolidayBalanceAndPublicHolidaysContainer">
                 <div className="HolidayBalanceDiv">
                     <h1>Your current holiday balance</h1>
-                    <h2>Weeks 1-5 balance: </h2>
-                    <p>You currently have {currentWeek1To5HolidayBalance?.availableDays} days of holiday to use</p>
-                    <p>Earning period spans from {systemSettingsCurrentlyInUse?.week1To5EarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5EarningPeriodEndDate}</p>
-                    <p>Usuage period spans from {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodEndDate}</p>
-                    <p>You earn {systemSettingsCurrentlyInUse?.week1To5MonthlyEarnings} days of holiday per month in the earning period</p>
+                    
+                    <div className="HolidayBalanceContainerWithoutHeader">
                         
+                    <div className="DivContainerWeek1to5">
+                    <h2>Weeks 1-5 balance: </h2>
+                    
+                    <div className="HolidayBalanceDivContainer">
+                    <p>Holidays available</p>
+                    <p>{currentWeek1To5HolidayBalance?.availableDays} days of holiday to use</p>
+                    </div>
+                    
+                    <div className="HolidayBalanceDivContainer"><p>Earning period:</p>
+                    <p>{systemSettingsCurrentlyInUse?.week1To5EarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5EarningPeriodEndDate}</p>
+                    </div>
+                    
+                    <div className="HolidayBalanceDivContainer">
+                        <p>Usuage period:</p>
+                        <p>{systemSettingsCurrentlyInUse?.week1To5UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodEndDate}</p>
+                    </div>
+                    
+                    
+                    <div className="HolidayBalanceDivContainer">
+                    <p>Monthly accrual:</p>
+                    <p>{systemSettingsCurrentlyInUse?.week1To5MonthlyEarnings} days of holiday per month</p>
+                    </div>
+                    </div>
+                    
+                    <div className="DivContainerWeek6">
                     <h2>Weeks 6 balance</h2>
-                    <p>You currently have {currentWeek6HolidayBalance?.availableHours} hours of holiday to use</p>
-                    <p>Earning period spans from {systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodEndDate}</p>
-                    <p>Usuage period spans from {systemSettingsCurrentlyInUse?.week6UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsuagePeriodEndDate}</p>
-                    <p>You earn {systemSettingsCurrentlyInUse?.week6MonthlyEarnings} hours of holiday per month in the earning period</p>
+                    <div className="HolidayBalanceDivContainer">
+                    <p>Holidays available</p>
+                    <p>{currentWeek6HolidayBalance?.availableHours} hours of holiday to use</p>
+                    </div>
+                    
+                    <div className="HolidayBalanceDivContainer">
+                        <p>Earning period: </p>
+                        <p>{systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodEndDate}</p>
+                    </div>
+                    
+                    <div className="HolidayBalanceDivContainer">
+                        <p>Usuage period: </p>
+                        <p>{systemSettingsCurrentlyInUse?.week6UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsuagePeriodEndDate}</p>
+                    </div>
+                   
+                    <div className="HolidayBalanceDivContainer">
+                    <p>Monthly accrual:</p>
+                    <p>{systemSettingsCurrentlyInUse?.week6MonthlyEarnings} hours of holiday per month</p>
                 </div>
+                    
+                        
+                        
+                        
+                    </div>
+                </div>
+                   
+                </div>
+                    
+                    
+                    <div className="PublicHolidaysDiv">
+                        <h2>Public holidays</h2>
+                        <p>1 January, New years day</p>
+                        <p>25 March, Maundy Thursday</p>
+                        <p>26 March, Good Friday </p>
+                        <p>28 March, Easter Sunday</p>
+                    </div>
 
+
+                    </div>
+                    
+                    
+                    
+                </div>
                 </div>
                 
-            </div>
     
         </>
     )

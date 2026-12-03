@@ -10,7 +10,7 @@ namespace Api;
 
 public class EmployeeQueries(MyDatabaseConnection db) : ControllerBase
 {
-    [Authorize(Roles = "Accountant, Admin")]
+    [Authorize(Roles = "Employee, Accountant, Admin")]
     [HttpGet(nameof(GetAllEmployees))]
     public List<Employee> GetAllEmployees()
     {

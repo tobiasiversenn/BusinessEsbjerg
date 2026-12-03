@@ -246,7 +246,6 @@ body {
   text-align: left;
   padding-bottom: 15px;
   width: 100%;
-
 }
 
 
@@ -388,17 +387,30 @@ body {
   padding-left: 1%;
   padding-right: 1%;
   padding-bottom: 3%;
-
 }
 
+.PublicHolidaysDiv{
+  width: 100%;
+  background-color: white;
+  border-radius: 6px;
+  padding-left: 2%;
+  padding-right: 1%;
+  padding-bottom: 3%;
+}
+
+
+
 .HolidayBalanceDiv {
-  width: 50%;
+  display: flex;
+  flex-direction: column;
+  
+  
+  width: 100%;
   background-color: white;
   border-radius: 8px;
 
-  padding-left: 1%;
+  padding-left: 2%;
   padding-right: 1%;
-  padding-top: 0.5%;
   padding-bottom: 3%;
 }
 
@@ -415,7 +427,9 @@ body {
   gap: 5px;
 }
 
-
+.HolidayBalanceContainerWithoutHeader{
+  display: flex;
+}
 
 
 
@@ -445,12 +459,13 @@ body {
 
 .PageContentRequestHoliday {
   display: flex;
-  gap: 50px;
+  gap: 15px;
+  align-items: flex-start;
 }
 
 .btnSubmit {
   width: 100%;
-  height: 10%;
+  height: 8%;
 
   border: 1px solid #414141;
   border-radius: 8px;
@@ -646,4 +661,142 @@ body {
 
 .SelectHolidayDiv {
   padding-bottom: 3%;
+}
+
+.btnAssignHolidayToEveryone {
+  width: 100%;
+  height: 10%;
+
+  border: 1px solid #414141;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  background-color: #CE6B4c;
+}
+
+.btnAssignHolidayToEveryone:hover{
+  background-color: #B95A40;
+}
+
+.AssignHolidayToEveryoneDiv {
+  width: 60%;
+  background-color: white;
+  border-radius: 6px;
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-bottom: 3%;
+
+}
+
+.CalenderTableDesign {
+  width: 100%;
+  background-color: white;
+  border-radius: 6px;
+  padding-bottom: 1%;
+}
+
+.HolidayCalenderTableDesignTh {
+  text-align: center;
+  padding-bottom: 15px;
+  width: 100%;
+}
+
+.EmployeeTh {
+  padding-left: 15px;
+  padding-right: 100px;
+  text-align: left;
+  padding-bottom: 15px;
+  width: 100%;
+}
+
+.TableCalender {
+  width: calc(100%  - 20px);
+  table-layout: fixed;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 30px;
+  margin-left: 10px;
+
+  border-collapse: collapse;
+
+
+}
+
+.TableCalender td {
+  border-bottom: 1px solid #e2e8f0;
+  padding-top:20px;
+  border: 1.5px solid black;
+
+
+}
+
+.TableCalender th {
+  background-color: #f8fafc;
+  padding-top: 20px;
+  border: 1.5px solid black;
+
+}
+
+.HolidayCalenderTableTh {
+  text-align: center;
+  padding-bottom: 15px;
+  width: 100%;
+  border: 1.5px solid black;
+}
+
+.InputFieldSelectMonth {
+  width: 100%;
+  border-radius: 8px;
+  height: 40px;
+  border: 1px solid #d1d5db;
+  background-color: white;
+  color: black;
+}
+
+.SelectMonthCalender {
+  width: 20%;
+  border-radius: 8px;
+  height: 40px;
+  border: 1px solid #d1d5db;
+  background-color: white;
+  color: black;
+  margin-left: 10px;
+  margin-bottom: 15px;
+}
+
+.SelectMonthLabelText {
+  margin-left: 10px;
+}
+
+.HolidayBalanceDivContainer{
+  margin-bottom: 10px;
+}
+.HolidayBalanceDivContainer p{
+margin: 0;
+}
+
+
+.DivContainerWeek1to5 {
+  flex: 1;
+}
+
+.DivContainerWeek1to5 h1, h2 {
+  margin-top: 0;
+}
+
+
+.DivContainerWeek6 {
+  flex: 1;
+}
+
+.RequestHolidayDiv h1, .HolidayBalanceDiv h1 {
+  margin-top: 5px;
+}
+
+.HolidayBalanceAndPublicHolidaysContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+  width: 40%;
+
 }
