@@ -54,4 +54,16 @@ public class HolidayBalanceQueries(MyDatabaseConnection db) : ControllerBase
         return holidayWeek6BalanceForUser;
 
     }
+
+    [Authorize(Roles = "Employee, Accountant")]
+    [HttpGet(nameof(GetApprovedHolidays))]
+    public List<HolidayRequest> GetApprovedHolidays()
+    {
+        var holidays = db.HolidayRequests().Where(h => h.Status == "Approved").LoadWith(h => h.Employee).ToList();
+        return holidays;
+    }
+    
+    
+
+    
 }

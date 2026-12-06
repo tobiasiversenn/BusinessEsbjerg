@@ -4,17 +4,76 @@ import {RequestHoliday} from "@/RequestHoliday.tsx";
 
 export function Calender() {
     const [employees, setEmployees] = useState<Employee[]>([]);
-    const [selectedMonth, setSelectedMonth] = useState<string>("");
+    const [selectedMonth, setSelectedMonth] = useState<string>("January");
+    const [selectedYear, setSelectedYear] = useState<number>(2027);
     
     const [approvedHolidays, setApprovedHolidays] = useState<HolidayRequest[]>()
     
+    var daysInMonth = 31;
+    var monthNumber = 0;
+    if (selectedMonth == "January"){
+        daysInMonth = 31;
+        monthNumber = 1;
+        
+    }
+    else if (selectedMonth == "February"){
+        daysInMonth = 28;
+        monthNumber = 2;
+    }
+    else if(selectedMonth == "March"){
+        daysInMonth = 31;
+        monthNumber = 3;
+    }
+    else if (selectedMonth == "April"){
+        daysInMonth = 30;
+        monthNumber = 4;
+    }
+    else if (selectedMonth == "May"){
+        daysInMonth = 31;
+        monthNumber = 5;
+    }
+    else if (selectedMonth == "June"){
+        daysInMonth = 30;
+        monthNumber = 6;
+    }
+    else if (selectedMonth == "July"){
+        daysInMonth = 31;
+        monthNumber = 7;
+    }
+    else if(selectedMonth == "August"){
+        daysInMonth = 31;
+        monthNumber = 8;
+    }
+    else if (selectedMonth == "September"){
+        daysInMonth = 30;
+        monthNumber = 9;
+    }
+    else if (selectedMonth == "October"){
+        daysInMonth = 31;
+        monthNumber = 10;
+    }
+    else if (selectedMonth == "November"){
+        daysInMonth = 30;
+        monthNumber = 11;
+    }
+    else if (selectedMonth == "December"){
+        daysInMonth = 31;
+        monthNumber = 12;
+    }
     useEffect(() => {
         api.getAllEmployees.employeeQueriesGetAllEmployees()
             .then((r: Employee[]) => {
                 setEmployees(r);
             })
         
-        
+        api.getApprovedHolidays.holidayBalanceQueriesGetApprovedHolidays()
+            .then((r: HolidayRequest[]) => {
+                setApprovedHolidays(r);
+                
+                r.map((approvedholiday) => {
+                    console.log(approvedholiday);
+                })
+        })
         
 
     }, []);
@@ -27,7 +86,9 @@ export function Calender() {
                 <div className="CalenderTableDesign">
                     <h2 className="TableHeader">Holiday calender</h2>
                     <div className="FormField">
-                    <label className="SelectMonthLabelText">Select holiday type</label>
+                    <label className="SelectMonthLabelText">Select holiday month</label>
+                        
+                        
                     </div>
                     <select className="SelectMonthCalender" value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} required>
                         <option value="January" onChange={(e) => setSelectedMonth(e.target.value)}>January</option>
@@ -42,46 +103,36 @@ export function Calender() {
                         <option value="October" onChange={(e) => setSelectedMonth(e.target.value)}>October</option>
                         <option value="November" onChange={(e) => setSelectedMonth(e.target.value)}>November</option>
                         <option value="December" onChange={(e) => setSelectedMonth(e.target.value)}>December</option>
+                    </select>
+                    
+                    <div className="FormField">
+                    <label className="SelectMonthLabelText">Select year </label>
+                    </div>
+
+                    <select className="SelectMonthCalender" value={selectedYear} onChange={(e) => setSelectedYear(Number(e.target.value))} required>
+                        <option value="2026" onChange={(e) => setSelectedYear(Number(e.target.value))}>2026</option>
+                        <option value="2027" onChange={(e) => setSelectedYear(Number(e.target.value))}>2027</option>
+                        <option value="2028" onChange={(e) => setSelectedYear(Number(e.target.value))}>2028</option>
 
 
                     </select>
-                   
+                    
+                    
 
 
                     <table className="TableCalender">
                         <thead>
                         <th className="EmployeeTh">Employee name</th>
-                        <th className="HolidayCalenderTableDesignTh">1</th>
-                        <th className="HolidayCalenderTableDesignTh">2</th>
-                        <th className="HolidayCalenderTableDesignTh">3</th>
-                        <th className="HolidayCalenderTableDesignTh">4</th>
-                        <th className="HolidayCalenderTableDesignTh">5</th>
-                        <th className="HolidayCalenderTableDesignTh">6</th>
-                        <th className="HolidayCalenderTableDesignTh">7</th>
-                        <th className="HolidayCalenderTableDesignTh">8</th>
-                        <th className="HolidayCalenderTableDesignTh">9</th>
-                        <th className="HolidayCalenderTableDesignTh">10</th>
-                        <th className="HolidayCalenderTableDesignTh">11</th>
-                        <th className="HolidayCalenderTableDesignTh">12</th>
-                        <th className="HolidayCalenderTableDesignTh">13</th>
-                        <th className="HolidayCalenderTableDesignTh">14</th>
-                        <th className="HolidayCalenderTableDesignTh">15</th>
-                        <th className="HolidayCalenderTableDesignTh">16</th>
-                        <th className="HolidayCalenderTableDesignTh">17</th>
-                        <th className="HolidayCalenderTableDesignTh">18</th>
-                        <th className="HolidayCalenderTableDesignTh">19</th>
-                        <th className="HolidayCalenderTableDesignTh">20</th>
-                        <th className="HolidayCalenderTableDesignTh">21</th>
-                        <th className="HolidayCalenderTableDesignTh">22</th>
-                        <th className="HolidayCalenderTableDesignTh">23</th>
-                        <th className="HolidayCalenderTableDesignTh">24</th>
-                        <th className="HolidayCalenderTableDesignTh">25</th>
-                        <th className="HolidayCalenderTableDesignTh">26</th>
-                        <th className="HolidayCalenderTableDesignTh">27</th>
-                        <th className="HolidayCalenderTableDesignTh">28</th>
-                        <th className="HolidayCalenderTableDesignTh">29</th>
-                        <th className="HolidayCalenderTableDesignTh">30</th>
-                        <th className="HolidayCalenderTableDesignTh">31</th>
+                       
+                        {Array.from({length: daysInMonth}, (_, index) => {
+                            const day = index + 1;
+                            
+                            return (
+                                <th className="HolidayCalenderTableDesignTh">{day}</th>
+                            )
+                        })}
+                        
+                      
                         
                         </thead>
 
@@ -93,37 +144,27 @@ export function Calender() {
                                     <td className="EmployeeTh">
                                         {e.name}
                                     </td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
-                                    <td className="HolidayCalenderTableTh"></td>
+                                    {Array.from({length: daysInMonth}, (_, index) => {
+                                        const day = index + 1;
+                                        const hasHoliday = approvedHolidays?.some((ah) =>{
+                                            return (
+                                            
+                                            ah.employee?.id == e.id
+                                            && day >= Number(ah.startDate?.split("-")[2]) 
+                                            && day <= Number(ah.endDate?.split("-")[2])
+                                            && Number(ah.startDate?.split("-")[1]) == monthNumber
+
+                                            && Number((ah.startDate?.split("-")[0])) == selectedYear
+
+                                            )
+                                            }
+                                        )
+                                        
+                                        return (
+                                            <td className="HolidayCalenderTableTh">{hasHoliday ? "h" : ""}</td>
+                                            
+                                        )
+                                    })}
 
 
 

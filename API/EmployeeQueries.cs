@@ -24,6 +24,20 @@ public class EmployeeQueries(MyDatabaseConnection db) : ControllerBase
         employee.Id = Guid.NewGuid().ToString();
         employee.PasswordHash = "";
         db.Insert(employee);
+        
+        db.Insert(new HolidayWeek1to5Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableDays = 0,
+            UserId = employee.Id,
+        });
+        
+        db.Insert(new HolidayWeek6Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableHours = 0,
+            UserId = employee.Id,
+        });
     }
 
     [Authorize(Roles = "Admin")]

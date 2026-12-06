@@ -97,7 +97,7 @@ public class LoginController(MyDatabaseConnection db, IConfiguration configurati
 
         var token = new JwtSecurityToken(
             claims: claims,
-            expires: DateTime.UtcNow.AddHours(1),
+            expires: DateTime.UtcNow.AddHours(5),
             signingCredentials: credentials
         );
 

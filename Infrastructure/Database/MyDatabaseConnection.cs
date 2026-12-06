@@ -22,4 +22,6 @@ public class MyDatabaseConnection(DataOptions<MyDatabaseConnection> dataopts) : 
     public ITable<HolidayWeek1to5Balance> HolidayWeek1to5Balance() => this.GetTable<HolidayWeek1to5Balance>();
     
     public ITable<HolidayWeek6Balance> Week6Balance() => this.GetTable<HolidayWeek6Balance>();
+    
+    public ITable<PublicHolidays> PublicHolidays() => this.GetTable<PublicHolidays>();
 }

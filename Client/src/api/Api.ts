@@ -42,6 +42,24 @@ export interface HolidayWeek6Balance {
   employee?: Employee;
 }
 
+export interface HolidayRequest {
+  id?: string;
+  userId?: string;
+  /** @format date */
+  startDate?: string;
+  /** @format date */
+  endDate?: string;
+  holidayAccount?: string;
+  /** @format int32 */
+  requestedDays?: number;
+  /** @format double */
+  requestedHours?: number;
+  status?: string;
+  /** @format date */
+  createdAtUtc?: string;
+  employee?: Employee;
+}
+
 export interface LoginResponse {
   token?: string;
   role?: string;
@@ -50,6 +68,13 @@ export interface LoginResponse {
 export interface LoginRequest {
   username?: string;
   password?: string;
+}
+
+export interface PublicHolidays {
+  id?: string;
+  name?: string;
+  /** @format date */
+  date?: string;
 }
 
 export interface SystemSettingChange {
@@ -91,24 +116,6 @@ export interface Accountant {
   name?: string;
   passwordHash?: string;
   email?: string;
-}
-
-export interface HolidayRequest {
-  id?: string;
-  userId?: string;
-  /** @format date */
-  startDate?: string;
-  /** @format date */
-  endDate?: string;
-  holidayAccount?: string;
-  /** @format int32 */
-  requestedDays?: number;
-  /** @format double */
-  requestedHours?: number;
-  status?: string;
-  /** @format date */
-  createdAtUtc?: string;
-  employee?: Employee;
 }
 
 export interface AdminQueriesPostAdminParams {
@@ -624,6 +631,22 @@ export class Api<
         ...params,
       }),
   };
+  getApprovedHolidays = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesGetApprovedHolidays
+     * @request GET:/GetApprovedHolidays
+     */
+    holidayBalanceQueriesGetApprovedHolidays: (params: RequestParams = {}) =>
+      this.request<HolidayRequest[], any>({
+        path: `/GetApprovedHolidays`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
   login = {
     /**
      * No description
@@ -638,6 +661,40 @@ export class Api<
         method: "POST",
         body: data,
         type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  getNext4UpcomingHolidays = {
+    /**
+     * No description
+     *
+     * @tags PublicHolidayQueries
+     * @name PublicHolidayQueriesGetNext4UpcomingHolidays
+     * @request GET:/GetNext4UpcomingHolidays
+     */
+    publicHolidayQueriesGetNext4UpcomingHolidays: (
+      params: RequestParams = {},
+    ) =>
+      this.request<PublicHolidays[], any>({
+        path: `/GetNext4UpcomingHolidays`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  getAllPublicHolidays = {
+    /**
+     * No description
+     *
+     * @tags PublicHolidayQueries
+     * @name PublicHolidayQueriesGetAllPublicHolidays
+     * @request GET:/GetAllPublicHolidays
+     */
+    publicHolidayQueriesGetAllPublicHolidays: (params: RequestParams = {}) =>
+      this.request<PublicHolidays[], any>({
+        path: `/GetAllPublicHolidays`,
+        method: "GET",
         format: "json",
         ...params,
       }),
