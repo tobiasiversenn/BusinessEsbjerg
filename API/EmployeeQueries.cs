@@ -1,3 +1,5 @@
+using API.DTOs;
+using API.Security;
 using Infrastructure.BE;
 using Infrastructure.Database;
 using LinqToDB;
@@ -8,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api;
 
 
-public class EmployeeQueries(MyDatabaseConnection db) : ControllerBase
+public class EmployeeQueries(MyDatabaseConnection db, IPasswordHasher passwordHasher) : ControllerBase
 {
     [Authorize(Roles = "Employee, Accountant, Admin")]
     [HttpGet(nameof(GetAllEmployees))]
@@ -19,10 +21,17 @@ public class EmployeeQueries(MyDatabaseConnection db) : ControllerBase
 
     [Authorize(Roles = "Admin")]
     [HttpPost(nameof(PostEmployee))]
-    public void PostEmployee(Employee employee)
+    public Employee PostEmployee(CreateEmployeeRequest createEmployeeRequest)
     {
-        employee.Id = Guid.NewGuid().ToString();
-        employee.PasswordHash = "";
+
+        Employee employee = new Employee()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = createEmployeeRequest.Name,
+            Email = $"{createEmployeeRequest.Name}@businessesbjerg.com",
+            PasswordHash = passwordHasher.HashAndSaltPassword(createEmployeeRequest.Password)
+
+        };
         db.Insert(employee);
         
         db.Insert(new HolidayWeek1to5Balance()
@@ -38,6 +47,7 @@ public class EmployeeQueries(MyDatabaseConnection db) : ControllerBase
             availableHours = 0,
             UserId = employee.Id,
         });
+        return employee;
     }
 
     [Authorize(Roles = "Admin")]
@@ -52,13 +62,27 @@ public class EmployeeQueries(MyDatabaseConnection db) : ControllerBase
 
     [Authorize(Roles = "Admin")]
     [HttpPut(nameof(EditEmployee))]
-    public void EditEmployee(string employeeId, string newUsername, string newPassword)
+    public Employee EditEmployee(string employeeId, string newUsername, string newPassword)
 
     {
         var employee = db.Employees().FirstOrDefault(e => e.Id == employeeId);
         employee.Name = newUsername;
-        employee.PasswordHash = "";
+        employee.PasswordHash = passwordHasher.HashAndSaltPassword(newPassword);
+        employee.Email = $"{newUsername}@businessesbjerg.com";
         db.Update(employee);
+        return employee;
     }
 
+    [Authorize(Roles = "Employee, Accountant, Admin")]
+    [HttpGet(nameof(FindEmployeeById))]
+    public Boolean FindEmployeeById(string employeeId)
+    {
+        var employee = db.Employees().FirstOrDefault(e => e.Id == employeeId);
+        if (employee == null)
+        {
+            return false;
+        }
+
+        return true;
+    }
 }

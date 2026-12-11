@@ -78,6 +78,9 @@ using (var scope = app.Services.CreateScope())
     db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<PublicHolidays>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<WorkingSchedule>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<HolidayTransferRequest>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<SicknessRequest>(tableOptions: TableOptions.CreateIfNotExists);
 
     if (!db.SystemSettings().Any())
     {

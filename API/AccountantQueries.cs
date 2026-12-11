@@ -1,3 +1,5 @@
+using API.DTOs;
+using API.Security;
 using Infrastructure.BE;
 using Infrastructure.Database;
 using LinqToDB;
@@ -8,7 +10,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Api;
 
 
-public class AccountantQueries(MyDatabaseConnection db) : ControllerBase
+public class AccountantQueries(MyDatabaseConnection db, IPasswordHasher passwordHasher) : ControllerBase
 {
     [Authorize(Roles = "Accountant, Admin")]
     [HttpGet(nameof(GetAllAccountants))]
@@ -19,10 +21,16 @@ public class AccountantQueries(MyDatabaseConnection db) : ControllerBase
 
     [Authorize(Roles = "Admin")]
     [HttpPost(nameof(PostAccountant))]
-    public void PostAccountant(Accountant accountant)
+    public void PostAccountant(CreateAccountantRequest createAccountantRequest)
     {
-        accountant.Id = Guid.NewGuid().ToString();
-        accountant.PasswordHash = "";
+        Accountant accountant = new Accountant()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = createAccountantRequest.Name,
+            Email = $"{createAccountantRequest.Name}@businessesbjerg.com",
+            PasswordHash = passwordHasher.HashAndSaltPassword(createAccountantRequest.Password)
+
+        };
         db.Insert(accountant);
     }
 
@@ -43,7 +51,9 @@ public class AccountantQueries(MyDatabaseConnection db) : ControllerBase
     {
         var accountant = db.Accountants().FirstOrDefault(ac => ac.Id == accountantId);
         accountant.Name = newUsername;
-        accountant.PasswordHash = "";
+        accountant.PasswordHash = passwordHasher.HashAndSaltPassword(newPassword);
+        accountant.Email = $"{newUsername}@businessesbjerg.com";
+
         db.Update(accountant);
     }
 

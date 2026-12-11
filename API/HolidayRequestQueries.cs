@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using API;
 using Infrastructure.BE;
 using Infrastructure.Database;
 using LinqToDB;
@@ -18,8 +19,14 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
     {
         var userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        int totalDaysRequested = calculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate);
-        
+        var publicHolidayDates = db.PublicHolidays().Select(h => h.Date).ToList();
+
+        int totalDaysRequested = TotalHolidaysCalculator.CalculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate, publicHolidayDates);
+        if (totalDaysRequested == 0)
+        {
+            return BadRequest("You cannot only request holidays on weekends or public holidays");
+        }
+
         if (holidayRequest.HolidayAccount == "Weeks 1-5")
         {
             var holidayBalance = db.HolidayWeek1to5Balance().FirstOrDefault(hb => hb.UserId == userid);
@@ -29,7 +36,7 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
                 return BadRequest("You don't have enough holiday available to use");
             }
         }
-        
+
         else if (holidayRequest.HolidayAccount == "Week 6")
         {
             var holidayBalance = db.Week6Balance().FirstOrDefault(hb => hb.UserId == userid);
@@ -40,34 +47,25 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
                 return BadRequest("You don't have enough holiday available to use");
             }
 
-            
+
         }
-        
-        
+
+
         holidayRequest.Id = Guid.NewGuid().ToString();
         
-        
         holidayRequest.UserId = userid;
+        
+        holidayRequest.RequestedDays = totalDaysRequested;
 
-         int calculateRequestedDays(DateOnly startDate, DateOnly endDate)
-        {
-            int totalDays = endDate.DayNumber  - startDate.DayNumber + 1;
-            Console.WriteLine("Total holiday days: " + totalDays);
-            return totalDays;
-        }
-         
-         
-         holidayRequest.RequestedDays = calculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate);
+        holidayRequest.CreatedAtUtc = DateOnly.FromDateTime(DateTime.UtcNow);
 
-         holidayRequest.CreatedAtUtc = DateOnly.FromDateTime(DateTime.UtcNow);
-         
-         holidayRequest.Status = "Pending";
+        holidayRequest.Status = "Pending";
 
         db.Insert(holidayRequest);
         return Ok();
     }
-    
-    
+
+
     [Authorize(Roles = "Accountant, Admin")]
     [HttpGet(nameof(GetHolidayRequests))]
     public List<HolidayRequest> GetHolidayRequests()
@@ -99,7 +97,8 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
     public List<HolidayRequest> GetHolidayRequestsForUser()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        return db.HolidayRequests().LoadWith(h => h.Employee).Where(h => h.UserId == userId && (h.Status == "Pending" || h.Status == "Approved" || h.Status == "Declined")).ToList();
+        return db.HolidayRequests().LoadWith(h => h.Employee).Where(h =>
+            h.UserId == userId && (h.Status == "Pending" || h.Status == "Approved" || h.Status == "Declined")).ToList();
     }
 
 
@@ -111,13 +110,50 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
         foreach (var employee in Employees)
         {
             var week1to5balance = db.HolidayWeek1to5Balance().FirstOrDefault(hb => hb.UserId == employee.Id);
-            var week6balance =  db.Week6Balance().FirstOrDefault(hb => hb.UserId == employee.Id);
+            var week6balance = db.Week6Balance().FirstOrDefault(hb => hb.UserId == employee.Id);
             week1to5balance.MonthlyBalanceIncreaseHolidays();
             week6balance.MonthlyBalanceIncreaseHolidays();
             db.Update(week1to5balance);
             db.Update(week6balance);
         }
 
-        
+
+    }
+
+
+    public Boolean DoesHolidayRequestExist(string holidayRequestId)
+    {
+        var holidayRequest = db.HolidayRequests().FirstOrDefault(h => h.Id == holidayRequestId);
+        if (holidayRequest == null)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+
+    public Boolean DoesHolidayRequestExistForSpecificUser(string userId)
+    {
+        var holidayRequest = db.HolidayRequests().FirstOrDefault(h => h.UserId == userId);
+        if (holidayRequest == null)
+        {
+            return false;
+        }
+
+        return true;
+
+    }
+    
+    public Boolean CheckIfDeniedHolidayRequestExistsForSpecificUser(string userId)
+    {
+        var holidayRequest = db.HolidayRequests().FirstOrDefault(h => h.UserId == userId && h.Status == "Declined");
+        if (holidayRequest == null)
+        {
+            return false;
+        }
+
+        return true;
+
     }
 }

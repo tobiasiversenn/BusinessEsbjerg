@@ -1,0 +1,125 @@
+import {useEffect, useState} from "react";
+import {
+    api,
+    type HolidayWeek1To5Balance,
+    type HolidayWeek6Balance,
+    type PublicHolidays,
+    type SystemSettings
+} from "@/api/Api.ts";
+
+export function RequestHolidayTransfer(){
+    const [systemSettingsCurrentlyInUse, setSystemSettingsCurrentlyInUse] = useState<SystemSettings>();
+  
+
+
+    const [currentWeek1To5HolidayBalance, setCurrentWeek1To5HolidayBalance] = useState<HolidayWeek1To5Balance>();
+    const [currentWeek6HolidayBalance, setCurrentWeek6HolidayBalance] = useState<HolidayWeek6Balance>();
+
+
+    useEffect(() => {
+        api.getSystemSettingsCurrentlyInUse.systemSettingQueriesGetSystemSettingsCurrentlyInUse()
+            .then((r: SystemSettings) => {
+                setSystemSettingsCurrentlyInUse(r);
+            })
+
+        api.getWeek1To5HolidayBalance.holidayBalanceQueriesGetWeek1To5HolidayBalance()
+            .then((r: HolidayWeek1To5Balance)=> {
+                setCurrentWeek1To5HolidayBalance(r)
+            })
+
+        api.getWeek6HolidayBalance.holidayBalanceQueriesGetWeek6HolidayBalance()
+            .then((r: HolidayWeek6Balance)=> {
+                setCurrentWeek6HolidayBalance(r)
+            })
+        
+
+
+    }, []);
+    
+    
+    
+    return (
+        <>
+            <div className="PageContent">
+                <h1>Holiday transfer site</h1>
+                
+                <div className="PageContentRequestHoliday">
+                
+                        <div className="RequestHolidayTransferDiv">
+            <h1>Request holiday transfer</h1>
+                        <p>A maximum of one week (5 days) of holiday can be transferred to the next period</p>
+                            <p>Click on the button below in order to request holiday transfer to the next period</p>
+                            <button className="RequestHolidayTransferButton" onClick={() => {
+
+                                api.postHolidayTransfer.holidayTransferRequestsPostHolidayTransfer()
+                            }}
+                                >Request holiday transfer</button>
+                        </div>
+
+                    <div className="HolidayBalanceAndPublicHolidaysContainer">
+
+
+                    <div className="HolidayBalanceDiv">
+                    <h1>Your current holiday balance</h1>
+
+                    <div className="HolidayBalanceContainerWithoutHeader">
+
+                        <div className="DivContainerWeek1to5">
+                            <h2>Weeks 1-5 balance: </h2>
+
+                            <div className="HolidayBalanceDivContainer">
+                                <p>Holidays available</p>
+                                <p>{currentWeek1To5HolidayBalance?.availableDays} days of holiday to use</p>
+                            </div>
+
+                            <div className="HolidayBalanceDivContainer"><p>Earning period:</p>
+                                <p>{systemSettingsCurrentlyInUse?.week1To5EarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5EarningPeriodEndDate}</p>
+                            </div>
+
+                            <div className="HolidayBalanceDivContainer">
+                                <p>Usuage period:</p>
+                                <p>{systemSettingsCurrentlyInUse?.week1To5UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodEndDate}</p>
+                            </div>
+
+
+                            <div className="HolidayBalanceDivContainer">
+                                <p>Monthly accrual:</p>
+                                <p>{systemSettingsCurrentlyInUse?.week1To5MonthlyEarnings} days of holiday per month</p>
+                            </div>
+                        </div>
+
+                        <div className="DivContainerWeek6">
+                            <h2>Weeks 6 balance</h2>
+                            <div className="HolidayBalanceDivContainer">
+                                <p>Holidays available</p>
+                                <p>{currentWeek6HolidayBalance?.availableHours} hours of holiday to use</p>
+                            </div>
+
+                            <div className="HolidayBalanceDivContainer">
+                                <p>Earning period: </p>
+                                <p>{systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodEndDate}</p>
+                            </div>
+
+                            <div className="HolidayBalanceDivContainer">
+                                <p>Usuage period: </p>
+                                <p>{systemSettingsCurrentlyInUse?.week6UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsuagePeriodEndDate}</p>
+                            </div>
+
+                            <div className="HolidayBalanceDivContainer">
+                                <p>Monthly accrual:</p>
+                                <p>{systemSettingsCurrentlyInUse?.week6MonthlyEarnings} hours of holiday per month</p>
+                            </div>
+
+
+
+
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+        </>
+    )
+}

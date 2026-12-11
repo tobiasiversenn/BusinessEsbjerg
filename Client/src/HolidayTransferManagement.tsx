@@ -1,0 +1,73 @@
+import {api, type HolidayRequest, type HolidayTransferRequest} from "@/api/Api.ts";
+import {useEffect, useState} from "react";
+
+export function HolidayTransferManagement(){
+    const [holidayTransferRequests, setHolidayTransferRequests] = useState<HolidayTransferRequest[]>([])
+
+    useEffect(() => {
+        api.getHolidayTransferRequests.holidayTransferRequestsGetHolidayTransferRequests()
+            .then((r: HolidayTransferRequest[]) => {
+                setHolidayTransferRequests(r);
+            })
+
+    }, []);
+    return (
+        <>
+            
+                <div className="PageContent">
+
+                    <h2>Approve/decline holiday transfer requests</h2>
+
+                    <div className="UsersTableDesign">
+                        <h2 className="TableHeader">Manage holiday transfer requests</h2>
+
+                        <table className="Table">
+                            <thead>
+                            <th className="UsersTableDesignTh">
+                                Employee
+                            </th>
+                            <th className="UsersTableDesignTh">
+                                Total days
+                            </th>
+
+                            <th className="UsersTableDesignTh">
+                                Requested on</th>
+
+                            <th className="UsersTableDesignTh">
+                                Approve/decline
+                            </th>
+
+                            </thead>
+
+                            {holidayTransferRequests.map((h) => (
+
+                                <tbody>
+                                <tr>
+                                    <td className="UsersTableDesignTh">{h.employee?.name}</td>
+                                    <td className="UsersTableDesignTh">5</td>
+                                    <td className="UsersTableDesignTh">{h.createdAtUtc}</td>
+                                    
+                                    <td className="UsersTableDesignTh">
+                                        <div className="ApproveButtonsContainer">
+                                            
+                                           
+                                        </div>
+
+
+                                    </td>
+
+                                </tr>
+
+                                </tbody>
+                            ))}
+                        </table>
+
+                    </div>
+                </div>
+
+
+            
+            
+        </>
+    )
+}

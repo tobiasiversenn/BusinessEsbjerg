@@ -24,6 +24,9 @@ export function AdminPage(){
     const [editedUsername, setEditedUsername] = useState("");
     const [editedPassword, setEditedPassword] = useState("");
     const [IdOfUserToEdit, setIdOfUserToEdit] =  useState<string | undefined>(undefined)
+    
+    const [WorkingScheduleStartTime, setWorkingScheduleStartTime] = useState("");
+    const [WorkingScheduleEndTime, setWorkingScheduleEndTime] = useState("");
 
     useEffect(() => {
         api.getAllEmployees.employeeQueriesGetAllEmployees()
@@ -53,32 +56,41 @@ export function AdminPage(){
 
     }, []);
 
-    const handleRegisterEmployee = () => {
-        api.postEmployee.employeeQueriesPostEmployee({
-            Name: usernameToCreate,
-            PasswordHash: passwordToCreate,
-            Email: "implementlater"
-        })
-            .then(() => {
-                return api.getAllEmployees.employeeQueriesGetAllEmployees()
-
-
+    const handleRegisterEmployee = async () => {
+        try {
+            const newEmployee = await api.postEmployee.employeeQueriesPostEmployee({
+                Name: usernameToCreate,
+                Password: passwordToCreate,
             })
-            .then(r => {
-                setEmployees(r);
-            })
-        setCreateNewEmployeeForm(false);
-        setUsernameToCreate("");
-        setPasswordToCreate("");
 
-    }
+            await api.postWorkingSchedule.workingScheduleQueriesPostWorkingSchedule({
+                UserId: (await newEmployee).id,
+                StartTime: WorkingScheduleStartTime,
+                EndTime: WorkingScheduleEndTime,
+            })
+                .then(() => {
+                    return api.getAllEmployees.employeeQueriesGetAllEmployees()
+
+
+                })
+                .then(r => {
+                    setEmployees(r);
+                })
+            setCreateNewEmployeeForm(false);
+            setUsernameToCreate("");
+            setPasswordToCreate("");
+            setWorkingScheduleStartTime("");
+            setWorkingScheduleEndTime("");
+        
+    } catch (error){
+            console.log(error)
+        }}
 
 
     const handleRegisterAdmin = () => {
         api.postAdmin.adminQueriesPostAdmin({
             Name: usernameToCreate,
-            PasswordHash: passwordToCreate,
-            Email: "implementlater"
+            Password: passwordToCreate,
         })
             .then(() => {
                 return api.getAllAdmins.adminQueriesGetAllAdmins()
@@ -97,8 +109,7 @@ export function AdminPage(){
     const handleRegisterAccountant = () => {
         api.postAccountant.accountantQueriesPostAccountant({
             Name: usernameToCreate,
-            PasswordHash: passwordToCreate,
-            Email: "implementlater"
+            Password: passwordToCreate,
         })
             .then(() => {
                 return api.getAllAccountants.accountantQueriesGetAllAccountants()
@@ -115,12 +126,18 @@ export function AdminPage(){
 
 
 
-    const handleEditEmployee = () => {
-        api.editEmployee.employeeQueriesEditEmployee({
+    const handleEditEmployee = async () => {
+        try {
+        const newEmployee = api.editEmployee.employeeQueriesEditEmployee({
             employeeId: IdOfUserToEdit,
             newUsername: editedUsername,
             newPassword: editedPassword,
         })
+            await api.postWorkingSchedule.workingScheduleQueriesPostWorkingSchedule({
+                UserId: (await newEmployee).id,
+                StartTime: WorkingScheduleStartTime,
+                EndTime: WorkingScheduleEndTime,
+            })
             .then(() => {
                 return api.getAllEmployees.employeeQueriesGetAllEmployees()
 
@@ -133,7 +150,11 @@ export function AdminPage(){
         setEditedUsername("");
         setEditedPassword("");
         setIdOfUserToEdit("");
-    }
+        setWorkingScheduleStartTime("");
+        setWorkingScheduleEndTime("");
+    } catch (error){
+            console.log(error)
+        }}
 
 
     const handleEditAdmin = () => {
@@ -186,22 +207,41 @@ export function AdminPage(){
             {createNewEmployeeForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
-                        <br/>
-                        <h1 className="AlignTextToLeft">Register user</h1>
-                        <label className="AlignTextToLeft" >Fill in the values to create a new user</label>
+                        <div className="WorkingScheduleDiv">
+                            <div className="RegisterEmployeeHeader">
+                        <h1 className="">Register employee</h1>
+                            
+                        <label className="">Fill in the values to create a new employee</label>
+                            </div>
 
-                        <br/>
-                        <label className="AlignTextToLeft">Username</label>
-                        <input className="InputField" value={usernameToCreate} onChange={(e) => setUsernameToCreate(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <label className="AlignTextToLeft">Password</label>
-                        <input className="InputField" type="password" value={passwordToCreate} onChange={(e) => setPasswordToCreate(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <br/>
+                        <div className="FormField">
+                        <label className="">Username</label>
+                        <input className="FullInputField" value={usernameToCreate} onChange={(e) => setUsernameToCreate(e.target.value)}/>
+                        </div>
 
-                        <button onClick={handleRegisterEmployee} className="Button">Register user</button>
+                        <div className="FormField">
+                        <label className="">Password</label>
+                        <input className="FullInputField" type="password" value={passwordToCreate} onChange={(e) => setPasswordToCreate(e.target.value)}/>
+                        </div>
+
+                        <h2 className="">Working schedule</h2>
+                        <label className="">Monday-Friday working hours</label>
+                        
+                        <div className="WorkingScheduleContainer">
+                        <div className="WorkingScheduleField">
+                        <label className="">From</label>
+                        <input className="InputField" type="time" value={WorkingScheduleStartTime} onChange={(e) => setWorkingScheduleStartTime(e.target.value)} placeholder="08:00"></input>
+                        </div>
+
+                        <div className="WorkingScheduleField">
+                        <label className="">To</label>
+                        <input className="InputField" type="time" value={WorkingScheduleEndTime} onChange={(e) => setWorkingScheduleEndTime(e.target.value)} placeholder="15:00"></input>
+                        </div>
+                        </div>
+                        
+
+                        <button onClick={handleRegisterEmployee} className="ButtonRegisterEmployee">Register Employee</button>
+                    </div>
                     </div>
                 </div>
             )
@@ -260,22 +300,40 @@ export function AdminPage(){
             {editEmployeeForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
-                        <br/>
-                        <h1 className="AlignTextToLeft">Edit user</h1>
-                        <label className="AlignTextToLeft">Fill in the values to edit the user</label>
+                        <div className="WorkingScheduleDiv">
+                        <div className="RegisterEmployeeHeader">
+                        <h1 className="">Edit user</h1>
+                        <label className="">Fill in the values to edit the user</label>
+                        </div>
 
-                        <br/>
-                        <label className="AlignTextToLeft">Username</label>
-                        <input className="InputField" value={editedUsername} onChange={(e) => setEditedUsername(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <label className="AlignTextToLeft">Password</label>
-                        <input className="InputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <br/>
+                        <div className="FormField">
+                        <label className="">New Username</label>
+                        <input className="FullInputField" value={editedUsername} onChange={(e) => setEditedUsername(e.target.value)}/>
+                        </div>
 
-                        <button onClick={handleEditEmployee} className="Button">Edit user</button>
+                        <div className="FormField">
+                        <label className="">New Password</label>
+                        <input className="FullInputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
+                        </div>
+
+                            <h2 className="">New Working schedule</h2>
+                            <label className="">Monday-Friday working hours</label>
+
+                            <div className="WorkingScheduleContainer">
+                                <div className="WorkingScheduleField">
+                                    <label className="">From</label>
+                                    <input className="InputField" type="time" value={WorkingScheduleStartTime} onChange={(e) => setWorkingScheduleStartTime(e.target.value)} placeholder="08:00"></input>
+                                </div>
+
+                                <div className="WorkingScheduleField">
+                                    <label className="">To</label>
+                                    <input className="InputField" type="time" value={WorkingScheduleEndTime} onChange={(e) => setWorkingScheduleEndTime(e.target.value)} placeholder="15:00"></input>
+                                </div>
+                            </div>
+
+                            
+                            <button onClick={handleEditEmployee} className="ButtonRegisterEmployee">Edit user</button>
+                    </div>
                     </div>
                 </div>
             )
@@ -335,8 +393,8 @@ export function AdminPage(){
             <h2>Admin page</h2>
 
             <div className="UsersTableDesign">
-                <h2 className="TableHeader">Manage users</h2>
-                <button className="AddUser" onClick={() => setCreateNewEmployeeForm(true)}>Create a new user</button>
+                <h2 className="TableHeader">Manage employees</h2>
+                <button className="AddUser" onClick={() => setCreateNewEmployeeForm(true)}>Create a new employee</button>
 
                 <table className="Table">
                     <thead>

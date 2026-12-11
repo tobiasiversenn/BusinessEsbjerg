@@ -145,16 +145,15 @@ export function Calender() {
                                         {e.name}
                                     </td>
                                     {Array.from({length: daysInMonth}, (_, index) => {
-                                        const day = index + 1;
                                         const hasHoliday = approvedHolidays?.some((ah) =>{
+                                            const day = index + 1;
+                                            const startDate = new Date(ah.startDate!);
+                                            const endDate = new Date(ah.endDate!);
+                                            const currentDate = new Date(selectedYear, monthNumber - 1, day);
                                             return (
                                             
                                             ah.employee?.id == e.id
-                                            && day >= Number(ah.startDate?.split("-")[2]) 
-                                            && day <= Number(ah.endDate?.split("-")[2])
-                                            && Number(ah.startDate?.split("-")[1]) == monthNumber
-
-                                            && Number((ah.startDate?.split("-")[0])) == selectedYear
+                                            && currentDate >= startDate && currentDate <= endDate
 
                                             )
                                             }

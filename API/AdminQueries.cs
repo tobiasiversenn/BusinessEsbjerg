@@ -1,3 +1,4 @@
+using API.DTOs;
 using API.Security;
 using Infrastructure;
 using Infrastructure.BE;
@@ -19,12 +20,18 @@ public class AdminQueries (MyDatabaseConnection db, IPasswordHasher passwordHash
     }
 
     [HttpPost(nameof(PostAdmin))]
-    public void PostAdmin(Admin admin)
+    public void PostAdmin(CreateAdminRequest createAdminRequest)
     {
-        admin.Id = Guid.NewGuid().ToString();
-        admin.PasswordHash = passwordHasher.HashAndSaltPassword(admin.PasswordHash);
+        Admin admin = new Admin()
 
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = createAdminRequest.Name,
+            Email = $"{createAdminRequest.Name}@businessesbjerg.com",
+            PasswordHash = passwordHasher.HashAndSaltPassword(createAdminRequest.Password)
+        };
         db.Insert(admin);
+
     }
 
     [HttpDelete(nameof(DeleteAdmin))]
@@ -44,6 +51,8 @@ public class AdminQueries (MyDatabaseConnection db, IPasswordHasher passwordHash
         var admin = db.Admins().FirstOrDefault(a => a.Id == adminId);
         admin.Name = newUsername;
         admin.PasswordHash = passwordHasher.HashAndSaltPassword(newPassword);
+        admin.Email = $"{newUsername}@businessesbjerg.com";
+
         db.Update(admin);
     }
     

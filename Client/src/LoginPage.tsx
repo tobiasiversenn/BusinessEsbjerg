@@ -22,7 +22,7 @@ export function LoginPage(){
             const role = await login(credentials);
 
             if (role === "Employee") {
-                navigate("/employeepage");
+                navigate("/requestholiday");
             }
             else if (role === "Accountant"){
                 navigate("/accountantpage");

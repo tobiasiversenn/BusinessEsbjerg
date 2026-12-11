@@ -187,7 +187,7 @@ export function RequestHoliday() {
                         setStartDate("");
                         setEndDate("")
                     }).catch(() => {
-                        alert("You don't have enough holidays for this requested period")
+                        alert("You don't have enough holidays for this requested period or you cannot only request holiday on weekdays or public holiday days")
                         setStartDate("");
                         setEndDate("");
                     })

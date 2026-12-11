@@ -5,13 +5,16 @@ import {BrowserRouter, Routes, Route, useLocation, useNavigate, Navigate, Link} 
 import {HolidayApproval} from "@/HolidayApproval.tsx";
 import {LoginPage} from "@/LoginPage.tsx";
 import {AuthProvider} from "@/AuthProvider.tsx";
-import {EmployeePage} from "@/EmployeePage.tsx";
 import {ProtectedRoute} from "@/ProtectedRoute.tsx";
 import {AccountantPage} from "@/AccountantPage.tsx";
 import {SystemSettingsPage} from "@/SystemSettingsPage.tsx";
 import {RequestHoliday} from "@/RequestHoliday.tsx";
 import {Calender} from "@/Calender.tsx";
 import {MyHolidayRequests} from "@/MyHolidayRequests.tsx";
+import {RequestHolidayTransfer} from "@/RequestHolidayTransfer.tsx"
+import {HolidayTransferManagement} from "@/HolidayTransferManagement.tsx";
+import {RequestSickness} from "@/RequestSickness.tsx";
+import {ManageSicknessRequests} from "@/ManageSicknessRequests.tsx";
 
 
 export function App() {
@@ -60,10 +63,6 @@ function AppLayout() {
 
             {role === "Employee" && (
                 <>
-                    
-                            <Link to="/employeepage">
-                                <button className="ButtonNavigationBar">Employee page</button>
-                            </Link>
 
                             <Link to="/requestholiday">
                                 <button className="ButtonNavigationBar">Request Holiday</button>
@@ -73,6 +72,14 @@ function AppLayout() {
                             <Link to="/myholidayrequests">
                                 <button className="ButtonNavigationBar">My holiday requests</button>
                             </Link>
+
+                    <Link to="/requestsickness">
+                        <button className="ButtonNavigationBar">Request sickness</button>
+                    </Link>
+
+                    <Link to="/requestholidaytransfer">
+                        <button className="ButtonNavigationBar">Request holiday transfer</button>
+                    </Link>
 
                     <Link to="/calender">
                         <button className="ButtonNavigationBar">Calender</button>
@@ -109,15 +116,21 @@ function AppLayout() {
             {role === "Accountant" && (
                 <>
 
-
-                            <Link to="/accountantpage">
-                                <button className="ButtonNavigationBar">Accountant page</button>
-                            </Link>
-
                             <Link to="/managerequests">
                                 <button className="ButtonNavigationBar">Holiday requests</button>
                             </Link>
-                            
+                    
+                    <Link to="/transferrequests">
+                        <button className="ButtonNavigationBar">Transfer requests</button>
+                    </Link>
+                    
+                        <Link to="/managesicknessrequests">
+                            <button className="ButtonNavigationBar">Sickness requests</button>
+                        </Link>
+                    
+                    <Link to="/accountantpage">
+                        <button className="ButtonNavigationBar">Assign monthly accrual</button>
+                    </Link>
 
                 </>
             )
@@ -148,9 +161,7 @@ function AppLayout() {
                                                  <SystemSettingsPage />
                                              </ProtectedRoute>}/>
 
-
-
-
+                
 
                 <Route path="/requestholiday" element={
                                                     <ProtectedRoute allowedRoles={["Employee"]}>
@@ -180,10 +191,7 @@ function AppLayout() {
                 <Route path="/login" element={<LoginPage />}/>
                 <Route path="*" element={<Navigate to="/login" replace />}/>
                 
-                <Route path="/employeepage" element={
-                    <ProtectedRoute allowedRoles={["Employee", "Admin"]}>
-                                                    <EmployeePage/>
-                    </ProtectedRoute>}/>
+                
 
                 <Route path="/accountantpage" element={
                                                  <ProtectedRoute allowedRoles={["Accountant", "Admin"]}>
@@ -193,6 +201,35 @@ function AppLayout() {
                                                    <ProtectedRoute allowedRoles={["Accountant", "Admin"]}>
                                                       <HolidayApproval/>
                                                   </ProtectedRoute>}/>
+                
+                <Route path="/requestholidaytransfer" element={
+                                                         <ProtectedRoute allowedRoles={["Employee"]}>
+                                                             <RequestHolidayTransfer/>
+                                                         </ProtectedRoute>
+                                                     }/>
+
+                <Route path="/transferrequests" element={
+                                                     <ProtectedRoute allowedRoles={["Accountant"]}>
+                                                         <HolidayTransferManagement/>
+                                                     </ProtectedRoute>
+                                                 }/>
+                
+                <Route path="/requestsickness" element={
+                                                    <ProtectedRoute allowedRoles={["Employee"]}>
+                                                       <RequestSickness/>
+                                                       
+                                                    </ProtectedRoute>
+                                                   
+                                               }/>
+
+                <Route path="/managesicknessrequests" element={
+                                                    <ProtectedRoute allowedRoles={["Accountant"]}>
+                                                       <ManageSicknessRequests/>
+
+                                                   </ProtectedRoute>
+
+                                               }/>
+                
                 
 
             </Routes>
