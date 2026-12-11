@@ -250,22 +250,21 @@ export function AdminPage(){
             {createNewAdminForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
-                        <br/>
-                        <h1 className="AlignTextToLeft">Register Admin</h1>
-                        <label className="AlignTextToLeft" >Fill in the values to create a new Admin</label>
+                        <div className="RegisterEmployeeHeader">
 
-                        <br/>
-                        <label className="AlignTextToLeft">Username</label>
-                        <input className="InputField" value={usernameToCreate} onChange={(e) => setUsernameToCreate(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <label className="AlignTextToLeft">Password</label>
-                        <input className="InputField" type="password" value={passwordToCreate} onChange={(e) => setPasswordToCreate(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <br/>
+                        <h1 className="">Register Admin</h1>
+                        <label className="">Fill in the values to create a new Admin</label>
+                        </div>
+                            
+                        
+                        <label className="">Username</label>
+                        <input className="FullInputField" value={usernameToCreate} onChange={(e) => setUsernameToCreate(e.target.value)}/>
+                        
+                        <label className="">Password</label>
+                        <input className="FullInputField" type="password" value={passwordToCreate} onChange={(e) => setPasswordToCreate(e.target.value)}/>
+                        
 
-                        <button onClick={handleRegisterAdmin} className="Button">Register Admin</button>
+                        <button onClick={handleRegisterAdmin} className="ButtonRegisterEmployee">Register Admin</button>
                     </div>
                 </div>
             )
@@ -275,22 +274,20 @@ export function AdminPage(){
             {createNewAccountantForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
-                        <br/>
-                        <h1 className="AlignTextToLeft">Register Accountant</h1>
-                        <label className="AlignTextToLeft" >Fill in the values to create a new Accountant</label>
+                        <div className="RegisterEmployeeHeader">
 
-                        <br/>
-                        <label className="AlignTextToLeft">Username</label>
-                        <input className="InputField" value={usernameToCreate} onChange={(e) => setUsernameToCreate(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <label className="AlignTextToLeft">Password</label>
-                        <input className="InputField" type="password" value={passwordToCreate} onChange={(e) => setPasswordToCreate(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <br/>
+                        <h1 className="">Register Accountant</h1>
+                        <label className="" >Fill in the values to create a new Accountant</label>
+                        </div>
+                        
+                        <label className="">Username</label>
+                        <input className="FullInputField" value={usernameToCreate} onChange={(e) => setUsernameToCreate(e.target.value)}/>
+                        
+                        
+                        <label className="">Password</label>
+                        <input className="FullInputField" type="password" value={passwordToCreate} onChange={(e) => setPasswordToCreate(e.target.value)}/>
 
-                        <button onClick={handleRegisterAccountant} className="Button">Register Accountant</button>
+                        <button onClick={handleRegisterAccountant} className="ButtonRegisterEmployee">Register Accountant</button>
                     </div>
                 </div>
             )
