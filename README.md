@@ -5,6 +5,44 @@
 <h2>To use the program</h2>
 <p>You can use the program in two ways, either you can open the website from this deployed link: <code>LinkToBeInserted</code></p>
 
+
+<h2>Technologies used to build the program</h2>
+<h2>Client layer</h2>
+<b>Bun</b>
+<b>React</b>
+<b>React router</b>
+<b>Typescript</b>
+<b>CSS</b>
+<b>swagger-typescript-api</b>
+
+<API layer 
+C#
+.NET 10 / ASP.NET Core
+LinqToDB
+SQLite
+NSwag / Swagger
+React router 
+
+Security
+JWT Tokens 
+Argon2
+ASP.NET core Authorization
+
+Unit and integration tests 
+xUnit
+
+Deployment
+Fly.io
+
+Other tools used
+Github
+Git
+Github actions 
+Github project board 
+Docker / Docker compose 
+
+
+
 <h2>Users</h2>
 
 <table>
