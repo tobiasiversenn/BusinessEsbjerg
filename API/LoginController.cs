@@ -107,7 +107,8 @@ public class LoginController(MyDatabaseConnection db, IConfiguration configurati
         return Ok(new LoginResponse()
         {
             token = tokenString,
-            role = role
+            role = role,
+            username = username
         });
     }
     

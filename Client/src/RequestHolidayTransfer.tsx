@@ -6,6 +6,8 @@ import {
     type PublicHolidays,
     type SystemSettings
 } from "@/api/Api.ts";
+import { useAuth } from "@/AuthProvider.tsx"
+
 
 export function RequestHolidayTransfer(){
     const [systemSettingsCurrentlyInUse, setSystemSettingsCurrentlyInUse] = useState<SystemSettings>();
@@ -41,14 +43,15 @@ export function RequestHolidayTransfer(){
     return (
         <>
             <div className="PageContent">
-                <h1>Holiday transfer site</h1>
+                <h1>Employee page - Welcome back {useAuth().username}</h1>
                 
                 <div className="PageContentRequestHoliday">
                 
                         <div className="RequestHolidayTransferDiv">
             <h1>Request holiday transfer</h1>
                         <p>A maximum of one week (5 days) of holiday can be transferred to the next period</p>
-                            <p>Click on the button below in order to request holiday transfer to the next period</p>
+                            <p>Holiday transfers should be requested at the end of the holiday usuage period in order to move unused holiday to the next holiday period</p>
+                            <p>Click on the button below in order to request holiday transfer to the next period. An accountant will review this request</p>
                             <button className="RequestHolidayTransferButton" onClick={() => {
 
                                 api.postHolidayTransfer.holidayTransferRequestsPostHolidayTransfer()

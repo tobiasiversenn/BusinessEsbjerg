@@ -1,5 +1,7 @@
 import {api, type HolidayRequest, type HolidayTransferRequest} from "@/api/Api.ts";
 import {useEffect, useState} from "react";
+import { useAuth } from "@/AuthProvider.tsx"
+
 
 export function HolidayTransferManagement(){
     const [holidayTransferRequests, setHolidayTransferRequests] = useState<HolidayTransferRequest[]>([])
@@ -16,7 +18,7 @@ export function HolidayTransferManagement(){
             
                 <div className="PageContent">
 
-                    <h2>Approve/decline holiday transfer requests</h2>
+                    <h1>Accountant page - Welcome back {useAuth().username}</h1>
 
                     <div className="UsersTableDesign">
                         <h2 className="TableHeader">Manage holiday transfer requests</h2>

@@ -9,7 +9,7 @@ import {ProtectedRoute} from "@/ProtectedRoute.tsx";
 import {AccountantPage} from "@/AccountantPage.tsx";
 import {SystemSettingsPage} from "@/SystemSettingsPage.tsx";
 import {RequestHoliday} from "@/RequestHoliday.tsx";
-import {Calender} from "@/Calender.tsx";
+import {Calendar} from "@/Calendar.tsx";
 import {MyHolidayRequests} from "@/MyHolidayRequests.tsx";
 import {RequestHolidayTransfer} from "@/RequestHolidayTransfer.tsx"
 import {HolidayTransferManagement} from "@/HolidayTransferManagement.tsx";
@@ -82,7 +82,7 @@ function AppLayout() {
                     </Link>
 
                     <Link to="/calender">
-                        <button className="ButtonNavigationBar">Calender</button>
+                        <button className="ButtonNavigationBar">Calendar</button>
                     </Link>
 
                 </>
@@ -170,7 +170,7 @@ function AppLayout() {
 
                 <Route path="/calender" element={
                                                    <ProtectedRoute allowedRoles={["Employee"]}>
-                                                      <Calender/>
+                                                      <Calendar/>
                                                   </ProtectedRoute>}/>
 
 

@@ -25,7 +25,7 @@ export function LoginPage(){
                 navigate("/requestholiday");
             }
             else if (role === "Accountant"){
-                navigate("/accountantpage");
+                navigate("/managerequests");
             }
             else if (role === "Admin") {
                 navigate("/adminpage");
@@ -43,19 +43,20 @@ export function LoginPage(){
     return (
         <>
             <form className="LoginPage" onSubmit={handleLogin}>
+                <div className="LoginHeader">
                 <h1>Login</h1>
                 <label>Log in with your credentials to access Business Esbjerg</label>
+                </div>
 
-                <br/>
-                <br/>
-                <label className="AlignTextToLeft">Username</label>
-                <input className="InputFieldLoginPage" value={username} onChange={(e) => setUsername(e.target.value)} required/>
-                <br/>
-                <br/>
-                <label className="AlignTextToLeft">Password</label>
-                <input className="InputFieldLoginPage" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
-                <br/>
-                <br/>
+               <div className="LoginPageFormField">
+                <label className="">Username</label>
+                <input className="FullInputField" value={username} onChange={(e) => setUsername(e.target.value)} required/>
+               </div>
+
+                <div className="LoginPageFormField">
+                <label className="">Password</label>
+                <input className="FullInputField" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+                </div>
 
                 <button type="submit" className="ButtonLoginPage">Log in</button>
             </form>

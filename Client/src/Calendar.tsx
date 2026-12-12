@@ -1,11 +1,27 @@
 import {api, type Employee, type HolidayRequest, type SystemSettings} from "@/api/Api.ts";
 import {useEffect, useState} from "react";
 import {RequestHoliday} from "@/RequestHoliday.tsx";
+import { useAuth } from "@/AuthProvider.tsx"
 
-export function Calender() {
+
+export function Calendar() {
     const [employees, setEmployees] = useState<Employee[]>([]);
-    const [selectedMonth, setSelectedMonth] = useState<string>("January");
-    const [selectedYear, setSelectedYear] = useState<number>(2027);
+
+    const months = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+    ];
+    
+    const currentDate = new Date();
+    
+    const [selectedMonth, setSelectedMonth] = useState<string>(months[currentDate.getMonth()] ?? "January");
+    
+    const currentYear = new Date().getFullYear()
+    
+    const years = [currentYear - 1, currentYear, currentYear + 1, currentYear + 2]
+    const [selectedYear, setSelectedYear] = useState<number>(currentYear);
+    
     
     const [approvedHolidays, setApprovedHolidays] = useState<HolidayRequest[]>()
     
@@ -80,17 +96,17 @@ export function Calender() {
     return (
         <>
             <div className="PageContent">
-                <h1>Calender</h1>
+                <h1>Employee page - Welcome back {useAuth().username}</h1>
                 
 
-                <div className="CalenderTableDesign">
-                    <h2 className="TableHeader">Holiday calender</h2>
+                <div className="CalendarTableDesign">
+                    <h2 className="TableHeader">Holiday calendar</h2>
                     <div className="FormField">
                     <label className="SelectMonthLabelText">Select holiday month</label>
                         
                         
                     </div>
-                    <select className="SelectMonthCalender" value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} required>
+                    <select className="SelectMonthCalendar" value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} required>
                         <option value="January" onChange={(e) => setSelectedMonth(e.target.value)}>January</option>
                         <option value="February" onChange={(e) => setSelectedMonth(e.target.value)}>February</option>
                         <option value="March" onChange={(e) => setSelectedMonth(e.target.value)}>March</option>
@@ -109,10 +125,12 @@ export function Calender() {
                     <label className="SelectMonthLabelText">Select year </label>
                     </div>
 
-                    <select className="SelectMonthCalender" value={selectedYear} onChange={(e) => setSelectedYear(Number(e.target.value))} required>
-                        <option value="2026" onChange={(e) => setSelectedYear(Number(e.target.value))}>2026</option>
-                        <option value="2027" onChange={(e) => setSelectedYear(Number(e.target.value))}>2027</option>
-                        <option value="2028" onChange={(e) => setSelectedYear(Number(e.target.value))}>2028</option>
+                    <select className="SelectMonthCalendar" value={selectedYear} onChange={(e) => setSelectedYear(Number(e.target.value))} required>
+                        {years.map((year) => (
+                            <option key={year} value={year}>
+                                {year}
+                            </option>
+                        ))}
 
 
                     </select>
@@ -120,7 +138,7 @@ export function Calender() {
                     
 
 
-                    <table className="TableCalender">
+                    <table className="TableCalendar">
                         <thead>
                         <th className="EmployeeTh">Employee name</th>
                        
@@ -128,7 +146,7 @@ export function Calender() {
                             const day = index + 1;
                             
                             return (
-                                <th className="HolidayCalenderTableDesignTh">{day}</th>
+                                <th className="HolidayCalendarTableDesignTh">{day}</th>
                             )
                         })}
                         
@@ -160,7 +178,7 @@ export function Calender() {
                                         )
                                         
                                         return (
-                                            <td className="HolidayCalenderTableTh">{hasHoliday ? "h" : ""}</td>
+                                            <td className="HolidayCalendarTableTh">{hasHoliday ? "h" : ""}</td>
                                             
                                         )
                                     })}

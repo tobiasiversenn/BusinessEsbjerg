@@ -83,6 +83,7 @@ export interface HolidayTransferRequest {
 export interface LoginResponse {
   token?: string;
   role?: string;
+  username?: string;
 }
 
 export interface LoginRequest {

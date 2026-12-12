@@ -2,6 +2,8 @@ import {useEffect, useState} from "react";
 import {api, type SicknessRequest} from "@/api/Api.ts"
 import type {HolidayRequest} from "@/api/Api.ts";
 import "./index.css";
+import { useAuth } from "@/AuthProvider.tsx"
+
 
 
 export function ManageSicknessRequests() {
@@ -20,7 +22,7 @@ export function ManageSicknessRequests() {
         <>
             <div className="PageContent">
 
-                <h2>Accountant page for approving/declining sickness requests</h2>
+                <h1>Accountant page - Welcome back {useAuth().username}</h1>
 
                 <div className="UsersTableDesign">
                     <h2 className="TableHeader">Manage sickness requests</h2>

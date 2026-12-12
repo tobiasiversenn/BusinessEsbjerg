@@ -6,6 +6,8 @@ import {
     type PublicHolidays,
     type SystemSettings
 } from "@/api/Api.ts";
+import { useAuth } from "@/AuthProvider.tsx"
+
 
 export function RequestHoliday() {
     const [startDate, setStartDate] = useState("");
@@ -119,7 +121,7 @@ export function RequestHoliday() {
             
             <div className="PageContent">
             <h1>
-                Employee Page
+                Employee page - Welcome back {useAuth().username}
             </h1>
                 
                 <div className="PageContentRequestHoliday">

@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import {api} from "@/api/Api.ts"
 import type {Admin, Employee, Accountant} from "@/api/Api.ts";
 import "./index.css";
+import { useAuth } from "@/AuthProvider.tsx"
 
 export function AdminPage(){
     const [employee, setEmployees] = useState<Employee[]>([])
@@ -27,6 +28,8 @@ export function AdminPage(){
     
     const [WorkingScheduleStartTime, setWorkingScheduleStartTime] = useState("");
     const [WorkingScheduleEndTime, setWorkingScheduleEndTime] = useState("");
+
+
 
     useEffect(() => {
         api.getAllEmployees.employeeQueriesGetAllEmployees()
@@ -387,7 +390,7 @@ export function AdminPage(){
             }
 
 
-            <h2>Admin page</h2>
+            <h1>Admin page - Welcome back {useAuth().username}</h1>
 
             <div className="UsersTableDesign">
                 <h2 className="TableHeader">Manage employees</h2>

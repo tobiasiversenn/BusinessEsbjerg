@@ -16,6 +16,7 @@ export interface CurrentUser {
 export interface AuthContextType {
     token: string | null;
     role: string | null;
+    username: string | null;
     login: (request: LoginRequest) => Promise<string>;
     logout: () => void;
     getToken: () => string | null;
@@ -41,6 +42,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [role, setRole] = useState<string | null>(
         sessionStorage.getItem("role")
     );
+    
+    const [username, setUsername] = useState<string | null>(
+        sessionStorage.getItem("username")
+    );
 
     const getToken = () => token;
 
@@ -62,18 +67,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
 
         const data: LoginResponse = await response.json();
-        if (!data.token || !data.role) {
-            throw new Error("Login response is missing token or role");
+        if (!data.token || !data.role || !data.username) {
+            throw new Error("Login response is missing token, role or username");
         }
         console.log("Backend response:", data);
         console.log("Token:", data.token);
         console.log("Role:", data.role);
+        console.log("Username", data.username);
 
         sessionStorage.setItem("token", data.token);
         sessionStorage.setItem("role", data.role);
+        sessionStorage.setItem("username", data.username);
 
         setToken(data.token);
         setRole(data.role);
+        setUsername(data.username)
 
         return data.role;
     }
@@ -81,13 +89,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     function logout() {
         sessionStorage.removeItem("token");
         sessionStorage.removeItem("role");
+        sessionStorage.removeItem("username");
 
         setToken(null);
         setRole(null);
+        setUsername(null);
     }
 
     return (
-        <AuthContext.Provider value={{ token, role, login, logout, getToken }}>
+        <AuthContext.Provider value={{ token, role, username, login, logout, getToken }}>
             {children}
         </AuthContext.Provider>
     );

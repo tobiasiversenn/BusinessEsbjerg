@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {api, type HolidayRequest, type SicknessRequest} from "@/api/Api.ts"
+import { useAuth } from "@/AuthProvider.tsx"
 
 
 export function RequestSickness(){
@@ -23,7 +24,7 @@ export function RequestSickness(){
         <>
             <div className="PageContent">
 
-                <h1>Employee page</h1>
+                <h1>Employee page - Welcome back {useAuth().username}</h1>
 
                 <div className="UsersTableDesign">
                     <h2 className="TableHeader">Request sickness</h2>
@@ -66,6 +67,11 @@ export function RequestSickness(){
                                     
                                     }).then(() => {
                                         setHolidayRequests(currentHolidayRequests => currentHolidayRequests.filter(holidayRequest => holidayRequest.id != h.id))
+                                        
+                                        api.getSicknessRequestsForSpecificUser.holidaySicknessRequestsGetSicknessRequestsForSpecificUser()
+                                            .then((r: SicknessRequest[]) => {
+                                                setSicknessRequests(r);
+                                            })
                                     })
 
                                 }}>Request sickness</button></td>
