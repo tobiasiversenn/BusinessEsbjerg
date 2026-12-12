@@ -57,7 +57,7 @@
 
 
 <h2>Client</h2>
-<p>The Client layer is where all the graphical components are created in the system. The client layer also allows the users to interact with these graphical components where the client also stores what the user does, for example what the user writes into an input field for a holiday date to be requested. The client often works with the API layer as the client sends this information that the user inputted to the API layer where the API layer then checks the rules for whether this can be done and then the API layer adds it into a database if validation is correct.</p>
+<p>The Client layer is where all the graphical components are created in the system. The client layer also allows the users to interact with these graphical components where the client also stores what the user does, for example what the user writes into an input field for a holiday date to be requested. The client often works with the API layer as the client layer sends this information that the user inputted to the API layer where the API layer then checks the rules for whether this can be done and then the API layer adds it into a database if validation is correct.</p>
 
 <h2>Infrastructure</h2>
 <p>The infrastructure layer manages all the database configurations and connections to the database. The API layer also includes all the business entities used in the program. For example the infrastructure layer includes a business entity HolidayWeek1to5Balance, where this entity stores information about the HolidayWeek1to5 balance such as earning periods, usuage periods and such things.</p>
