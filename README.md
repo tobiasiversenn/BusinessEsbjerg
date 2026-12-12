@@ -81,6 +81,19 @@
 
 
 Summarize the current state of the project (what works, known bugs, etc)
+<h3>What works</h3>
+<h3>Employee page</h3>
+<p>You can request holiday. When requesting holiday, you select the holiday type (normal holiday or summer holiday), you select a start date and end date, and select whether the account balance should be from weeks 1-5 or week 6. The program includes validation logic, for example when selecting the holiday type as "Normal holiday", it will set the minimum date able to be requested 1 month ahead and when requesting summer holiday it sets the minimum date able to be requested 3 months ahead. When requesting holiday, it determines whether the end date comes after the start date and if this is not the case, then an error message is displayed for the user and the input fields are reset. The program also checks if you have enough days of holiday available in order to request holiday, if this is not the case then an error message is shown for the user and the input fields are reset. The program counts off Saturdays and Sundays as holiday days. The program also counts off public holiday dates. If a holiday request is only requested in a weekend, an error message will be shown for the user. For example if you request holiday from saturday to sunday, then an error message will be shown for the user since you are requesting 0 days of holiday. However, if you request holiday where both weekdays and weekends are included, then the weekdays will be counted and the weekends not included, as stated earlier. Same thing with public holidays, you cannot request holiday only on one public holiday, since a public holiday is counted off, however you can request holiday over a period where the public holidat date is inlcluded, and it will just count the public holiday date off, but count the other days as holiday. 
+  
+In the request holiday page, you can see your two holiday account balances for weeks 1-5 and week 6 with their usuage periods, earning periods, how much holiday you earn per month and how much holidays you have left. The system also shows the next 4 upcoming public holidays, and you can click on a button to extend this and show all public holidays that exist</p>
+
+In the my holiday requests page, you can see all your submitted holiday requests and keep track of whether they have been approved/declined. For these holiday requests, you can your name that you requested the holiday, see the requested period of the holiday from start date to end date, see the total days requested (where the system has counted off Saturdays, Sundays and public holiday dates), see which date the holiday was requested and see whether the holiday request have been approved or declined from the accountant. An approved holiday request will subtract the amount of days requested from your account balance with weeks 1-5 or week 6 depending on what account balance was used for the request. A declined holiday request will not subtract any account balance and the status of the holiday request will be displayed as "Declined". 
+
+<p>For holidays you have approved that have not reaches its end date yet, you can request sickness which will be sent to the accountant. An approved sickness request will renew the holiday days or hours used for that holiday request</p>
+<p>You can see your sickness requests and keep track of their status, so sort of like a log</p>
+<p>You can request holiday transfer which will send to the accountant a request that 5 days should be moved to the next holiday period. The accountant can then approve/decline this request.</p>
+
+
 Many of the features from the project description have been implemented into this program, although you can enhance this program with more time. One feature to be added is the ability to being able to have a negative holiday debt
 
 
