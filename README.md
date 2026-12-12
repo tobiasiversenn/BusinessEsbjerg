@@ -18,9 +18,9 @@
 </thead>
   <tbody>
     <tr>
-      <td>Lars</td>
+      <td>Charles</td>
       <td>mypassword</td>
-      <td>lars@businessesbjerg.com</td>
+      <td>charles@businessesbjerg.com</td>
       <td>Employee</td>
     </tr>
     <tr>
@@ -81,13 +81,17 @@
 
 
 Summarize the current state of the project (what works, known bugs, etc)
-
+Many of the features from the project description have been implemented into this program, although you can enhance this program with more time. One feature to be added is the ability to being able to have a negative holiday debt
 
 
 Supply link for deployed system (API (preferably link directly to swagger) and and client app)
 
 <h3>You must disclose your testing strategy (TDD / TL)</h3>
-I used the TL (test last) for this project. The reason for that is I find it simpler to program first, and then test the system afterward. During programming I do check that the application works as intended, so I'm like always doing E2E tests since E2E tests means testing the application via its graphical components that it works as intended.
+I used the TL (test last) for this project where you work on coding the application first, then testing everything after you are done developing the program. During programming the application, I am always checking through the graphical user interface that it works as intended. 
+The applications contains both Unit tests, Integration tests and E2E tests.
+For unit tests, I am testing a method to calculate the total amount of holidays requested for a specific period requested. This method takes into account both holidays, weekends and public holidays and decides the total amount of holidays. 
+For integrations tests I am testing many of the controllers methods from the API layer and also testing the database along with this. I am testing a lot of the most essential methods in the integration tests, although you could test more methods but they are not as significant.
+The application also contains E2E tests which are like a simulation of a user using the program where in the e2e test you write some code which sort of imagines that a user is clicking through the GUI and doing some stuff.
 
 
 You must show a progression of your GitHub Project board (Halfway and at the end)

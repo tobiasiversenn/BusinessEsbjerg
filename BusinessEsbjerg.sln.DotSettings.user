@@ -2,4 +2,19 @@
 	<s:String x:Key="/Default/Environment/AssemblyExplorer/XmlDocument/@EntryValue">&lt;AssemblyExplorer&gt;&#xD;
   &lt;Assembly Path="C:\Projects\BusinessEsbjerg\API\bin\Debug\net10.0\NSwag.Generation.AspNetCore.dll" /&gt;&#xD;
   &lt;Assembly Path="C:\Projects\BusinessEsbjerg\API\bin\Debug\net10.0\NSwag.AspNetCore.dll" /&gt;&#xD;
-&lt;/AssemblyExplorer&gt;</s:String></wpf:ResourceDictionary>
+&lt;/AssemblyExplorer&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=58c56b00_002Df81e_002D48fd_002Da74f_002Dc8e84271fcf4/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Continuous Testing" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=a3a2df1a_002D9f99_002D4ede_002D894f_002Dceb63f3cab1c/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="TestCreateHolidayRequest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::CE63335A-B0A3-49EC-96DB-0CF35E025D89::net11.0::IntegrationTests.IntegrationTests&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::B0A76949-FE70-490E-99DC-15EF6843EE97::net11.0::Unit_tests.UnitTests.CalculateFourHolidays&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::B0A76949-FE70-490E-99DC-15EF6843EE97::net11.0::Unit_tests.UnitTests&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=af1a1a5d_002D6d61_002D44dc_002D8803_002D4e99910429a0/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="UnitTests" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::B0A76949-FE70-490E-99DC-15EF6843EE97::net11.0::Unit_tests.UnitTests&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

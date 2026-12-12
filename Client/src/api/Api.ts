@@ -42,14 +42,60 @@ export interface HolidayWeek6Balance {
   employee?: Employee;
 }
 
+export interface HolidayRequest {
+  id?: string;
+  userId?: string;
+  /** @format date */
+  startDate?: string;
+  /** @format date */
+  endDate?: string;
+  holidayAccount?: string;
+  /** @format int32 */
+  requestedDays?: number;
+  /** @format double */
+  requestedHours?: number;
+  status?: string;
+  /** @format date */
+  createdAtUtc?: string;
+  employee?: Employee;
+}
+
+export interface SicknessRequest {
+  id?: string;
+  userId?: string;
+  status?: string;
+  /** @format date */
+  createdAtUtc?: string;
+  holidayRequestId?: string;
+  employee?: Employee;
+  holidayRequest?: HolidayRequest;
+}
+
+export interface HolidayTransferRequest {
+  id?: string;
+  userId?: string;
+  holidayAccount?: string;
+  /** @format date */
+  createdAtUtc?: string;
+  employee?: Employee;
+}
+
 export interface LoginResponse {
   token?: string;
   role?: string;
+  username?: string;
 }
 
 export interface LoginRequest {
   username?: string;
   password?: string;
+}
+
+export interface PublicHolidays {
+  id?: string;
+  name?: string;
+  /** @format date */
+  date?: string;
 }
 
 export interface SystemSettingChange {
@@ -93,29 +139,9 @@ export interface Accountant {
   email?: string;
 }
 
-export interface HolidayRequest {
-  id?: string;
-  userId?: string;
-  /** @format date */
-  startDate?: string;
-  /** @format date */
-  endDate?: string;
-  holidayAccount?: string;
-  /** @format int32 */
-  requestedDays?: number;
-  /** @format double */
-  requestedHours?: number;
-  status?: string;
-  /** @format date */
-  createdAtUtc?: string;
-  employee?: Employee;
-}
-
 export interface AdminQueriesPostAdminParams {
-  Id?: string;
   Name?: string;
-  PasswordHash?: string;
-  Email?: string;
+  Password?: string;
 }
 
 export interface AdminQueriesDeleteAdminParams {
@@ -130,6 +156,88 @@ export interface AdminQueriesEditAdminParams {
 
 export interface HolidayBalanceQueriesSubtractHolidayBalanceParams {
   holidayRequestId?: string;
+}
+
+export interface HolidayBalanceQueriesGetAvailableDaysOnHolidayBalanceParams {
+  userId?: string;
+}
+
+export interface HolidaySicknessRequestsPostSicknessRequestParams {
+  Id?: string;
+  UserId?: string;
+  Status?: string;
+  /** @format date */
+  CreatedAtUtc?: string;
+  HolidayRequestId?: string;
+  "Employee.Id"?: string;
+  "Employee.Name"?: string;
+  "Employee.PasswordHash"?: string;
+  "Employee.Email"?: string;
+  "HolidayRequest.Id"?: string;
+  "HolidayRequest.UserId"?: string;
+  /** @format date */
+  "HolidayRequest.StartDate"?: string;
+  /** @format date */
+  "HolidayRequest.EndDate"?: string;
+  "HolidayRequest.HolidayAccount"?: string;
+  /** @format int32 */
+  "HolidayRequest.RequestedDays"?: number;
+  /** @format double */
+  "HolidayRequest.RequestedHours"?: number;
+  "HolidayRequest.Status"?: string;
+  /** @format date */
+  "HolidayRequest.CreatedAtUtc"?: string;
+  "HolidayRequest.Employee.Id"?: string;
+  "HolidayRequest.Employee.Name"?: string;
+  "HolidayRequest.Employee.PasswordHash"?: string;
+  "HolidayRequest.Employee.Email"?: string;
+}
+
+export interface HolidaySicknessRequestsApproveSicknessRequestParams {
+  sicknessRequestId?: string;
+}
+
+export interface HolidaySicknessRequestsDenySicknessRequestParams {
+  Id?: string;
+  UserId?: string;
+  Status?: string;
+  /** @format date */
+  CreatedAtUtc?: string;
+  HolidayRequestId?: string;
+  "Employee.Id"?: string;
+  "Employee.Name"?: string;
+  "Employee.PasswordHash"?: string;
+  "Employee.Email"?: string;
+  "HolidayRequest.Id"?: string;
+  "HolidayRequest.UserId"?: string;
+  /** @format date */
+  "HolidayRequest.StartDate"?: string;
+  /** @format date */
+  "HolidayRequest.EndDate"?: string;
+  "HolidayRequest.HolidayAccount"?: string;
+  /** @format int32 */
+  "HolidayRequest.RequestedDays"?: number;
+  /** @format double */
+  "HolidayRequest.RequestedHours"?: number;
+  "HolidayRequest.Status"?: string;
+  /** @format date */
+  "HolidayRequest.CreatedAtUtc"?: string;
+  "HolidayRequest.Employee.Id"?: string;
+  "HolidayRequest.Employee.Name"?: string;
+  "HolidayRequest.Employee.PasswordHash"?: string;
+  "HolidayRequest.Employee.Email"?: string;
+}
+
+export interface HolidayTransferRequestsPostHolidayTransferParams {
+  Id?: string;
+  UserId?: string;
+  HolidayAccount?: string;
+  /** @format date */
+  CreatedAtUtc?: string;
+  "Employee.Id"?: string;
+  "Employee.Name"?: string;
+  "Employee.PasswordHash"?: string;
+  "Employee.Email"?: string;
 }
 
 export interface SystemSettingChangeQueriesPostSystemSettingChangeParams {
@@ -172,11 +280,22 @@ export interface SystemSettingQueriesPostSystemSettingWithAChangedParameterParam
   effectiveFrom?: string;
 }
 
-export interface AccountantQueriesPostAccountantParams {
+export interface WorkingScheduleQueriesPostWorkingScheduleParams {
   Id?: string;
+  /** @format time */
+  StartTime?: string;
+  /** @format time */
+  EndTime?: string;
+  UserId?: string;
+  "Employee.Id"?: string;
+  "Employee.Name"?: string;
+  "Employee.PasswordHash"?: string;
+  "Employee.Email"?: string;
+}
+
+export interface AccountantQueriesPostAccountantParams {
   Name?: string;
-  PasswordHash?: string;
-  Email?: string;
+  Password?: string;
 }
 
 export interface AccountantQueriesDeleteAccountantParams {
@@ -190,10 +309,8 @@ export interface AccountantQueriesEditAccountantParams {
 }
 
 export interface EmployeeQueriesPostEmployeeParams {
-  Id?: string;
   Name?: string;
-  PasswordHash?: string;
-  Email?: string;
+  Password?: string;
 }
 
 export interface EmployeeQueriesDeleteEmployeeParams {
@@ -204,6 +321,10 @@ export interface EmployeeQueriesEditEmployeeParams {
   employeeId?: string;
   newUsername?: string;
   newPassword?: string;
+}
+
+export interface EmployeeQueriesFindEmployeeByIdParams {
+  employeeId?: string;
 }
 
 export interface HolidayRequestQueriesCreateHolidayRequestParams {
@@ -624,6 +745,188 @@ export class Api<
         ...params,
       }),
   };
+  getApprovedHolidays = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesGetApprovedHolidays
+     * @request GET:/GetApprovedHolidays
+     */
+    holidayBalanceQueriesGetApprovedHolidays: (params: RequestParams = {}) =>
+      this.request<HolidayRequest[], any>({
+        path: `/GetApprovedHolidays`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  getAvailableDaysOnHolidayBalance = {
+    /**
+     * No description
+     *
+     * @tags HolidayBalanceQueries
+     * @name HolidayBalanceQueriesGetAvailableDaysOnHolidayBalance
+     * @request GET:/GetAvailableDaysOnHolidayBalance
+     */
+    holidayBalanceQueriesGetAvailableDaysOnHolidayBalance: (
+      query: HolidayBalanceQueriesGetAvailableDaysOnHolidayBalanceParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<number, any>({
+        path: `/GetAvailableDaysOnHolidayBalance`,
+        method: "GET",
+        query: query,
+        format: "json",
+        ...params,
+      }),
+  };
+  postSicknessRequest = {
+    /**
+     * No description
+     *
+     * @tags HolidaySicknessRequests
+     * @name HolidaySicknessRequestsPostSicknessRequest
+     * @request POST:/PostSicknessRequest
+     */
+    holidaySicknessRequestsPostSicknessRequest: (
+      query: HolidaySicknessRequestsPostSicknessRequestParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSicknessRequest`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  getSicknessRequests = {
+    /**
+     * No description
+     *
+     * @tags HolidaySicknessRequests
+     * @name HolidaySicknessRequestsGetSicknessRequests
+     * @request GET:/GetSicknessRequests
+     */
+    holidaySicknessRequestsGetSicknessRequests: (params: RequestParams = {}) =>
+      this.request<SicknessRequest[], any>({
+        path: `/GetSicknessRequests`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  getSicknessRequestsForSpecificUser = {
+    /**
+     * No description
+     *
+     * @tags HolidaySicknessRequests
+     * @name HolidaySicknessRequestsGetSicknessRequestsForSpecificUser
+     * @request GET:/GetSicknessRequestsForSpecificUser
+     */
+    holidaySicknessRequestsGetSicknessRequestsForSpecificUser: (
+      params: RequestParams = {},
+    ) =>
+      this.request<SicknessRequest[], any>({
+        path: `/GetSicknessRequestsForSpecificUser`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  approveSicknessRequest = {
+    /**
+     * No description
+     *
+     * @tags HolidaySicknessRequests
+     * @name HolidaySicknessRequestsApproveSicknessRequest
+     * @request POST:/ApproveSicknessRequest
+     */
+    holidaySicknessRequestsApproveSicknessRequest: (
+      query: HolidaySicknessRequestsApproveSicknessRequestParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/ApproveSicknessRequest`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  denySicknessRequest = {
+    /**
+     * No description
+     *
+     * @tags HolidaySicknessRequests
+     * @name HolidaySicknessRequestsDenySicknessRequest
+     * @request POST:/DenySicknessRequest
+     */
+    holidaySicknessRequestsDenySicknessRequest: (
+      query: HolidaySicknessRequestsDenySicknessRequestParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/DenySicknessRequest`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  getApprovedHolidaysReadyToBeUsed = {
+    /**
+     * No description
+     *
+     * @tags HolidaySicknessRequests
+     * @name HolidaySicknessRequestsGetApprovedHolidaysReadyToBeUsed
+     * @request GET:/GetApprovedHolidaysReadyToBeUsed
+     */
+    holidaySicknessRequestsGetApprovedHolidaysReadyToBeUsed: (
+      params: RequestParams = {},
+    ) =>
+      this.request<HolidayRequest[], any>({
+        path: `/GetApprovedHolidaysReadyToBeUsed`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postHolidayTransfer = {
+    /**
+     * No description
+     *
+     * @tags HolidayTransferRequests
+     * @name HolidayTransferRequestsPostHolidayTransfer
+     * @request POST:/PostHolidayTransfer
+     */
+    holidayTransferRequestsPostHolidayTransfer: (
+      query: HolidayTransferRequestsPostHolidayTransferParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostHolidayTransfer`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
+  getHolidayTransferRequests = {
+    /**
+     * No description
+     *
+     * @tags HolidayTransferRequests
+     * @name HolidayTransferRequestsGetHolidayTransferRequests
+     * @request GET:/GetHolidayTransferRequests
+     */
+    holidayTransferRequestsGetHolidayTransferRequests: (
+      params: RequestParams = {},
+    ) =>
+      this.request<HolidayTransferRequest[], any>({
+        path: `/GetHolidayTransferRequests`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
   login = {
     /**
      * No description
@@ -638,6 +941,40 @@ export class Api<
         method: "POST",
         body: data,
         type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+  };
+  getNext4UpcomingHolidays = {
+    /**
+     * No description
+     *
+     * @tags PublicHolidayQueries
+     * @name PublicHolidayQueriesGetNext4UpcomingHolidays
+     * @request GET:/GetNext4UpcomingHolidays
+     */
+    publicHolidayQueriesGetNext4UpcomingHolidays: (
+      params: RequestParams = {},
+    ) =>
+      this.request<PublicHolidays[], any>({
+        path: `/GetNext4UpcomingHolidays`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  getAllPublicHolidays = {
+    /**
+     * No description
+     *
+     * @tags PublicHolidayQueries
+     * @name PublicHolidayQueriesGetAllPublicHolidays
+     * @request GET:/GetAllPublicHolidays
+     */
+    publicHolidayQueriesGetAllPublicHolidays: (params: RequestParams = {}) =>
+      this.request<PublicHolidays[], any>({
+        path: `/GetAllPublicHolidays`,
+        method: "GET",
         format: "json",
         ...params,
       }),
@@ -751,6 +1088,25 @@ export class Api<
         ...params,
       }),
   };
+  postWorkingSchedule = {
+    /**
+     * No description
+     *
+     * @tags WorkingScheduleQueries
+     * @name WorkingScheduleQueriesPostWorkingSchedule
+     * @request POST:/PostWorkingSchedule
+     */
+    workingScheduleQueriesPostWorkingSchedule: (
+      query: WorkingScheduleQueriesPostWorkingScheduleParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostWorkingSchedule`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
   getAllAccountants = {
     /**
      * No description
@@ -852,10 +1208,11 @@ export class Api<
       query: EmployeeQueriesPostEmployeeParams = {},
       params: RequestParams = {},
     ) =>
-      this.request<void, any>({
+      this.request<Employee, any>({
         path: `/PostEmployee`,
         method: "POST",
         query: query,
+        format: "json",
         ...params,
       }),
   };
@@ -890,10 +1247,31 @@ export class Api<
       query: EmployeeQueriesEditEmployeeParams = {},
       params: RequestParams = {},
     ) =>
-      this.request<void, any>({
+      this.request<Employee, any>({
         path: `/EditEmployee`,
         method: "PUT",
         query: query,
+        format: "json",
+        ...params,
+      }),
+  };
+  findEmployeeById = {
+    /**
+     * No description
+     *
+     * @tags EmployeeQueries
+     * @name EmployeeQueriesFindEmployeeById
+     * @request GET:/FindEmployeeById
+     */
+    employeeQueriesFindEmployeeById: (
+      query: EmployeeQueriesFindEmployeeByIdParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<boolean, any>({
+        path: `/FindEmployeeById`,
+        method: "GET",
+        query: query,
+        format: "json",
         ...params,
       }),
   };

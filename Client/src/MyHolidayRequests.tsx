@@ -1,5 +1,7 @@
 import {useEffect, useState} from "react";
 import {api, type HolidayRequest} from "@/api/Api.ts"
+import { useAuth } from "@/AuthProvider.tsx"
+
 
 
 export function MyHolidayRequests(){
@@ -18,7 +20,7 @@ export function MyHolidayRequests(){
         <>
             <div className="PageContent">
                 
-                <h1>Employee page</h1>
+                <h1>Employee page - Welcome back {useAuth().username}</h1>
 
                 <div className="UsersTableDesign">
                     <h2 className="TableHeader">See your holiday requests</h2>

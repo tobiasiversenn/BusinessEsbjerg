@@ -88,8 +88,10 @@ body {
 
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
   border-radius: 12px;
- 
 
+  padding-left: 2%;
+  padding-right: 2%;
+  box-sizing: border-box;
 
 }
 
@@ -128,11 +130,13 @@ body {
 
 
 .ButtonLoginPage {
-  width: 85%;
+  width: 100%;
   background-color: #CE6B4c;
   border-radius: 30px;
   height: 35px;
   border: 1px solid #d1d5db;
+  margin-top: 10px;
+  box-sizing: border-box;
 
 }
 .ButtonLoginPage:hover {
@@ -222,6 +226,7 @@ body {
   border-radius: 6px;
 }
 
+
 .SystemSettingsDiv {
   width: 100%;
   background-color: white;
@@ -229,7 +234,6 @@ body {
 
   padding-left: 1%;
   padding-right: 1%;
-  padding-top: 0.5%;
   padding-bottom: 3%;
 }
 
@@ -257,12 +261,20 @@ body {
   height: 35px;
 }
 
+.DeleteUserButton:hover {
+  background-color: #CC0000;
+}
+
 .EditUserButton {
   background-color: lightskyblue;
   border-radius: 5px;
   border: 1px solid #d1d5db;
   width: 100px;
   height: 35px;
+}
+
+.EditUserButton:hover {
+  background-color: #65B5E8;
 }
 
 .ApproveButtonsContainer {
@@ -307,11 +319,11 @@ body {
   color: white;
   margin-bottom: 10px;
   margin-left: 10px;
+  margin-top: 5px;
 }
 
 .AddUser:hover {
   background-color: #B95A40;
-
 }
 
 
@@ -351,14 +363,17 @@ body {
 
 .RegisterPopUp {
   width: 450px;
-  height: 400px;
+  height: auto;
   background-color: white;
-  text-align: center;
 
   margin: 0;
+  
+  padding: 20px;
+  box-sizing: border-box;
 
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
   border-radius: 12px;
+  
 }
 
 
@@ -389,7 +404,11 @@ body {
   padding-bottom: 3%;
 }
 
+
 .PublicHolidaysDiv{
+  display: flex;
+  flex-direction: column;
+  
   width: 100%;
   background-color: white;
   border-radius: 6px;
@@ -414,6 +433,11 @@ body {
   padding-bottom: 3%;
 }
 
+.HolidayBalanceDiv h1{
+  margin-bottom: 0px;
+}
+
+
 .DateRow {
   display: flex; 
   gap: 20px;     
@@ -424,13 +448,32 @@ body {
   flex: 1;       
   display: flex;
   flex-direction: column; 
-  gap: 5px;
+  gap: 3px;
+}
+
+.LoginPageFormField {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 7px;
+}
+
+.LoginPageFormField label {
+  text-align: left;
+}
+
+.LoginHeader {
+  padding-bottom: 20px;
 }
 
 .HolidayBalanceContainerWithoutHeader{
   display: flex;
 }
 
+.PublicHolidaysContainerWithoutHeader {
+  display: flex;
+}
 
 
 
@@ -688,14 +731,14 @@ body {
 
 }
 
-.CalenderTableDesign {
+.CalendarTableDesign {
   width: 100%;
   background-color: white;
   border-radius: 6px;
   padding-bottom: 1%;
 }
 
-.HolidayCalenderTableDesignTh {
+.HolidayCalendarTableDesignTh {
   text-align: center;
   padding-bottom: 15px;
   width: 100%;
@@ -709,7 +752,7 @@ body {
   width: 100%;
 }
 
-.TableCalender {
+.TableCalendar {
   width: calc(100%  - 20px);
   table-layout: fixed;
   border-radius: 10px;
@@ -722,7 +765,7 @@ body {
 
 }
 
-.TableCalender td {
+.TableCalendar td {
   border-bottom: 1px solid #e2e8f0;
   padding-top:20px;
   border: 1.5px solid black;
@@ -730,14 +773,14 @@ body {
 
 }
 
-.TableCalender th {
+.TableCalendar th {
   background-color: #f8fafc;
   padding-top: 20px;
   border: 1.5px solid black;
 
 }
 
-.HolidayCalenderTableTh {
+.HolidayCalendarTableTh {
   text-align: center;
   padding-bottom: 15px;
   width: 100%;
@@ -753,7 +796,7 @@ body {
   color: black;
 }
 
-.SelectMonthCalender {
+.SelectMonthCalendar {
   width: 20%;
   border-radius: 8px;
   height: 40px;
@@ -789,7 +832,7 @@ margin: 0;
   flex: 1;
 }
 
-.RequestHolidayDiv h1, .HolidayBalanceDiv h1 {
+.RequestHolidayDiv h1, .HolidayBalanceDiv h1, .RequestHolidayTransferDiv h1{
   margin-top: 5px;
 }
 
@@ -798,5 +841,168 @@ margin: 0;
   flex-direction: column;
   gap: 15px; 
   width: 40%;
+  padding-right: 1%;
 
+}
+
+.publicHolidaysLeftContainer {
+  flex: 1;
+}
+
+.publicHolidaysRightContainer {
+  flex: 1;
+}
+
+.publicHolidaysLeftContainer h1, .PublicHolidaysRightContainer h1 {
+}
+
+.PublicHolidaysDiv h1, h2, h3{
+  margin-bottom: 0px;
+  margin-top: 10px;
+}
+
+.SeeAllHolidays {
+  width: 100%;
+  height: 8%;
+
+  border: 1px solid #414141;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  background-color: #CE6B4c;
+}
+
+.SeeAllHolidays:hover {
+  background-color: #B95A40;
+}
+  
+  .ExitButton {
+    width: 100%;
+
+    border: 1px solid #414141;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 14px;
+    background-color: #CE6B4c;
+  }
+
+  
+  .ExitButton:hover {
+    background-color: #B95A40;
+
+  }
+  
+ 
+  
+  .WorkingScheduleContainer {
+    display: flex;
+    gap:20px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  
+  .WorkingScheduleField {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  
+  .WorkingScheduleField input {
+    align-self: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .WorkingScheduleDiv {
+    padding-left: 2%;
+    padding-right: 2%;
+    margin-right: 2%;
+    padding-bottom: 3%;
+  }
+  
+  .FullInputField {
+    width: 100%;
+    border-radius: 30px;
+    height: 28px;
+    border: 1px solid #d1d5db;
+    background-color: white;
+    color: black;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+
+.FullInputField:hover {
+  border-color: #CE6B4c;
+}
+
+.FullInputField:focus {
+  outline: none;
+  border-color: #CE6B4c;
+}
+
+.ButtonRegisterEmployee {
+  width: 100%;
+  background-color: #CE6B4c;
+  border-radius: 30px;
+  height: 35px;
+  border: 1px solid #d1d5db;
+  margin-top: 5px;
+}
+
+
+.ButtonRegisterEmployee:hover {
+  background-color: #B95A40;
+}
+
+.RegisterEmployeeHeader {
+  margin-top: 0;
+  padding-top: 0;
+  margin-bottom: 15px;
+}
+
+.RegisterEmployeeHeader h1 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.RegisterEmployeeHeader p {
+  
+  margin-top: 0;
+}
+
+
+.RequestHolidayTransferDiv {
+  width: 50%;
+  background-color: white;
+  border-radius: 6px;
+  padding-left: 1%;
+  padding-right: 1%;
+  padding-bottom: 3%;
+}
+
+.RequestHolidayTransferButton {
+  width: 90%;
+
+  border: 1px solid #414141;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  background-color: #CE6B4c;
+}
+
+.RequestHolidayTransferButton:hover {
+  background-color: #B95A40;
+}
+.RequestHolidayTransferButton:focus {
+  background-color: #B95A40;
+}
+
+
+.SicknessDescription {
+  margin-left: 10px;
 }

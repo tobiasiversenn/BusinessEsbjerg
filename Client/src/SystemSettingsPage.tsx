@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {api, type SystemSettingChange, type SystemSettings} from "@/api/Api.ts";
+import { useAuth } from "@/AuthProvider.tsx"
 
 
 
@@ -97,6 +98,7 @@ export function SystemSettingsPage(){
     return (
         <>
             <div className="PageContent">
+                <h1>Admin page - Welcome back {useAuth().username}</h1>
                 <h2>Current system settings in use</h2>
 
                 <div className="PageContentSystemSettings">

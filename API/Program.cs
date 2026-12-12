@@ -77,6 +77,10 @@ using (var scope = app.Services.CreateScope())
     db.CreateTable<SystemSettingChange>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<PublicHolidays>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<WorkingSchedule>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<HolidayTransferRequest>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<SicknessRequest>(tableOptions: TableOptions.CreateIfNotExists);
 
     if (!db.SystemSettings().Any())
     {
@@ -86,30 +90,30 @@ using (var scope = app.Services.CreateScope())
             Week1To5MonthlyEarnings = 2.08,
             Week1To5EarningPeriodStartDate = "2026-9-1",
             Week1To5EarningPeriodEndDate = "2027-8-31",
-            
+
             Week1To5UsuagePeriodStartDate = "2026-9-1",
             Week1To5UsuagePeriodEndDate = "2027-12-31",
-            
+
             MainHolidayLength = 15,
-            
+
             MainHolidayPeriodStartDate = "1/5",
             MainHolidayPeriodEndDate = "30/9",
-            
+
             MainHolidayNotice = 3,
             OtherHolidayNotice = 1,
             Week6MonthlyEarnings = 3.083,
-            
+
             Week6MonthlyEarningPeriodStartDate = "1/1",
             Week6MonthlyEarningPeriodEndDate = "31/12",
-            
+
             Week6UsuagePeriodStartDate = "2026-5-1",
             Week6UsuagePeriodEndDate = "2027-4-30",
-            
-            
+
+
         });
     }
 
-    
+
 
 
     if (!db.Employees().Any())
@@ -139,8 +143,8 @@ using (var scope = app.Services.CreateScope())
         });
 
 
-        
-        
+
+
         var anders = new Employee()
         {
             Id = Guid.NewGuid().ToString(),
@@ -161,12 +165,12 @@ using (var scope = app.Services.CreateScope())
             Id = Guid.NewGuid().ToString(),
             availableHours = 13,
             UserId = anders.Id
-            
+
         });
-        
-        
-        
-        
+
+
+
+
         var sofia = new Employee()
         {
             Id = Guid.NewGuid().ToString(),
@@ -192,7 +196,7 @@ using (var scope = app.Services.CreateScope())
 
     }
 
-    
+
     if (!db.Accountants().Any())
     {
         db.Insert(new Accountant()
@@ -203,8 +207,10 @@ using (var scope = app.Services.CreateScope())
             Email = "laurits@businessesbjerg.com"
 
         });
+    }
 
-    if (!db.Admins().Any())
+
+if (!db.Admins().Any())
     {
         db.Insert(new Admin()
         {
@@ -214,14 +220,92 @@ using (var scope = app.Services.CreateScope())
             Email = "michael@businessesbjerg.com"
 
         });
+
+        
+
     }
         
+    if (!db.PublicHolidays().Any())
+        {
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "New years day",
+                Date = new DateOnly(2027, 1, 1)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Maundy Thursday",
+                Date = new DateOnly(2027, 3, 25)
+
+
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Good Friday",
+                Date = new DateOnly(2027, 3, 26)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Easter Sunday",
+                Date = new DateOnly(2027, 3, 28)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Easter Monday",
+                Date = new DateOnly(2027, 3, 29)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Ascension day",
+                Date = new DateOnly(2027, 5, 6)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Whit Sunday",
+                Date = new DateOnly(2027, 5, 16)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Whit monday",
+                Date = new DateOnly(2027, 5, 17)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "Christmas day",
+                Date = new DateOnly(2027, 12, 25)
+            });
+
+            db.Insert(new PublicHolidays()
+            {
+                Id = Guid.NewGuid().ToString(),
+                Name = "2nd day of christmas",
+                Date = new DateOnly(2027, 12, 26)
+            });
+
+        }
 
 
         var employees = db.Employees().ToList();
         var admins = db.Admins().ToList();
         var accountants = db.Accountants().ToList();
-
+        var publicHolidays = db.PublicHolidays().ToList();
 
         Console.WriteLine("BusinessEsbjerg program has been started");
         Console.WriteLine("Employee accounts: ");
@@ -256,8 +340,15 @@ using (var scope = app.Services.CreateScope())
         }
 
         Console.WriteLine("");
+
+        foreach (var h in publicHolidays)
+        {
+            Console.WriteLine(h.Name);
+            Console.WriteLine(h.Date);
+        }
+        
     }
-}
+
 
 
 

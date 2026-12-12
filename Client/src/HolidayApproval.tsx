@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import { api } from "@/api/Api.ts"
 import type {HolidayRequest} from "@/api/Api.ts";
 import "./index.css";
+import { useAuth } from "@/AuthProvider.tsx"
 
 
 export function HolidayApproval() {
@@ -20,7 +21,7 @@ export function HolidayApproval() {
         <>
             <div className="PageContent">
 
-            <h2>Accountant page for approving/declining holiday requests</h2>
+            <h1>Accountant page - Welcome back {useAuth().username}</h1>
 
             <div className="UsersTableDesign">
                 <h2 className="TableHeader">Manage holiday requests</h2>

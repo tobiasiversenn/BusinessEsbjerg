@@ -1,5 +1,13 @@
 import {useEffect, useState} from "react";
-import {api, type HolidayWeek1To5Balance, type HolidayWeek6Balance, type SystemSettings} from "@/api/Api.ts";
+import {
+    api,
+    type HolidayWeek1To5Balance,
+    type HolidayWeek6Balance,
+    type PublicHolidays,
+    type SystemSettings
+} from "@/api/Api.ts";
+import { useAuth } from "@/AuthProvider.tsx"
+
 
 export function RequestHoliday() {
     const [startDate, setStartDate] = useState("");
@@ -7,6 +15,10 @@ export function RequestHoliday() {
     const [holidayAccount, setHolidayAccount] = useState("Weeks 1-5");
     const [systemSettingsCurrentlyInUse, setSystemSettingsCurrentlyInUse] = useState<SystemSettings>();
     const [holidayType, setHolidayType] = useState("Normal holiday");
+    const [nextFourPublicHolidays, setNextFourPublicHolidays] = useState<PublicHolidays[]>([]);
+    const [allPublicHolidays, setAllPublicHolidays] = useState<PublicHolidays[]>([]);
+    
+    const [showAllHolidays, setShowAllHolidays] = useState(false);
     
     const [currentWeek1To5HolidayBalance, setCurrentWeek1To5HolidayBalance] = useState<HolidayWeek1To5Balance>();
     const [currentWeek6HolidayBalance, setCurrentWeek6HolidayBalance] = useState<HolidayWeek6Balance>();
@@ -27,6 +39,17 @@ export function RequestHoliday() {
                 setCurrentWeek6HolidayBalance(r)
             })
         
+        api.getNext4UpcomingHolidays.publicHolidayQueriesGetNext4UpcomingHolidays()
+            .then((r: PublicHolidays[])=> {
+                console.log("Upcoming holidays:", r);
+                setNextFourPublicHolidays(r)
+            })
+        
+        api.getAllPublicHolidays.publicHolidayQueriesGetAllPublicHolidays()
+            .then((r: PublicHolidays[]) => {
+                setAllPublicHolidays(r)
+            })
+        
         
     }, []);
 
@@ -42,11 +65,63 @@ export function RequestHoliday() {
         minDate = date.toISOString().split("T")[0];
 }
 
+    const middle = Math.ceil(allPublicHolidays.length / 2);
+
+    const months = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December"
+    ];
+
+
     return (
         <>
+            {showAllHolidays && (
+                <div className="ModalOverlay">
+                    <div className="RegisterPopUp">
+                        
+                        <h1> All holidays</h1>
+                        
+                        <div className="PublicHolidaysContainerWithoutHeader">
+                            
+                            
+                            
+                        <div className="publicHolidaysLeftContainer">
+                            
+                            {allPublicHolidays.slice(0, middle).map((h) => (
+                                <p>
+                                    {h.date?.split("-")[2]} {months[Number(h.date?.split("-")[1]) - 1]}, {h.name}
+                                </p>
+                            ))}
+                        
+                        </div>
+
+                        <div className="publicHolidaysRightContainer">
+                            {allPublicHolidays.slice(middle).map((h) => (
+                                <p>
+                                    {h.date?.split("-")[2]} {months[Number(h.date?.split("-")[1]) - 1]}, {h.name}
+
+                                </p>
+                            ))}
+                               
+                        </div>
+                            
+                        </div>
+                        <button className="ExitButton" onClick={() => {
+                            setShowAllHolidays(false)
+                        }}>Exit</button>
+
+                    </div>
+                    
+                    
+                </div>
+            )
+            }
+            
+            
             <div className="PageContent">
             <h1>
-                Employee Page
+                Employee page - Welcome back {useAuth().username}
             </h1>
                 
                 <div className="PageContentRequestHoliday">
@@ -98,6 +173,12 @@ export function RequestHoliday() {
                     </div>
                 
                 <button className="btnSubmit" onClick={() => {
+                    if (endDate < startDate) {
+                        alert("End date must come after start date")
+                        setStartDate("");
+                        setEndDate("");
+                        return;
+                    }
                     
                     
                     api.createHolidayRequest.holidayRequestQueriesCreateHolidayRequest({
@@ -108,7 +189,7 @@ export function RequestHoliday() {
                         setStartDate("");
                         setEndDate("")
                     }).catch(() => {
-                        alert("You don't have enough holidays for this requested period")
+                        alert("You don't have enough holidays for this requested period or you cannot only request holiday on weekdays or public holiday days")
                         setStartDate("");
                         setEndDate("");
                     })
@@ -178,13 +259,34 @@ export function RequestHoliday() {
                    
                 </div>
                     
-                    
                     <div className="PublicHolidaysDiv">
                         <h2>Public holidays</h2>
-                        <p>1 January, New years day</p>
-                        <p>25 March, Maundy Thursday</p>
-                        <p>26 March, Good Friday </p>
-                        <p>28 March, Easter Sunday</p>
+                        <h3>Upcoming public holidays</h3>
+                        
+                        <div className="PublicHolidaysContainerWithoutHeader">
+                            
+                        <div className="publicHolidaysLeftContainer">
+                            {nextFourPublicHolidays.slice(0,2).map((h) => (
+
+                                
+                                <p>{h.date?.split("-")[2]} {months[Number(h.date?.split("-")[1]) - 1]}, {h.name}</p>
+                                
+                                ))}
+                        </div>
+                        
+                        <div className="PublicHolidaysRightContainer">
+                            {nextFourPublicHolidays.slice(2,4).map((h) => (
+
+
+                                <p>{h.date?.split("-")[2]} {months[Number(h.date?.split("-")[1]) - 1]}, {h.name}</p>
+
+                            ))}
+                    </div>
+                        </div>
+                        <button className="SeeAllHolidays" onClick={() => {
+                        setShowAllHolidays(true)
+                        }}>See all holidays</button>
+
                     </div>
 
 

@@ -2,9 +2,11 @@ import {useEffect, useState} from "react";
 import {api} from "@/api/Api.ts"
 import type {Admin, Employee, Accountant, SystemSettings} from "@/api/Api.ts";
 import "./index.css";
+import { useAuth } from "@/AuthProvider.tsx"
 
 export function AccountantPage(){
     const [CurrentSystemSettings, setCurrentSystemSettings] = useState<SystemSettings>()
+
 
     useEffect(() => {
         api.getSystemSettingsCurrentlyInUse.systemSettingQueriesGetSystemSettingsCurrentlyInUse()
@@ -13,10 +15,12 @@ export function AccountantPage(){
             })
 
     }, []);
+
+
     return (
         <>
             <div className="PageContent">
-                <h1>Accountant page</h1>
+                <h1>Accountant page - Welcome back {useAuth().username}</h1>
                 <div className="AssignHolidayToEveryoneDiv">
 
                     <h1>Assign holiday to everyone</h1>
