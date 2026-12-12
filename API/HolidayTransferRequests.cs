@@ -8,7 +8,7 @@ namespace API;
 
 public class HolidayTransferRequests(MyDatabaseConnection db) : ControllerBase
 {
-    [Authorize(Roles = "Accountant")]
+    [Authorize(Roles = "Employee, Accountant")]
     [HttpPost(nameof(PostHolidayTransfer))]
     public void PostHolidayTransfer(HolidayTransferRequest holidayTransferRequest)
     {
