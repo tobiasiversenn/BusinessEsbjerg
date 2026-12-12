@@ -80,8 +80,7 @@
 <h3></h3>
 
 
-Summarize the current state of the project (what works, known bugs, etc)
-<h3>What works</h3>
+<h2>Summarize the current state of the project (what works, known bugs, etc)</h2>
 
 <h2>Login page</h2>
 The login page works. You log in with a username and password and the program then figures out what role your account is tied to and logs you in to either the Employee, accountant or admin page depending on what role your account points to. If a user logs in with a username and password that does not match and exisiting account stored in the database, an error message is shown for the user.
