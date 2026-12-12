@@ -83,27 +83,31 @@
 Summarize the current state of the project (what works, known bugs, etc)
 <h3>What works</h3>
 
-<h3>Login page</h3>
+<h2>Login page</h2>
 The login page works. You log in with a username and password and the program then figures out what role your account is tied to and logs you in to either the Employee, accountant or admin page depending on what role your account points to. If a user logs in with a username and password that does not match and exisiting account stored in the database, an error message is shown for the user.
 
-<h3>Employee page</h3>
+<h2>Employee pages</h2>
+<h3>Request holiday page</h3>
 <p>You can request holiday. When requesting holiday, you select the holiday type (normal holiday or summer holiday), you select a start date and end date, and select whether the account balance should be from weeks 1-5 or week 6. The program includes validation logic, for example when selecting the holiday type as "Normal holiday", it will set the minimum date able to be requested 1 month ahead and when requesting summer holiday it sets the minimum date able to be requested 3 months ahead. When requesting holiday, it determines whether the end date comes after the start date and if this is not the case, then an error message is displayed for the user and the input fields are reset. The program also checks if you have enough days of holiday available in order to request holiday, if this is not the case then an error message is shown for the user and the input fields are reset. The program counts off Saturdays and Sundays as holiday days. The program also counts off public holiday dates. If a holiday request is only requested in a weekend, an error message will be shown for the user. For example if you request holiday from saturday to sunday, then an error message will be shown for the user since you are requesting 0 days of holiday. However, if you request holiday where both weekdays and weekends are included, then the weekdays will be counted and the weekends not included, as stated earlier. Same thing with public holidays, you cannot request holiday only on one public holiday, since a public holiday is counted off, however you can request holiday over a period where the public holidat date is inlcluded, and it will just count the public holiday date off, but count the other days as holiday. 
   
 In the request holiday page, you can see your two holiday account balances for weeks 1-5 and week 6 with their usuage periods, earning periods, how much holiday you earn per month and how much holidays you have left. The system also shows the next 4 upcoming public holidays, and you can click on a button to extend this and show all public holidays that exist</p>
 
+<h3>My holiday requests page</h3>
 In the my holiday requests page, you can see all your submitted holiday requests and keep track of whether they have been approved/declined. For these holiday requests, you can your name that you requested the holiday, see the requested period of the holiday from start date to end date, see the total days requested (where the system has counted off Saturdays, Sundays and public holiday dates), see which date the holiday was requested and see whether the holiday request have been approved or declined from the accountant. An approved holiday request will subtract the amount of days requested from your account balance with weeks 1-5 or week 6 depending on what account balance was used for the request. A declined holiday request will not subtract any account balance and the status of the holiday request will be displayed as "Declined". 
 
+<h3>Sickness requests page</h3>
 <p>For your holiday requests that have been approved by an accountant but have not reached its end date yet, you can request sickness which will be sent to the accountant. If the account approves the sickness request, then the holiday days or hours used for that holiday request will be renewed so the balance is restored. A declined sickness request will display the status "Declined" to the sickness request. Sickness requests are also displayed to the user with all the same information as the holiday requests.  </p>
 
-
+<h3>Request holiday transfer</h3>
 <p>You can request holiday transfer which will send to the accountant a request that 5 days should be moved to the next holiday period. At the holiday transfer site for the employee, you can also see your account balance for weeks 1-5 and week 6. The accountant can then approve/decline this request.</p>
 
+<h3>Calender page</h3>
 <p>In the calender page for the employee, you can see a public calender that will display all days of the month horizontally as a table header. All the employees in the system are presented through the vertical header row where you can then see for all employees where they have holiday. An approved holiday will display the symbol "h" in the calender days where that holiday is. No symbols in one of the calender cells to a specific day means the employee isn't having any holiday that date. For the calender you can select a year and month which the calender should display the calender for that year and month. The holiday calender selects by default the current month and year. The user can then select 2 years ahead of the current year and 1 year back from the current year. All months can be selected</p>
 
-<h3>Accountant page</h3>
+<h2>Accountant page</h2>
 <p>For the accountant page at the Holiday Requests site, you can approve/decline holiday requests. All holiday requests that have not been approved or declined will be shown up. You can see the employee name of the holiday request and general information about the holiday request such as start date to end date, total days and the day it was requested. For this holiday request you can approve or decline it. When you approve the holiday request, it will show this for the user with the status "approved for that holiday request" and the total holiday days to that holiday request will be subtracted for the employee. The same thing you can do with holiday sickness requests and holiday transfer requests, where you can approve/decline and the action will be sent back the the employee. For the accountant page you also have the monthly accrual page where you can click on a button, which will add the amount of holidays defined per month in the system settings to every employee in the system. This should be done once per month as all employees earn holiday per month. This works but if you wanted to make the system better, you could program so this would happen automatically, rather than requiring a human to assign everyone holiday for each month. </p>
 
-<h3>Admin page</h3>
+<h2>Admin page</h2>
 <p>For the admin page you have page for administrating both employees, accountants and admins. All users in the system will be shown here. You can create a new employee where you give that employee a username and password and a working schedule. You can also edit an employee where you can assign that employee a new username, password and working schedule. When creating and editing a specific users name, the program will automatically adjust their email address to <strong>{username}@businessesbjerg.com</strong>
 You can also delete employees which will remove their account, this is used when an employee leaves the company. The same things as mentioned here you can also do with accountants and admins, except from assigning a working schedule to them. However, you should not really create more accountants and admins, as in the project description, Business Esbjerg specified that they only wanted one accountant and admin for the system. </p>
 
@@ -112,9 +116,10 @@ You can also delete employees which will remove their account, this is used when
 
 
 
-Supply link for deployed system (API (preferably link directly to swagger) and and client app)
+<h3>Supply link for deployed system (API (preferably link directly to swagger) and and client app)</h3>
 
-<h3>You must disclose your testing strategy (TDD / TL)</h3>
+<h3>Testing strategy (TDD / TL)</h3>
+<h2>Test last</h2>
 I used the TL (test last) for this project where you work on coding the application first, then testing everything after you are done developing the program. During programming the application, I am always checking through the graphical user interface that it works as intended. 
 The applications contains both Unit tests, Integration tests and E2E tests.
 For unit tests, I am testing a method to calculate the total amount of holidays requested for a specific period requested. This method takes into account both holidays, weekends and public holidays and decides the total amount of holidays. 
@@ -122,22 +127,22 @@ For integrations tests I am testing many of the controllers methods from the API
 The application also contains E2E tests which are like a simulation of a user using the program where in the e2e test you write some code which sort of imagines that a user is clicking through the GUI and doing some stuff.
 
 
-You must show a progression of your GitHub Project board (Halfway and at the end)
+<h3>You must show a progression of your GitHub Project board (Halfway and at the end)</h3>
 
 
-You must show that you worked with sustainability. (A screenshot of before and after Lighthouse)
+<h3>You must show that you worked with sustainability. (A screenshot of before and after Lighthouse)</h3>
 
 
-You must disclose further work. Things you did not do, but would have done with more time.
+<h3>You must disclose further work. Things you did not do, but would have done with more time.</h3>
 
 
-AI Disclosure - We all use it, the goal is not to write a thousand lines, but to document and be open about the use of the tool.
+<h3> AI Disclosure - We all use it, the goal is not to write a thousand lines, but to document and be open about the use of the tool. </h3>
 
 
-You must disclose what Files were generated by AI.
+<h3> You must disclose what Files were generated by AI. </h3>
 
-You must disclose how you used AI for Feedback.
+<h3> You must disclose how you used AI for Feedback. </h3>
 
-You must disclose if AI was used for brainstorming.
+<h3> You must disclose if AI was used for brainstorming. </h3>
 
 You must disclose if AI was used for generating text.
