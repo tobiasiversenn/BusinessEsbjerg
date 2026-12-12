@@ -119,10 +119,15 @@ You can also delete employees which will remove their account, this is used when
 
 <h3>Testing strategy (TDD / TL)</h3>
 <h2>Test last</h2>
-I used the TL (test last) for this project where you work on coding the application first, then testing everything after you are done developing the program. During programming the application, I am always checking through the graphical user interface that it works as intended. 
-The applications contains both Unit tests, Integration tests and E2E tests.
-For unit tests, I am testing a method to calculate the total amount of holidays requested for a specific period requested. This method takes into account both holidays, weekends and public holidays and decides the total amount of holidays. 
-For integrations tests I am testing many of the controllers methods from the API layer and also testing the database along with this. I am testing a lot of the most essential methods in the integration tests, although you could test more methods but they are not as significant.
+<p></p>I used the TL (test last) for this project where you work on coding the application first, then testing everything after you are done developing the program. During programming the application, I am always checking through the graphical user interface that it works as intended. 
+The applications contains both Unit tests, Integration tests and E2E tests. </p>
+
+<h2>Unit tests</h2>
+<p>For unit tests, I am testing a method to calculate the total amount of holidays requested for a specific period requested. This method takes into account both holidays, weekends and public holidays and decides the total amount of holidays. </p>
+
+<h2>Integration tests</h2>
+<p>For integrations tests I am testing many of the controllers methods from the API layer and also testing the database along with this. I am testing a lot of the most essential methods in the integration tests, although you could test more methods but they are not as significant.</p>
+
 The application also contains E2E tests which are like a simulation of a user using the program where in the e2e test you write some code which sort of imagines that a user is clicking through the GUI and doing some stuff.
 
 
