@@ -26,25 +26,39 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
         {
             return BadRequest("You cannot only request holidays on weekends or public holidays");
         }
-
+        
         if (holidayRequest.HolidayAccount == "Weeks 1-5")
         {
             var holidayBalance = db.HolidayWeek1to5Balance().FirstOrDefault(hb => hb.UserId == userid);
-            var availableHolidaysOnBalance = holidayBalance.availableDays;
+
+            var ExistingHolidaysWithStatusPendingSummedTogetherTotalDays = db.HolidayRequests()
+                .Where(h => h.Status == "Pending" && h.UserId == userid && h.HolidayAccount == "Weeks 1-5")
+                .Sum(h => h.RequestedDays);
+            
+            
+            var availableHolidaysOnBalance = holidayBalance.availableDays - ExistingHolidaysWithStatusPendingSummedTogetherTotalDays;
             if (totalDaysRequested > availableHolidaysOnBalance)
             {
-                return BadRequest("You don't have enough holiday available to use");
+                return BadRequest("You don't have enough holiday available to use or you have holiday requests with status pending that summed up would exceed the available days to use you have from your holiday balance");
             }
         }
 
         else if (holidayRequest.HolidayAccount == "Week 6")
         {
             var holidayBalance = db.Week6Balance().FirstOrDefault(hb => hb.UserId == userid);
-            var availableHolidayHoursOnBalance = holidayBalance.availableHours;
-            // This only assumes that the holiday is 7 hours, but Mondays-Thursdays are 7.5 hours and friday 7 hours
-            if (totalDaysRequested * 7 > availableHolidayHoursOnBalance)
+            
+            var ExistingHolidaysWithStatusPendingSummedTogetherTotalHours = db.HolidayRequests()
+                .Where(h => h.Status == "Pending" && h.UserId == userid && h.HolidayAccount == "Week 6")
+                .Sum(h => h.RequestedHours);
+            
+            var availableHolidayHoursOnBalance = holidayBalance.availableHours - ExistingHolidaysWithStatusPendingSummedTogetherTotalHours;
+            
+            
+            // This only assumes that each holiday is 7.5 hours, but Mondays-Thursdays are 7.5 hours and friday 7 hours
+            
+            if (totalDaysRequested * 7.5 > availableHolidayHoursOnBalance)
             {
-                return BadRequest("You don't have enough holiday available to use");
+                return BadRequest("You don't have enough holiday available to use or you have holiday requests with status pending that summed up would exceed the available days to use you have from your holiday balance");
             }
 
 
@@ -119,8 +133,11 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
 
 
     }
-
-
+    
+    
+    
+    
+    
     public Boolean DoesHolidayRequestExist(string holidayRequestId)
     {
         var holidayRequest = db.HolidayRequests().FirstOrDefault(h => h.Id == holidayRequestId);

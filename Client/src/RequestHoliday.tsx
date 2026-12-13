@@ -189,8 +189,20 @@ export function RequestHoliday() {
                         alert("Holiday request has been created");
                         setStartDate("");
                         setEndDate("")
-                    }).catch(() => {
-                        alert("You don't have enough holidays for this requested period or you cannot only request holiday on weekdays or public holiday days")
+                    }).catch(async (error) => {
+                        console.log("Error from backend:", error);
+
+                        let errorMessage = "Something went wrong";
+
+                        if (error instanceof Response) {
+                            errorMessage = await error.text();
+                        }
+                        else if (error.error) {
+                            errorMessage = error.error;
+                        }
+
+                        alert(errorMessage);
+
                         setStartDate("");
                         setEndDate("");
                     })
