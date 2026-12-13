@@ -5,6 +5,8 @@
 <h2>To use the program</h2>
 <p>You can use the program in two ways, either you can open the website from this deployed link: <code>LinkToBeInserted</code></p>
 
+<p>You can also run it via docker compose </p>
+
 
 <h2>Technologies used to build the program</h2>
 <h2>Client layer</h2>
@@ -152,7 +154,7 @@ The applications contains both Unit tests, Integration tests and E2E tests. </p>
 <p>For integrations tests I am testing many of the controllers methods from the API layer and also testing the database along with this. I am testing a lot of the most essential methods in the integration tests, although you could test more methods but they are not as significant.</p>
 
 <h2>E2E tests</h2>
-<p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things, this is written in a progrraming language what the user does. The E2E tests includes the following tests:</p>
+<p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things, this is written in a programming language what the user does. The E2E tests includes the following tests:</p>
 <p>Testing that that the login page can be opened</p>
 <p>Testing that you can login to the application as an employee</p>
 <p>Testing that an incorrect login does not log you into the application</p>
@@ -178,7 +180,7 @@ The applications contains both Unit tests, Integration tests and E2E tests. </p>
 <p>A lot of the features and requirements have been implemented and have been tested that it is working. However, you can always add more features in order to enhance the programs functionality further. Examples from the project requirement include: </p>
 <p>Having the ability to have a negative holiday debt of 5 days and adding so the holiday debt must not be negative after the 31st of August</p>
 <p>The ability that the system settings automatically adjust themselves after a year has passed so an admin does not need to configure them again, although this does not take much time to configure as you just set them with new dates.</p>
-<p>Right now, the holiday transfer GUI is implemented and it is also set up so an employee requests holiday transfer and this is sent to the accountant. However the account cannot approve/decline holiday transfers. However, from the project description it was also specified that Business Esbjerg was not allowing this at the moment but our system should implement it in order to future-proof it.</p>
+<p>Right now, the holiday transfer GUI is implemented and it is also set up so an employee requests holiday transfer and this is sent to the accountant. The account sees transfer requests from employees, however, the approve/decline buttons to holiday transfers do not do anything. However, from the project description it was also specified that Business Esbjerg was not allowing this at the moment but our system should implement it in order to future-proof it.</p>
 
 
 <h3>AI Disclosure</h3>
