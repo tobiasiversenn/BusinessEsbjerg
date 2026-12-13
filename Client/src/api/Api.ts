@@ -283,9 +283,29 @@ export interface SystemSettingQueriesPostSystemSettingWithAChangedParameterParam
 export interface WorkingScheduleQueriesPostWorkingScheduleParams {
   Id?: string;
   /** @format time */
-  StartTime?: string;
+  StartTimeMonday?: string;
   /** @format time */
-  EndTime?: string;
+  EndTimeMonday?: string;
+  /** @format time */
+  StartTimeTuesday?: string;
+  /** @format time */
+  EndTimeTuesday?: string;
+  /** @format time */
+  StartTimeWednesday?: string;
+  /** @format time */
+  EndTimeWednesday?: string;
+  /** @format time */
+  StartTimeThursday?: string;
+  /** @format time */
+  EndTimeThursday?: string;
+  /** @format time */
+  StartTimeFriday?: string;
+  /** @format time */
+  EndTimeFriday?: string;
+  /** @format date */
+  UsagePeriodStartDate?: string;
+  /** @format date */
+  UsagePeriodEndDate?: string;
   UserId?: string;
   "Employee.Id"?: string;
   "Employee.Name"?: string;

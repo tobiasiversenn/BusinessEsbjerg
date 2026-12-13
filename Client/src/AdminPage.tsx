@@ -26,8 +26,25 @@ export function AdminPage(){
     const [editedPassword, setEditedPassword] = useState("");
     const [IdOfUserToEdit, setIdOfUserToEdit] =  useState<string | undefined>(undefined)
     
-    const [WorkingScheduleStartTime, setWorkingScheduleStartTime] = useState("");
-    const [WorkingScheduleEndTime, setWorkingScheduleEndTime] = useState("");
+    const [WorkingScheduleStartTimeMonday, setWorkingScheduleStartTimeMonday] = useState("");
+    const [WorkingScheduleEndTimeMonday, setWorkingScheduleEndTimeMonday] = useState("");
+
+    const [WorkingScheduleStartTimeTuesday, setWorkingScheduleStartTimeTuesday] = useState("");
+    const [WorkingScheduleEndTimeTuesday, setWorkingScheduleEndTimeTuesday] = useState("");
+
+    const [WorkingScheduleStartTimeWednesday, setWorkingScheduleStartTimeWednesday] = useState("");
+    const [WorkingScheduleEndTimeWednesday, setWorkingScheduleEndTimeWednesday] = useState("");
+
+    const [WorkingScheduleStartTimeThursday, setWorkingScheduleStartTimeThursday] = useState("");
+    const [WorkingScheduleEndTimeThursday, setWorkingScheduleEndTimeThursday] = useState("");
+
+    const [WorkingScheduleStartTimeFriday, setWorkingScheduleStartTimeFriday] = useState("");
+    const [WorkingScheduleEndTimeFriday, setWorkingScheduleEndTimeFriday] = useState("");
+
+    const [SelectedParameter, setSelectedParameter] = useState<string>("");
+
+    const [WorkingScheduleUsuagePeriodStartDate, setWorkingScheduleUsuagePeriodStartDate] = useState("");
+    const [WorkingScheduleUsuagePeriodEndDate, setWorkingScheduleUsuagePeriodEndDate] = useState("");
 
 
 
@@ -60,6 +77,30 @@ export function AdminPage(){
     }, []);
 
     const handleRegisterEmployee = async () => {
+        
+        if (!usernameToCreate.trim() || !passwordToCreate.trim()) {
+            alert("Please enter both username and password");
+            return;
+        }
+
+        if (
+            !WorkingScheduleStartTimeMonday ||
+            !WorkingScheduleEndTimeMonday ||
+            !WorkingScheduleStartTimeTuesday ||
+            !WorkingScheduleEndTimeTuesday ||
+            !WorkingScheduleStartTimeWednesday ||
+            !WorkingScheduleEndTimeWednesday ||
+            !WorkingScheduleStartTimeThursday ||
+            !WorkingScheduleEndTimeThursday ||
+            !WorkingScheduleStartTimeFriday ||
+            !WorkingScheduleEndTimeFriday ||
+            !WorkingScheduleUsuagePeriodStartDate ||
+            !WorkingScheduleUsuagePeriodEndDate
+        ) {
+            alert("Please fill in the entire working schedule");
+            return;
+        }
+        
         try {
             const newEmployee = await api.postEmployee.employeeQueriesPostEmployee({
                 Name: usernameToCreate,
@@ -68,8 +109,18 @@ export function AdminPage(){
 
             await api.postWorkingSchedule.workingScheduleQueriesPostWorkingSchedule({
                 UserId: (await newEmployee).id,
-                StartTime: WorkingScheduleStartTime,
-                EndTime: WorkingScheduleEndTime,
+                StartTimeMonday: WorkingScheduleStartTimeMonday,
+                EndTimeMonday: WorkingScheduleEndTimeMonday,
+                StartTimeTuesday: WorkingScheduleStartTimeTuesday,
+                EndTimeTuesday: WorkingScheduleEndTimeTuesday,
+                StartTimeWednesday: WorkingScheduleStartTimeWednesday,
+                EndTimeWednesday: WorkingScheduleEndTimeWednesday,
+                StartTimeThursday: WorkingScheduleStartTimeThursday,
+                EndTimeThursday: WorkingScheduleEndTimeThursday,
+                StartTimeFriday: WorkingScheduleStartTimeFriday,
+                EndTimeFriday: WorkingScheduleEndTimeFriday,
+                UsagePeriodStartDate: WorkingScheduleUsuagePeriodStartDate,
+                UsagePeriodEndDate: WorkingScheduleUsuagePeriodEndDate,
             })
                 .then(() => {
                     return api.getAllEmployees.employeeQueriesGetAllEmployees()
@@ -82,8 +133,19 @@ export function AdminPage(){
             setCreateNewEmployeeForm(false);
             setUsernameToCreate("");
             setPasswordToCreate("");
-            setWorkingScheduleStartTime("");
-            setWorkingScheduleEndTime("");
+            setWorkingScheduleStartTimeMonday("");
+            setWorkingScheduleEndTimeMonday("");
+            setWorkingScheduleStartTimeTuesday("");
+            setWorkingScheduleEndTimeTuesday("");
+            setWorkingScheduleStartTimeWednesday("");
+            setWorkingScheduleEndTimeWednesday("");
+            setWorkingScheduleStartTimeThursday("");
+            setWorkingScheduleEndTimeThursday("");
+            setWorkingScheduleStartTimeFriday("");
+            setWorkingScheduleEndTimeFriday("");
+            setWorkingScheduleUsuagePeriodStartDate("");
+            setWorkingScheduleUsuagePeriodEndDate("");
+            
         
     } catch (error){
             console.log(error)
@@ -91,6 +153,11 @@ export function AdminPage(){
 
 
     const handleRegisterAdmin = () => {
+        if (!usernameToCreate.trim() || !passwordToCreate.trim()) {
+            alert("Please enter both username and password");
+            return;
+        }
+        
         api.postAdmin.adminQueriesPostAdmin({
             Name: usernameToCreate,
             Password: passwordToCreate,
@@ -110,6 +177,11 @@ export function AdminPage(){
 
 
     const handleRegisterAccountant = () => {
+        if (!usernameToCreate.trim() || !passwordToCreate.trim()) {
+            alert("Please enter both username and password");
+            return;
+        }
+        
         api.postAccountant.accountantQueriesPostAccountant({
             Name: usernameToCreate,
             Password: passwordToCreate,
@@ -130,6 +202,30 @@ export function AdminPage(){
 
 
     const handleEditEmployee = async () => {
+        
+        if (!editedUsername.trim() || !editedPassword.trim()) {
+            alert("Please enter both username and password");
+            return;
+        }
+
+        if (
+            !WorkingScheduleStartTimeMonday ||
+            !WorkingScheduleEndTimeMonday ||
+            !WorkingScheduleStartTimeTuesday ||
+            !WorkingScheduleEndTimeTuesday ||
+            !WorkingScheduleStartTimeWednesday ||
+            !WorkingScheduleEndTimeWednesday ||
+            !WorkingScheduleStartTimeThursday ||
+            !WorkingScheduleEndTimeThursday ||
+            !WorkingScheduleStartTimeFriday ||
+            !WorkingScheduleEndTimeFriday ||
+            !WorkingScheduleUsuagePeriodStartDate ||
+            !WorkingScheduleUsuagePeriodEndDate
+        ) {
+            alert("Please fill in the entire working schedule");
+            return;
+        }
+        
         try {
         const newEmployee = api.editEmployee.employeeQueriesEditEmployee({
             employeeId: IdOfUserToEdit,
@@ -138,8 +234,18 @@ export function AdminPage(){
         })
             await api.postWorkingSchedule.workingScheduleQueriesPostWorkingSchedule({
                 UserId: (await newEmployee).id,
-                StartTime: WorkingScheduleStartTime,
-                EndTime: WorkingScheduleEndTime,
+                StartTimeMonday: WorkingScheduleStartTimeMonday,
+                EndTimeMonday: WorkingScheduleEndTimeMonday,
+                StartTimeTuesday: WorkingScheduleStartTimeTuesday,
+                EndTimeTuesday: WorkingScheduleEndTimeTuesday,
+                StartTimeWednesday: WorkingScheduleStartTimeWednesday,
+                EndTimeWednesday: WorkingScheduleEndTimeWednesday,
+                StartTimeThursday: WorkingScheduleStartTimeThursday,
+                EndTimeThursday: WorkingScheduleEndTimeThursday,
+                StartTimeFriday: WorkingScheduleStartTimeFriday,
+                EndTimeFriday: WorkingScheduleEndTimeFriday,
+                UsagePeriodStartDate: WorkingScheduleUsuagePeriodStartDate,
+                UsagePeriodEndDate: WorkingScheduleUsuagePeriodEndDate,
             })
             .then(() => {
                 return api.getAllEmployees.employeeQueriesGetAllEmployees()
@@ -153,14 +259,28 @@ export function AdminPage(){
         setEditedUsername("");
         setEditedPassword("");
         setIdOfUserToEdit("");
-        setWorkingScheduleStartTime("");
-        setWorkingScheduleEndTime("");
+            setWorkingScheduleStartTimeMonday("");
+            setWorkingScheduleEndTimeMonday("");
+            setWorkingScheduleStartTimeTuesday("");
+            setWorkingScheduleEndTimeTuesday("");
+            setWorkingScheduleStartTimeWednesday("");
+            setWorkingScheduleEndTimeWednesday("");
+            setWorkingScheduleStartTimeThursday("");
+            setWorkingScheduleEndTimeThursday("");
+            setWorkingScheduleStartTimeFriday("");
+            setWorkingScheduleEndTimeFriday("");
+            setWorkingScheduleUsuagePeriodStartDate("");
+            setWorkingScheduleUsuagePeriodEndDate("");
     } catch (error){
             console.log(error)
         }}
 
 
     const handleEditAdmin = () => {
+        if (!editedUsername.trim() || !editedPassword.trim()) {
+            alert("Please enter both username and password");
+            return;
+        }
         api.editAdmin.adminQueriesEditAdmin({
             adminId: IdOfUserToEdit,
             newUsername: editedUsername,
@@ -183,6 +303,11 @@ export function AdminPage(){
 
 
     const handleEditAccountant = () => {
+        if (!editedUsername.trim() || !editedPassword.trim()) {
+            alert("Please enter both username and password");
+            return;
+        }
+        
         api.editAccountant.accountantQueriesEditAccountant({
             accountantId: IdOfUserToEdit,
             newUsername: editedUsername,
@@ -209,7 +334,7 @@ export function AdminPage(){
             <div className="PageContent">
             {createNewEmployeeForm && (
                 <div className="ModalOverlay">
-                    <div className="RegisterPopUp">
+                    <div className="RegisterPopUpEmployee">
                         <div className="WorkingScheduleDiv">
                             <div className="RegisterEmployeeHeader">
                         <h1 className="">Register employee</h1>
@@ -228,19 +353,130 @@ export function AdminPage(){
                         </div>
 
                         <h2 className="">Working schedule</h2>
-                        <label className="">Monday-Friday working hours</label>
-                        
-                        <div className="WorkingScheduleContainer">
-                        <div className="WorkingScheduleField">
-                        <label className="">From</label>
-                        <input className="InputField" type="time" value={WorkingScheduleStartTime} onChange={(e) => setWorkingScheduleStartTime(e.target.value)} placeholder="08:00"></input>
-                        </div>
 
-                        <div className="WorkingScheduleField">
-                        <label className="">To</label>
-                        <input className="InputField" type="time" value={WorkingScheduleEndTime} onChange={(e) => setWorkingScheduleEndTime(e.target.value)} placeholder="15:00"></input>
-                        </div>
-                        </div>
+
+                            <select className="DropDownMenuSystemSettingsPage" value={SelectedParameter} onChange={(e) => setSelectedParameter(e.target.value)}>
+                                <option value="">Choose day to edit working schedule</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                            </select>
+
+
+
+                            {SelectedParameter == "Monday" && (
+                                <div>
+                                    <label className="">Monday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeMonday} onChange={(e) => setWorkingScheduleStartTimeMonday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeMonday} onChange={(e) => setWorkingScheduleEndTimeMonday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+
+
+                            {SelectedParameter == "Tuesday" && (
+                                <div>
+                                    <label className="">Tuesday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeTuesday} onChange={(e) => setWorkingScheduleStartTimeTuesday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeTuesday} onChange={(e) => setWorkingScheduleEndTimeTuesday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+                            {SelectedParameter == "Wednesday" && (
+                                <div>
+                                    <label className="">Wednesday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeWednesday} onChange={(e) => setWorkingScheduleStartTimeWednesday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeWednesday} onChange={(e) => setWorkingScheduleEndTimeWednesday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+
+                            {SelectedParameter == "Thursday" && (
+                                <div>
+                                    <label className="">Thursday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeThursday} onChange={(e) => setWorkingScheduleStartTimeThursday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeThursday} onChange={(e) => setWorkingScheduleEndTimeThursday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+
+                            {SelectedParameter == "Friday" && (
+                                <div>
+                                    <label className="">Friday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeFriday} onChange={(e) => setWorkingScheduleStartTimeFriday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeFriday} onChange={(e) => setWorkingScheduleEndTimeFriday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+
+                            <div className="DateFieldSystemSettingsPage">
+                                <p>Working schedule usage period start date</p>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodStartDate ?? ""} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodStartDate(e.target.value)}/>
+                            </div>
+
+
+                            <div className="DateFieldSystemSettingsPage">
+                                <p>Working schedule usage period end date</p>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodEndDate} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodEndDate(e.target.value)}/>
+                            </div>
+
                         
 
                         <button onClick={handleRegisterEmployee} className="ButtonRegisterEmployee">Register Employee</button>
@@ -316,21 +552,131 @@ export function AdminPage(){
                         <input className="FullInputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
                         </div>
 
-                            <h2 className="">New Working schedule</h2>
-                            <label className="">Monday-Friday working hours</label>
+                            <h2 className="">Working schedule</h2>
 
-                            <div className="WorkingScheduleContainer">
-                                <div className="WorkingScheduleField">
-                                    <label className="">From</label>
-                                    <input className="InputField" type="time" value={WorkingScheduleStartTime} onChange={(e) => setWorkingScheduleStartTime(e.target.value)} placeholder="08:00"></input>
-                                </div>
 
-                                <div className="WorkingScheduleField">
-                                    <label className="">To</label>
-                                    <input className="InputField" type="time" value={WorkingScheduleEndTime} onChange={(e) => setWorkingScheduleEndTime(e.target.value)} placeholder="15:00"></input>
+                            <select className="DropDownMenuSystemSettingsPage" value={SelectedParameter} onChange={(e) => setSelectedParameter(e.target.value)}>
+                                <option value="">Choose day to edit working schedule</option>
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                            </select>
+
+
+
+                            {SelectedParameter == "Monday" && (
+                                <div>
+                                    <label className="">Monday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeMonday} onChange={(e) => setWorkingScheduleStartTimeMonday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeMonday} onChange={(e) => setWorkingScheduleEndTimeMonday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
                                 </div>
+                            )}
+
+
+
+                            {SelectedParameter == "Tuesday" && (
+                                <div>
+                                    <label className="">Tuesday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeTuesday} onChange={(e) => setWorkingScheduleStartTimeTuesday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeTuesday} onChange={(e) => setWorkingScheduleEndTimeTuesday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+                            {SelectedParameter == "Wednesday" && (
+                                <div>
+                                    <label className="">Wednesday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeWednesday} onChange={(e) => setWorkingScheduleStartTimeWednesday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeWednesday} onChange={(e) => setWorkingScheduleEndTimeWednesday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+
+                            {SelectedParameter == "Thursday" && (
+                                <div>
+                                    <label className="">Thursday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeThursday} onChange={(e) => setWorkingScheduleStartTimeThursday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeThursday} onChange={(e) => setWorkingScheduleEndTimeThursday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+
+                            {SelectedParameter == "Friday" && (
+                                <div>
+                                    <label className="">Friday working hours</label>
+
+                                    <div className="WorkingScheduleContainer">
+                                        <div className="WorkingScheduleField">
+                                            <label className="">From</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleStartTimeFriday} onChange={(e) => setWorkingScheduleStartTimeFriday(e.target.value)} placeholder="08:00"></input>
+                                        </div>
+
+                                        <div className="WorkingScheduleField">
+                                            <label className="">To</label>
+                                            <input className="InputField" type="time" value={WorkingScheduleEndTimeFriday} onChange={(e) => setWorkingScheduleEndTimeFriday(e.target.value)} placeholder="15:00"></input>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )}
+
+
+                            <div className="DateFieldSystemSettingsPage">
+                                <p>Usuage period start date</p>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodStartDate ?? ""} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodStartDate(e.target.value)}/>
                             </div>
 
+
+                            <div className="DateFieldSystemSettingsPage">
+                                <p>Usuage period end date</p>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodEndDate} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodEndDate(e.target.value)}/>
+                            </div>
+                            
                             
                             <button onClick={handleEditEmployee} className="ButtonRegisterEmployee">Edit user</button>
                     </div>
@@ -343,22 +689,21 @@ export function AdminPage(){
             {editAdminForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
-                        <br/>
-                        <h1 className="AlignTextToLeft">Edit Admin</h1>
-                        <label className="AlignTextToLeft" >Fill in the values to edit the Admin</label>
 
-                        <br/>
-                        <label className="AlignTextToLeft">Username</label>
-                        <input className="InputField" value={editedUsername} onChange={(e) => setEditedUsername(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <label className="AlignTextToLeft">Password</label>
-                        <input className="InputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <br/>
+                        <div className="RegisterEmployeeHeader">
+                        <h1 className="">Edit Admin</h1>
+                        <label className="" >Fill in the values to edit the Admin</label>
+                        </div>
+                        
+                        <label className="">Username</label>
+                        <input className="FullInputField" value={editedUsername} onChange={(e) => setEditedUsername(e.target.value)}/>
+                        
+                        
+                        <label className="">Password</label>
+                        <input className="FullInputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
+                       
 
-                        <button onClick={handleEditAdmin} className="Button">Edit Admin</button>
+                        <button onClick={handleEditAdmin} className="ButtonRegisterEmployee">Edit Admin</button>
                     </div>
                 </div>
             )
@@ -368,22 +713,21 @@ export function AdminPage(){
             {editAccountantForm && (
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
-                        <br/>
-                        <h1 className="AlignTextToLeft">Edit Accountant</h1>
-                        <label className="AlignTextToLeft" >Fill in the values to edit the Accountant</label>
 
-                        <br/>
-                        <label className="AlignTextToLeft">Username</label>
-                        <input className="InputField" value={editedUsername} onChange={(e) => setEditedUsername(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <label className="AlignTextToLeft">Password</label>
-                        <input className="InputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
-                        <br/>
-                        <br/>
-                        <br/>
+                        <div className="RegisterEmployeeHeader">
+                        <h1 className="">Edit Accountant</h1>
+                        <label className="" >Fill in the values to edit the Accountant</label>
+                        </div>
 
-                        <button onClick={handleEditAccountant} className="Button">Edit Accountant</button>
+                        <label className="">Username</label>
+                        <input className="FullInputField" value={editedUsername} onChange={(e) => setEditedUsername(e.target.value)}/>
+                        
+                        
+                        <label className="">Password</label>
+                        <input className="FullInputField" type="password" value={editedPassword} onChange={(e) => setEditedPassword(e.target.value)}/>
+                       
+
+                        <button onClick={handleEditAccountant} className="ButtonRegisterEmployee">Edit Accountant</button>
                     </div>
                 </div>
             )

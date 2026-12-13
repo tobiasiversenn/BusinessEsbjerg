@@ -25,6 +25,6 @@ public class HolidayTransferRequests(MyDatabaseConnection db) : ControllerBase
     [HttpGet(nameof(GetHolidayTransferRequests))]
         public List<HolidayTransferRequest> GetHolidayTransferRequests()
     {
-        return db.HolidayTransferRequest().ToList();
+        return db.HolidayTransferRequest().LoadWith(ht => ht.Employee).ToList();
     }
 }

@@ -49,13 +49,13 @@ export function LoginPage(){
                 </div>
 
                <div className="LoginPageFormField">
-                <label className="">Username</label>
-                <input className="FullInputField" value={username} onChange={(e) => setUsername(e.target.value)} required/>
+                <label htmlFor="username">Username</label>
+                <input id="username" className="FullInputField" value={username} onChange={(e) => setUsername(e.target.value)} required/>
                </div>
 
                 <div className="LoginPageFormField">
-                <label className="">Password</label>
-                <input className="FullInputField" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+                <label htmlFor="password">Password</label>
+                <input id="password" className="FullInputField" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
                 </div>
 
                 <button type="submit" className="ButtonLoginPage">Log in</button>

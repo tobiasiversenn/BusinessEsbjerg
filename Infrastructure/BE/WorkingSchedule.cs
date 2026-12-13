@@ -12,10 +12,40 @@ public class WorkingSchedule
     public string Id { get; set; }
     
     [Column]
-    public TimeOnly StartTime { get; set; }
+    public TimeOnly StartTimeMonday { get; set; }
     
     [Column]
-    public TimeOnly EndTime { get; set; }
+    public TimeOnly EndTimeMonday { get; set; }
+    
+    [Column]
+    public TimeOnly StartTimeTuesday { get; set; }
+    
+    [Column]
+    public TimeOnly EndTimeTuesday { get; set; }
+    
+    [Column]
+    public TimeOnly StartTimeWednesday { get; set; }
+    
+    [Column]
+    public TimeOnly EndTimeWednesday { get; set; }
+    
+    [Column]
+    public TimeOnly StartTimeThursday { get; set; }
+    
+    [Column]
+    public TimeOnly EndTimeThursday { get; set; }
+    
+    [Column]
+    public TimeOnly StartTimeFriday { get; set; }
+    
+    [Column]
+    public TimeOnly EndTimeFriday { get; set; }
+    
+    [Column]
+    public DateOnly UsagePeriodStartDate { get; set; }
+    
+    [Column]
+    public DateOnly UsagePeriodEndDate { get; set; }
     
     [Column]
     public string UserId { get; set; } = string.Empty;

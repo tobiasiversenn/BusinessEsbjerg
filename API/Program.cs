@@ -193,9 +193,38 @@ using (var scope = app.Services.CreateScope())
             UserId = sofia.Id,
 
         });
+        
+        
+        
+        
+        var testuserfortestinge2etests = new Employee()
+        {
+            Id = Guid.NewGuid().ToString(),
+            Name = "testuser",
+            PasswordHash = passwordHasher.HashAndSaltPassword("mypassword"),
+            Email = "testuser@businessesbjerg.com"
+
+        };
+        db.Insert(testuserfortestinge2etests);
+        db.Insert(new HolidayWeek1to5Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableDays = 1000,
+            UserId = testuserfortestinge2etests.Id
+        });
+        db.Insert(new HolidayWeek6Balance()
+        {
+            Id = Guid.NewGuid().ToString(),
+            availableHours = 1000,
+            UserId = testuserfortestinge2etests.Id,
+
+        });
+        
+        
 
     }
 
+    
 
     if (!db.Accountants().Any())
     {

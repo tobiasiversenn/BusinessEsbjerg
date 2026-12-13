@@ -133,7 +133,7 @@ export function RequestHoliday() {
 
                 <div className="SelectHolidayDiv">
                     <div className="FormField">
-                        <label className="SelectHolidayType">Select holiday type</label>
+                        <label htmlFor="holidayType" className="SelectHolidayType">Select holiday type</label>
                         <select className="InputFieldRequestHoliday" value={holidayType} onChange={(e) => setHolidayType(e.target.value)} required>
                             <option value="Normal holiday" onChange={(e) => setHolidayType(e.target.value)}>Normal holiday</option>
                             <option value="Summer holiday" onChange={(e) => setHolidayType(e.target.value)}>Summer holiday</option>
@@ -150,13 +150,13 @@ export function RequestHoliday() {
                 
                 <div className="DateRow">
                     <div className="FormField">
-                <label className="RequestHolidayAlignTextToLeft">Holiday start date</label>
-                <input type="date" className="InputFieldRequestHoliday" value={startDate} min={minDate} onChange={(e) => setStartDate(e.target.value)} required/>
+                <label htmlFor="startDate" className="RequestHolidayAlignTextToLeft">Holiday start date</label>
+                <input id="startDate" type="date" className="InputFieldRequestHoliday" value={startDate} min={minDate} onChange={(e) => setStartDate(e.target.value)} required/>
                     </div>
 
                     <div className="FormField">
-                <label className="RequestHolidayAlignTextToLeft">Holiday end date</label>
-                <input type="date" className="InputFieldRequestHoliday" value={endDate} min={minDate} onChange={(e) => setEndDate(e.target.value)} required/>
+                <label htmlFor="endDate" className="RequestHolidayAlignTextToLeft">Holiday end date</label>
+                <input id="endDate" type="date" className="InputFieldRequestHoliday" value={endDate} min={minDate} onChange={(e) => setEndDate(e.target.value)} required/>
                     </div>
                 </div>
                 
@@ -186,6 +186,7 @@ export function RequestHoliday() {
                         EndDate: endDate,
                         HolidayAccount: holidayAccount,
                     }).then(() => {
+                        alert("Holiday request has been created");
                         setStartDate("");
                         setEndDate("")
                     }).catch(() => {

@@ -23,7 +23,16 @@ public class EmployeeQueries(MyDatabaseConnection db, IPasswordHasher passwordHa
     [HttpPost(nameof(PostEmployee))]
     public Employee PostEmployee(CreateEmployeeRequest createEmployeeRequest)
     {
+        if (string.IsNullOrWhiteSpace(createEmployeeRequest.Name))
+        {
+            throw new ArgumentException("Name cannot be null or empty");
+        }
 
+        if (string.IsNullOrWhiteSpace(createEmployeeRequest.Password))
+        {
+            throw new ArgumentException("Password cannot be null or empty");
+        }
+        
         Employee employee = new Employee()
         {
             Id = Guid.NewGuid().ToString(),

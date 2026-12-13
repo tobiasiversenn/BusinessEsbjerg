@@ -48,12 +48,19 @@ export function HolidayTransferManagement(){
                                     <td className="UsersTableDesignTh">{h.employee?.name}</td>
                                     <td className="UsersTableDesignTh">5</td>
                                     <td className="UsersTableDesignTh">{h.createdAtUtc}</td>
-                                    
                                     <td className="UsersTableDesignTh">
-                                        <div className="ApproveButtonsContainer">
-                                            
-                                           
-                                        </div>
+                                            <div className="ApproveButtonsContainer">
+                                                <button className="ApproveButton" onClick={() => {
+
+                                                   
+
+                                                }}>Approve</button>
+
+                                                <button className="DeclineButton" onClick={() => {
+                                                    
+
+                                                }}>Decline</button>
+                                            </div>
 
 
                                     </td>

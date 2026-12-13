@@ -373,9 +373,22 @@ body {
 
   box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
   border-radius: 12px;
-  
 }
 
+
+.RegisterPopUpEmployee {
+  width: 450px;
+  height: auto;
+  background-color: white;
+
+  margin: 0;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
 
 .ModalOverlay {
 
