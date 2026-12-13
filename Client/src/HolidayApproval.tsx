@@ -37,7 +37,9 @@ export function HolidayApproval() {
                     <th className="UsersTableDesignTh">
                         Total days
                     </th>
-
+                    <th className="UsersTableDesignTh">
+                        Holiday account
+                    </th>
                     <th className="UsersTableDesignTh">
                         Requested on</th>
 
@@ -54,6 +56,7 @@ export function HolidayApproval() {
                             <td className="UsersTableDesignTh">{h.employee?.name}</td>
                             <td className="UsersTableDesignTh">{h.startDate} - {h.endDate}</td>
                             <td className="UsersTableDesignTh">{h.requestedDays}</td>
+                            <td className="UsersTableDesignTh">{h.holidayAccount}</td>
                             <td className="UsersTableDesignTh">{h.createdAtUtc}</td>
                             
 

@@ -173,6 +173,11 @@ export function RequestHoliday() {
                     </div>
                 
                 <button className="btnSubmit" onClick={() => {
+                    if (!startDate || !endDate) {
+                        alert("Please select both a start date and an end date");
+                        return;
+                    }
+                    
                     if (endDate < startDate) {
                         alert("End date must come after start date")
                         setStartDate("");
@@ -180,6 +185,28 @@ export function RequestHoliday() {
                         return;
                     }
                     
+                    if (startDate < minDate!) {
+                        if (noticeMonths == 1) {
+                            alert(`You must request holiday at least ${noticeMonths} month before the holiday`)
+                            return;
+                        }
+                        else {
+                            alert(`You must request holiday at least ${noticeMonths} months before the holiday`)
+                            return;
+                        }
+                       
+                    }
+                    
+                    if (endDate < minDate!) {
+                        if (noticeMonths == 1) {
+                            alert(`You must request holiday at least ${noticeMonths} month before the holiday`)
+                            return;
+                        }
+                        else {
+                            alert(`You must request holiday at least ${noticeMonths} months before the holiday`)
+                            return;
+                        }
+                    }
                     
                     api.createHolidayRequest.holidayRequestQueriesCreateHolidayRequest({
                        StartDate: startDate,

@@ -19,9 +19,14 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
     {
         var userid = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
+        if (holidayRequest.EndDate < holidayRequest.StartDate)
+        {
+            return BadRequest("End date must come after start date");
+        }
+        
         var publicHolidayDates = db.PublicHolidays().Select(h => h.Date).ToList();
 
-        int totalDaysRequested = TotalHolidaysCalculator.CalculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate, publicHolidayDates);
+        int totalDaysRequested = TotalHolidaysCalculatorForWeeks1To5.CalculateRequestedDays(holidayRequest.StartDate, holidayRequest.EndDate, publicHolidayDates);
         if (totalDaysRequested == 0)
         {
             return BadRequest("You cannot only request holidays on weekends or public holidays");
@@ -53,15 +58,15 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
             
             var availableHolidayHoursOnBalance = holidayBalance.availableHours - ExistingHolidaysWithStatusPendingSummedTogetherTotalHours;
             
-            
-            // This only assumes that each holiday is 7.5 hours, but Mondays-Thursdays are 7.5 hours and friday 7 hours
-            
-            if (totalDaysRequested * 7.5 > availableHolidayHoursOnBalance)
+            var totalHoursRequested =
+                TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(holidayRequest.StartDate,
+                    holidayRequest.EndDate, publicHolidayDates);
+            if (totalHoursRequested > availableHolidayHoursOnBalance)
             {
-                return BadRequest("You don't have enough holiday available to use or you have holiday requests with status pending that summed up would exceed the available days to use you have from your holiday balance");
+                return BadRequest("You don't have enough holiday available to use or you have holiday requests with status pending that summed up would exceed the available hours to use you have from your holiday balance");
             }
 
-
+            holidayRequest.RequestedHours = totalHoursRequested;
         }
 
 

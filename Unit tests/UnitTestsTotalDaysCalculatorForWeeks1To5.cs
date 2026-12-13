@@ -4,7 +4,7 @@ namespace Unit_tests;
 using Xunit;
 using LinqToDB;
 
-public class UnitTests
+public class UnitTestsTotalDaysCalculatorForWeeks1To5
 {
     
     [Fact]
@@ -16,7 +16,7 @@ public class UnitTests
         var publicHolidays = new List<DateOnly>();
 
         //Act 
-        var totalHolidays = TotalHolidaysCalculator.CalculateRequestedDays(startDate, endDate, publicHolidays);
+        var totalHolidays = TotalHolidaysCalculatorForWeeks1To5.CalculateRequestedDays(startDate, endDate, publicHolidays);
 
 
         //Assert
@@ -33,7 +33,7 @@ public class UnitTests
         var publicHolidays = new List<DateOnly>();
 
         //Act 
-        var totalHolidays = TotalHolidaysCalculator.CalculateRequestedDays(startDate, endDate, publicHolidays);
+        var totalHolidays = TotalHolidaysCalculatorForWeeks1To5.CalculateRequestedDays(startDate, endDate, publicHolidays);
 
 
         //Assert
@@ -51,7 +51,7 @@ public class UnitTests
         var publicHolidays = new List<DateOnly>();
 
         //Act 
-        var totalHolidays = TotalHolidaysCalculator.CalculateRequestedDays(startDate, endDate, publicHolidays);
+        var totalHolidays = TotalHolidaysCalculatorForWeeks1To5.CalculateRequestedDays(startDate, endDate, publicHolidays);
 
 
         //Assert
@@ -72,7 +72,7 @@ public class UnitTests
         };
 
         //Act 
-        var totalHolidays = TotalHolidaysCalculator.CalculateRequestedDays(startDate, endDate, publicHolidays);
+        var totalHolidays = TotalHolidaysCalculatorForWeeks1To5.CalculateRequestedDays(startDate, endDate, publicHolidays);
 
 
         //Assert

@@ -31,7 +31,9 @@ export function HolidayTransferManagement(){
                             <th className="UsersTableDesignTh">
                                 Total days
                             </th>
-
+                            <th className="UsersTableDesignTh">
+                                Holiday account
+                            </th>
                             <th className="UsersTableDesignTh">
                                 Requested on</th>
 
@@ -47,6 +49,7 @@ export function HolidayTransferManagement(){
                                 <tr>
                                     <td className="UsersTableDesignTh">{h.employee?.name}</td>
                                     <td className="UsersTableDesignTh">5</td>
+                                    <td className="UsersTableDesignTh">{h.holidayAccount}</td>
                                     <td className="UsersTableDesignTh">{h.createdAtUtc}</td>
                                     <td className="UsersTableDesignTh">
                                             <div className="ApproveButtonsContainer">

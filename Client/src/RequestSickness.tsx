@@ -27,9 +27,9 @@ export function RequestSickness(){
                 <h1>Employee page - Welcome back {useAuth().username}</h1>
 
                 <div className="UsersTableDesign">
-                    <h2 className="TableHeader">Request sickness</h2>
+                    <h2 className="TableHeader">Request holiday sickness</h2>
                     <div className="SicknessDescription">
-                    <p>See your active holiday requests that have not been used yet. Click on the request sickness button next to a specific holiday in order to appeal a sickness request which will be sent to the accountant</p>
+                    <p>See your holiday requests that have been approved by an accountant but where the holidays have not been used yet. Click on the request sickness button next to a specific holiday in order to appeal a sickness request to that holiday which will be sent to the accountant</p>
                     </div>
                     
                     <table className="Table">
@@ -42,6 +42,9 @@ export function RequestSickness(){
                         </th>
                         <th className="UsersTableDesignTh">
                             Total days
+                        </th>
+                        <th className="UsersTableDesignTh">
+                            Holiday account
                         </th>
                         <th className="UsersTableDesignTh">
                             Requested on
@@ -60,6 +63,7 @@ export function RequestSickness(){
                                 <td className="UsersTableDesignTh">{h.employee?.name}</td>
                                 <td className="UsersTableDesignTh">{h.startDate} - {h.endDate}</td>
                                 <td className="UsersTableDesignTh">{h.requestedDays}</td>
+                                <td className="UsersTableDesignTh">{h.holidayAccount}</td>
                                 <td className="UsersTableDesignTh">{h.createdAtUtc}</td>
                                 <td className="UsersTableDesignTh"> <button className="ApproveButton" onClick={() => {
                                     api.postSicknessRequest.holidaySicknessRequestsPostSicknessRequest({
@@ -90,9 +94,9 @@ export function RequestSickness(){
 
 
                 <div className="UsersTableDesign">
-                    <h2 className="TableHeader">My sickness requests</h2>
+                    <h2 className="TableHeader">My holiday sickness requests</h2>
                     <div className="SicknessDescription">
-                        <p>Keep track of your sickness requests. When a sickness request gets the status "approved", the holiday hours or days will be refunded to your holiday balance.</p>
+                        <p>Keep track of your holiday sickness requests. When a holiday sickness request gets the status "approved", the holiday hours or days will be refunded to your holiday balance.</p>
                     </div>
 
                     <table className="Table">
@@ -105,6 +109,9 @@ export function RequestSickness(){
                         </th>
                         <th className="UsersTableDesignTh">
                             Total days
+                        </th>
+                        <th className="UsersTableDesignTh">
+                            Holiday account
                         </th>
                         <th className="UsersTableDesignTh">
                             Requested on
@@ -123,6 +130,7 @@ export function RequestSickness(){
                                 <td className="UsersTableDesignTh">{s.employee?.name}</td>
                                 <td className="UsersTableDesignTh">{s.holidayRequest?.startDate} - {s.holidayRequest?.endDate}</td>
                                 <td className="UsersTableDesignTh">{s.holidayRequest?.requestedDays}</td>
+                                <td className="UsersTableDesignTh">{s.holidayRequest?.holidayAccount}</td>
                                 <td className="UsersTableDesignTh">{s.createdAtUtc}</td>
                                 <td className="UsersTableDesignTh">{s.status}</td>
                             </tr>

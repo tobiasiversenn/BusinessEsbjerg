@@ -38,7 +38,9 @@ export function ManageSicknessRequests() {
                         <th className="UsersTableDesignTh">
                             Total days
                         </th>
-
+                        <th className="UsersTableDesignTh">
+                            Holiday account
+                        </th>
                         <th className="UsersTableDesignTh">
                             Requested on</th>
 
@@ -55,6 +57,7 @@ export function ManageSicknessRequests() {
                                 <td className="UsersTableDesignTh">{s.employee?.name}</td>
                                 <td className="UsersTableDesignTh">{s.holidayRequest?.startDate} - {s.holidayRequest?.endDate}</td>
                                 <td className="UsersTableDesignTh">{s.holidayRequest?.requestedDays}</td>
+                                <td className="UsersTableDesignTh">{s.holidayRequest?.holidayAccount}</td>
                                 <td className="UsersTableDesignTh">{s.holidayRequest?.createdAtUtc}</td>
 
 

@@ -15,6 +15,8 @@
 &lt;/SessionState&gt;</s:String>
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=af1a1a5d_002D6d61_002D44dc_002D8803_002D4e99910429a0/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="UnitTests" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
-    &lt;TestId&gt;xUnit::B0A76949-FE70-490E-99DC-15EF6843EE97::net11.0::Unit_tests.UnitTests&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::B0A76949-FE70-490E-99DC-15EF6843EE97::net11.0::Unit_tests.UnitTestsTotalHoursCalculatorForWeeks1To5&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::B0A76949-FE70-490E-99DC-15EF6843EE97::net11.0::Unit_tests.UnitTestsTotalDaysCalculatorForWeeks1To5&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::B0A76949-FE70-490E-99DC-15EF6843EE97::net11.0::Unit_tests.UnitTestsTotalHoursCalculatorForWeek6&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

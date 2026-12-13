@@ -1,6 +1,6 @@
 namespace API;
 
-public class TotalHolidaysCalculator
+public class TotalHolidaysCalculatorForWeeks1To5
 {
    public static int CalculateRequestedDays(DateOnly startDate, DateOnly endDate, List<DateOnly> publicHolidayDates)
     {
