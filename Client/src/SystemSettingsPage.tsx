@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {api, type SystemSettingChange, type SystemSettings} from "@/api/Api.ts";
+import {api, type SystemSettingsLogs, type SystemSettings} from "@/api/Api.ts";
 import { useAuth } from "@/AuthProvider.tsx"
 
 
@@ -8,14 +8,14 @@ export function SystemSettingsPage(){
     const [systemSettingsCurrentlyInUse, setSystemSettingsCurrentlyInUse] = useState<SystemSettings>();
     const [AllSystemSettings, setAllSystemSettings] = useState<SystemSettings[]>([]);
     
-    const [SystemSettingChanges, setSystemSettingChanges] = useState<SystemSettingChange[]>([]);
+    const [SystemSettingsLogs, setSystemSettingsLogs] = useState<SystemSettingsLogs[]>([]);
     
     const [Week1To5MonthlyEarnings, SetWeek1To5MonthlyEarnings] = useState<number>();
     const [Week1To5EarningPeriodStartDate, setWeek1To5EarningPeriodStartDate] = useState<string>("");
     const [Week1To5EarningPeriodEndDate, setWeek1To5EarningPeriodEndDate] = useState<string>("");
     
-    const [Week1To5UsuagePeriodStartDate, setWeek1To5UsuagePeriodStartDate] = useState<string>("");
-    const [Week1To5UsuagePeriodEndDate, setWeek1To5UsuagePeriodEndDate] = useState<string>("");
+    const [Week1To5UsagePeriodStartDate, setWeek1To5UsagePeriodStartDate] = useState<string>("");
+    const [Week1To5UsagePeriodEndDate, setWeek1To5UsagePeriodEndDate] = useState<string>("");
     
     const [MainHolidayLength, setMainHolidayLength] = useState<number>();
     const [MainHolidayPeriodStartDate, setMainHolidayPeriodStartDate] = useState<string>("");
@@ -28,13 +28,17 @@ export function SystemSettingsPage(){
     const [Week6EarningPeriodStartDate, setWeek6EarningPeriodStartDate] = useState<string>("");
     const [Week6EarningPeriodEndDate, setWeek6EarningPeriodEndDate] = useState<string>("");
     
-    const [Week6UsuagePeriodStartDate, setWeek6UsuagePeriodStartDate] = useState<string>("");
-    const [Week6UsuagePeriodEndDate, setWeek6UsuagePeriodEndDate] = useState<string>("");
+    const [Week6UsagePeriodStartDate, setWeek6UsagePeriodStartDate] = useState<string>("");
+    const [Week6UsagePeriodEndDate, setWeek6UsagePeriodEndDate] = useState<string>("");
     
     const [EffectiveFromDate, setEffectiveFromDate] = useState<string>("");
     
     const [SelectedParameter, setSelectedParameter] = useState<string>("");
 
+    const date = new Date();
+
+    const minDate = date.toISOString().split("T")[0];
+    
     useEffect(() => {
         api.getSystemSettingsCurrentlyInUse.systemSettingQueriesGetSystemSettingsCurrentlyInUse()
             .then((r: SystemSettings) => {
@@ -46,9 +50,9 @@ export function SystemSettingsPage(){
                 setAllSystemSettings(r)
             })
 
-        api.getSystemSettingChanges.systemSettingChangeQueriesGetSystemSettingChanges()
-            .then((r: SystemSettingChange[])=>{
-                setSystemSettingChanges(r)
+        api.getSystemSettingLogs.systemSettingsLogsQueriesGetSystemSettingLogs()
+            .then((r: SystemSettingsLogs[])=>{
+                setSystemSettingsLogs(r)
             })
     }, []);
     
@@ -59,8 +63,8 @@ export function SystemSettingsPage(){
         setWeek1To5EarningPeriodStartDate("");
         setWeek1To5EarningPeriodEndDate("");
         
-        setWeek1To5UsuagePeriodStartDate("");
-        setWeek1To5UsuagePeriodEndDate("");
+        setWeek1To5UsagePeriodStartDate("");
+        setWeek1To5UsagePeriodEndDate("");
         
         setMainHolidayLength(undefined);
         setMainHolidayPeriodStartDate("");
@@ -73,8 +77,8 @@ export function SystemSettingsPage(){
         setWeek6EarningPeriodStartDate("");
         setWeek6EarningPeriodEndDate("");
         
-        setWeek6UsuagePeriodStartDate("");
-        setWeek6UsuagePeriodEndDate("");
+        setWeek6UsagePeriodStartDate("");
+        setWeek6UsagePeriodEndDate("");
         
         setEffectiveFromDate("");
     }
@@ -87,9 +91,9 @@ export function SystemSettingsPage(){
             });
 
 
-        api.getSystemSettingChanges.systemSettingChangeQueriesGetSystemSettingChanges()
-            .then((r: SystemSettingChange[])=>{
-                setSystemSettingChanges(r)
+        api.getSystemSettingLogs.systemSettingsLogsQueriesGetSystemSettingLogs()
+            .then((r: SystemSettingsLogs[])=>{
+                setSystemSettingsLogs(r)
             })
     }
     
@@ -106,22 +110,22 @@ export function SystemSettingsPage(){
                     <h2>Week 1 to 5 settings</h2>
                     <p> Week 1 to 5 holidays earned per month in days: {systemSettingsCurrentlyInUse?.week1To5MonthlyEarnings} days</p>
                     <p>Week 1 to 5 earning period: {systemSettingsCurrentlyInUse?.week1To5EarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5EarningPeriodEndDate}</p>
-                    <p>Week 1 to 5 usuage period: {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodEndDate}</p>
+                    <p>Week 1 to 5 usage period: {systemSettingsCurrentlyInUse?.week1To5UsagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsagePeriodEndDate}</p>
                 </div>
 
                     <div className="SystemSettingsDiv">
                         <h2>Holiday rules</h2>
                     <p>Summer holiday length: {systemSettingsCurrentlyInUse?.mainHolidayLength} consecutive days</p>
                     <p>Summer holiday period: {systemSettingsCurrentlyInUse?.mainHolidayPeriodStartDate} - {systemSettingsCurrentlyInUse?.mainHolidayPeriodEndDate}</p>
-                    <p>Summer holiday notice in days that must be given prior to the summer holiday being taken: {systemSettingsCurrentlyInUse?.mainHolidayNotice} months</p>
-                    <p>Other holiday notice in days that must be given prior to the holiday being taken: {systemSettingsCurrentlyInUse?.otherHolidayNotice} month</p>
+                    <p>Summer holiday notice in months that must be given prior to the summer holiday being taken: {systemSettingsCurrentlyInUse?.mainHolidayNotice} months</p>
+                    <p>Other holiday notice in months that must be given prior to the holiday being taken: {systemSettingsCurrentlyInUse?.otherHolidayNotice} month</p>
                     </div>
 
                     <div className="SystemSettingsDiv">
                         <h2>Week 6 settings</h2>
                     <p>Week 6 amount of holidays earned per month: {systemSettingsCurrentlyInUse?.week6MonthlyEarnings} hours</p>
                     <p>Week 6 earning period: {systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodStartDate} - {systemSettingsCurrentlyInUse?.week6MonthlyEarningPeriodEndDate}</p>
-                     <p>Week 6 usuage period: {systemSettingsCurrentlyInUse?.week6UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsuagePeriodEndDate}</p>
+                     <p>Week 6 usage period: {systemSettingsCurrentlyInUse?.week6UsagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsagePeriodEndDate}</p>
                     </div>
                     
 
@@ -137,14 +141,14 @@ export function SystemSettingsPage(){
                     <option value="">Select a system setting to change</option>
                     <option value="Week 1 to 5 holidays earned per month">Week 1 to 5 holidays earned per month</option>
                     <option value="Week 1 to 5 earning period">Week 1 to 5 earning period</option>
-                    <option value="Week 1 to 5 usuage period">Week 1 to 5 usuage period:</option>
+                    <option value="Week 1 to 5 usage period">Week 1 to 5 usage period:</option>
                     <option value="Summer holiday length">Summer holiday length</option>
                     <option value="Summer holiday period">Summer holiday period</option>
                     <option value="Summer holiday notice to be given before">Summer holiday notice to be given before</option>
                     <option value="Other holiday notice to be given before">Other holiday notice to be given before</option>
                     <option value="Week 6 amount of holidays earned per month">Week 6 amount of holidays earned per month</option>
                     <option value="Week 6 earning period">Week 6 earning period</option>
-                    <option value="Week 6 usuage period">Week 6 usuage period</option>
+                    <option value="Week 6 usage period">Week 6 usage period</option>
                 </select>
 
 
@@ -152,12 +156,17 @@ export function SystemSettingsPage(){
                         <div>
                             <div className="DateFieldSystemSettingsPage">
                             <p> Week 1 to 5 holidays earned per month in days: </p>
-                            <input className="SystemSettingsInputField" value={Week1To5MonthlyEarnings ?? ""} onChange={(e) => SetWeek1To5MonthlyEarnings(Number(e.target.value))}/>
+                            <input className="SystemSettingsInputField" type="number" step="any" value={Week1To5MonthlyEarnings ?? ""} onChange={(e) => {
+                                const value = e.target.value.replace(",", ".");
+                                if (value === "") {
+                                    SetWeek1To5MonthlyEarnings(undefined);
+                                } else {
+                                SetWeek1To5MonthlyEarnings(Number(value))}}}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" min={minDate} value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                                 
                                 <button className="ApproveButtonSystemSettings" onClick={() => {
@@ -165,7 +174,11 @@ export function SystemSettingsPage(){
                                     alert("Please enter all the inputfields")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                if (EffectiveFromDate < minDate!) {
+                                    alert("Changes applied from date must be equal to or greater than the date today")
+                                    return;
+                                }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Week 1 to 5 holidays earned per month",
                                     NewValue: Week1To5MonthlyEarnings.toString(),
                                     EffectiveFrom: EffectiveFromDate
@@ -196,18 +209,18 @@ export function SystemSettingsPage(){
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Start date</p>
-                            <input className="SystemSettingsInputField" value={Week1To5EarningPeriodStartDate ?? ""} type="date" onChange={(e) => setWeek1To5EarningPeriodStartDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week1To5EarningPeriodStartDate ?? ""} min={minDate} type="date" onChange={(e) => setWeek1To5EarningPeriodStartDate(e.target.value)}/>
                             </div>   
                                 
                             
                             <div className="DateFieldSystemSettingsPage">
                             <p>End date</p>
-                            <input className="SystemSettingsInputField" value={Week1To5EarningPeriodEndDate} type="date" onChange={(e) => setWeek1To5EarningPeriodEndDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week1To5EarningPeriodEndDate} min={minDate} type="date" onChange={(e) => setWeek1To5EarningPeriodEndDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" min={minDate} value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                            
                             <button className="ApproveButtonSystemSettings" onClick={() => {
@@ -219,7 +232,11 @@ export function SystemSettingsPage(){
                                     alert("The end date must start after the start date")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                if (EffectiveFromDate < minDate! || Week1To5EarningPeriodStartDate < minDate! || Week1To5EarningPeriodEndDate < minDate!) {
+                                    alert("Changes applied from date must be equal to or greater than the date today")
+                                    return;
+                                }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Week 1 to 5 earning period",
                                     NewValue: `${Week1To5EarningPeriodStartDate} - ${Week1To5EarningPeriodEndDate}`,
                                     EffectiveFrom: EffectiveFromDate
@@ -248,42 +265,46 @@ export function SystemSettingsPage(){
 
 
 
-                    {SelectedParameter == "Week 1 to 5 usuage period" && (
+                    {SelectedParameter == "Week 1 to 5 usage period" && (
                         <div>
-                            <p> Week 1 to 5 usuage period </p>
+                            <p> Week 1 to 5 usage period </p>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Start date</p>
-                            <input className="SystemSettingsInputField" value={Week1To5UsuagePeriodStartDate} type="date" onChange={(e) => setWeek1To5UsuagePeriodStartDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week1To5UsagePeriodStartDate} min={minDate} type="date" onChange={(e) => setWeek1To5UsagePeriodStartDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>End date</p>
-                            <input className="SystemSettingsInputField" value={Week1To5UsuagePeriodEndDate} type="date" onChange={(e) => setWeek1To5UsuagePeriodEndDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week1To5UsagePeriodEndDate} min={minDate} type="date" onChange={(e) => setWeek1To5UsagePeriodEndDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" min={minDate} type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                                 
                                 <button className="ApproveButtonSystemSettings" onClick={() => {
-                                if (Week1To5UsuagePeriodStartDate == "" || Week1To5UsuagePeriodEndDate == "" || EffectiveFromDate == "") {
+                                if (Week1To5UsagePeriodStartDate == "" || Week1To5UsagePeriodEndDate == "" || EffectiveFromDate == "") {
                                     alert("Please enter all the inputfields")
                                     return;
                                 }
-                                if (Week1To5UsuagePeriodStartDate > Week1To5UsuagePeriodEndDate) {
+                                if (Week1To5UsagePeriodStartDate > Week1To5UsagePeriodEndDate) {
                                     alert("The end date must start after the start date")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
-                                    ChangedColumn: "Week 1 to 5 usuage period",
-                                    NewValue: `${Week1To5UsuagePeriodStartDate} - ${Week1To5UsuagePeriodEndDate}`,
+                                    if (EffectiveFromDate < minDate! || Week1To5UsagePeriodStartDate < minDate! || Week1To5UsagePeriodEndDate < minDate!) {
+                                        alert("Changes applied from date must be equal to or greater than the date today")
+                                        return;
+                                    }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
+                                    ChangedColumn: "Week 1 to 5 usage period",
+                                    NewValue: `${Week1To5UsagePeriodStartDate} - ${Week1To5UsagePeriodEndDate}`,
                                     EffectiveFrom: EffectiveFromDate
                                 })
                                     api.postSystemSettingWithAChangedParameter.systemSettingQueriesPostSystemSettingWithAChangedParameter({
-                                        parameterName: "Week1To5UsuagePeriod",
-                                        parameterValue: `${Week1To5UsuagePeriodStartDate} - ${Week1To5UsuagePeriodEndDate}`,
+                                        parameterName: "Week1To5UsagePeriod",
+                                        parameterValue: `${Week1To5UsagePeriodStartDate} - ${Week1To5UsagePeriodEndDate}`,
                                         effectiveFrom: EffectiveFromDate
                                     })
                                     .then(() => {
@@ -306,20 +327,35 @@ export function SystemSettingsPage(){
                         <div>
                             <div className="DateFieldSystemSettingsPage">
                             <p> Summer holiday length in days</p>
-                            <input className="SystemSettingsInputField" value={MainHolidayLength ?? ""} type="number" onChange={(e) => setMainHolidayLength(Number(e.target.value))}/>
+                            <input className="SystemSettingsInputField" value={MainHolidayLength ?? ""} type="number" step="1" onChange={(e) => {
+                                const value = e.target.value;
+                                if (value === "") {
+                                    setMainHolidayLength(undefined);
+                                } else {
+                                    setMainHolidayLength(Number(value));
+                                }
+                                }}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" min={minDate} value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                            
                             <button className="ApproveButtonSystemSettings" onClick={() => {
+                                if (!Number.isInteger(MainHolidayLength)) {
+                                    alert("Please enter a whole number as summer holiday length");
+                                    return;
+                                }
                                 if (MainHolidayLength == undefined || EffectiveFromDate == "") {
                                     alert("Please enter all the inputfields")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                if (EffectiveFromDate < minDate!) {
+                                    alert("Changes applied from date must be equal to or greater than the date today")
+                                    return;
+                                }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Summer holiday length",
                                     NewValue: MainHolidayLength.toString(),
                                     EffectiveFrom: EffectiveFromDate
@@ -353,17 +389,17 @@ export function SystemSettingsPage(){
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Start date</p>
-                            <input className="SystemSettingsInputField" value={MainHolidayPeriodStartDate} type="date" onChange={(e) => setMainHolidayPeriodStartDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={MainHolidayPeriodStartDate} min={minDate} type="date" onChange={(e) => setMainHolidayPeriodStartDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>End date</p>
-                            <input className="SystemSettingsInputField" value={MainHolidayPeriodEndDate} type="date" onChange={(e) => setMainHolidayPeriodEndDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={MainHolidayPeriodEndDate} min={minDate} type="date" onChange={(e) => setMainHolidayPeriodEndDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} min={minDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                                 
                                 <button className="ApproveButtonSystemSettings" onClick={() => {
@@ -375,7 +411,11 @@ export function SystemSettingsPage(){
                                     alert("The end date must start after the start date")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                    if (EffectiveFromDate < minDate! || MainHolidayPeriodStartDate < minDate! || MainHolidayPeriodEndDate < minDate!) {
+                                        alert("Changes applied from date must be equal to or greater than the date today")
+                                        return;
+                                    }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Summer holiday period",
                                     NewValue: `${MainHolidayPeriodStartDate} - ${MainHolidayPeriodEndDate}`,
                                     EffectiveFrom: EffectiveFromDate
@@ -405,21 +445,36 @@ export function SystemSettingsPage(){
                     {SelectedParameter == "Summer holiday notice to be given before" && (
                         <div>
                             <div className="DateFieldSystemSettingsPage">
-                            <p> Summer holiday notice in days that must be given prior to the summer holiday being taken: </p>
-                            <input className="SystemSettingsInputField" value={MainHolidayNotice ?? ""} type="number" onChange={(e) => setMainHolidayNotice(Number(e.target.value))}/>
+                            <p> Summer holiday notice in months that must be given prior to the summer holiday being taken: </p>
+                            <input className="SystemSettingsInputField" value={MainHolidayNotice ?? ""} type="number" step="1" onChange={(e) => {
+                                const value = e.target.value;
+
+                                if (value === "") {
+                                    setMainHolidayNotice(undefined);
+                                } else {
+                                    
+                                setMainHolidayNotice(Number(value))}}}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" min={minDate} value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                            
                             <button className="ApproveButtonSystemSettings" onClick={() => {
+                                if (!Number.isInteger(MainHolidayNotice) || MainHolidayNotice! < 0) {
+                                    alert("Please enter a whole number for the summer holiday notice");
+                                    return;
+                                }
                                 if (MainHolidayNotice == undefined || EffectiveFromDate == "") {
                                     alert("Please enter all the inputfields")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                if (EffectiveFromDate < minDate!) {
+                                    alert("Changes applied from date must be equal to or greater than the date today")
+                                    return;
+                                }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Summer holiday notice to be given before",
                                     NewValue: MainHolidayNotice.toString(),
                                     EffectiveFrom: EffectiveFromDate
@@ -449,21 +504,36 @@ export function SystemSettingsPage(){
                     {SelectedParameter == "Other holiday notice to be given before" && (
                         <div>
                             <div className="DateFieldSystemSettingsPage">
-                            <p>Other holiday notice in days that must be given prior to the holiday being taken </p>
-                            <input className="SystemSettingsInputField" value={OtherHolidayNotice ?? ""} type="number" onChange={(e) => setOtherHolidayNotice(Number(e.target.value))}/>
+                            <p>Other holiday notice in months that must be given prior to the holiday being taken </p>
+                            <input className="SystemSettingsInputField" value={OtherHolidayNotice ?? ""} type="number" step="1" onChange={(e) => {
+                                const value = e.target.value;
+
+                                if (value === "") {
+                                    setOtherHolidayNotice(undefined);
+                                } else {
+                                    setOtherHolidayNotice(Number(value))}}}/>
+                                
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" min={minDate} value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                            
                             <button className="ApproveButtonSystemSettings" onClick={() => {
+                                if (!Number.isInteger(OtherHolidayNotice)) {
+                                    alert("Please enter a whole number for other holiday notice");
+                                    return;
+                                }
                                 if (OtherHolidayNotice == undefined || EffectiveFromDate == "") {
                                     alert("Please enter all the inputfields")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                if (EffectiveFromDate < minDate!) {
+                                    alert("Changes applied from date must be equal to or greater than the date today")
+                                    return;
+                                }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Other holiday notice to be given before",
                                     NewValue: OtherHolidayNotice.toString(),
                                     EffectiveFrom: EffectiveFromDate
@@ -493,20 +563,32 @@ export function SystemSettingsPage(){
                         <div>
                             <div className="DateFieldSystemSettingsPage">
                             <p> Week 6 amount of holidays earned per month in days: </p>
-                            <input className="SystemSettingsInputField" value={Week6MonthlyEarnings ?? ""} type="number" onChange={(e) => SetWeek6MonthlyEarnings(Number(e.target.value))}/>
+                            <input className="SystemSettingsInputField" value={Week6MonthlyEarnings ?? ""} type="number" onChange={(e) => {
+                                const value = e.target.value;
+
+                                if (value === "") {
+                                    SetWeek6MonthlyEarnings(undefined);
+                                }
+                                else {
+                                    SetWeek6MonthlyEarnings(Number(value))}}}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" min={minDate} value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                                 
                                 <button className="ApproveButtonSystemSettings" onClick={() => {
+                                    
                                 if (Week6MonthlyEarnings == undefined || EffectiveFromDate == "") {
                                     alert("Please enter all the inputfields")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                    if (EffectiveFromDate < minDate!) {
+                                        alert("Changes applied from date must be equal to or greater than the date today")
+                                        return;
+                                    }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Week 6 amount of holidays earned per month",
                                     NewValue: Week6MonthlyEarnings.toString(),
                                     EffectiveFrom: EffectiveFromDate
@@ -537,17 +619,17 @@ export function SystemSettingsPage(){
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Start date</p>
-                            <input className="SystemSettingsInputField" value={Week6EarningPeriodStartDate ?? ""} type="date" onChange={(e) => setWeek6EarningPeriodStartDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week6EarningPeriodStartDate ?? ""} min={minDate} type="date" onChange={(e) => setWeek6EarningPeriodStartDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>End date</p>
-                            <input className="SystemSettingsInputField" value={Week6EarningPeriodEndDate ?? ""} type="date" onChange={(e) => setWeek6EarningPeriodEndDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week6EarningPeriodEndDate ?? ""} min={minDate} type="date" onChange={(e) => setWeek6EarningPeriodEndDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} min={minDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                                 
                                 <button className="ApproveButtonSystemSettings" onClick={() => {
@@ -559,7 +641,11 @@ export function SystemSettingsPage(){
                                     alert("The end date must start after the start date")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
+                                    if (EffectiveFromDate < minDate! || Week6EarningPeriodStartDate < minDate! || Week6EarningPeriodEndDate < minDate!) {
+                                        alert("Changes applied from date must be equal to or greater than the date today")
+                                        return;
+                                    }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
                                     ChangedColumn: "Week 6 earning period",
                                     NewValue: `${Week6EarningPeriodStartDate} - ${Week6EarningPeriodEndDate}`,
                                     EffectiveFrom: EffectiveFromDate
@@ -583,43 +669,47 @@ export function SystemSettingsPage(){
                     )}
 
 
-                    {SelectedParameter == "Week 6 usuage period" && (
+                    {SelectedParameter == "Week 6 usage period" && (
                         <div>
-                            <p> Week 6 usuage period </p>
+                            <p> Week 6 usage period </p>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Start date</p>
-                            <input className="SystemSettingsInputField" value={Week6UsuagePeriodStartDate ?? ""} type="date" onChange={(e) => setWeek6UsuagePeriodStartDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week6UsagePeriodStartDate ?? ""} min={minDate} type="date" onChange={(e) => setWeek6UsagePeriodStartDate(e.target.value)}/>
                             </div>
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>End date</p>
-                            <input className="SystemSettingsInputField" value={Week6UsuagePeriodEndDate ?? ""} type="date" onChange={(e) => setWeek6UsuagePeriodEndDate(e.target.value)}/>
+                            <input className="SystemSettingsInputField" value={Week6UsagePeriodEndDate ?? ""} min={minDate} type="date" onChange={(e) => setWeek6UsagePeriodEndDate(e.target.value)}/>
                             </div>
 
 
                             <div className="DateFieldSystemSettingsPage">
                             <p>Changes apply from date:</p>
-                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
+                            <input className="ApplyFromDateInputField" type="date" value={EffectiveFromDate} min={minDate} onChange={(e) => setEffectiveFromDate(e.target.value)} />
                             </div>
                                 
                                 <button className="ApproveButtonSystemSettings" onClick={() => {
-                                if (Week6UsuagePeriodStartDate == "" || Week6UsuagePeriodEndDate == "" || EffectiveFromDate == "") {
+                                if (Week6UsagePeriodStartDate == "" || Week6UsagePeriodEndDate == "" || EffectiveFromDate == "") {
                                     alert("Please enter all the inputfields")
                                     return;
                                 }
-                                if (Week6UsuagePeriodStartDate > Week6UsuagePeriodEndDate) {
+                                if (Week6UsagePeriodStartDate > Week6UsagePeriodEndDate) {
                                     alert("The end date must start after the start date")
                                     return;
                                 }
-                                api.postSystemSettingChange.systemSettingChangeQueriesPostSystemSettingChange({
-                                    ChangedColumn: "Week 6 usuage period",
-                                    NewValue: `${Week6UsuagePeriodStartDate} - ${Week6UsuagePeriodEndDate}`,
+                                    if (EffectiveFromDate < minDate! || Week6UsagePeriodStartDate < minDate! || Week6UsagePeriodEndDate < minDate!) {
+                                        alert("Changes applied from date must be equal to or greater than the date today")
+                                        return;
+                                    }
+                                api.postSystemSettingLog.systemSettingsLogsQueriesPostSystemSettingLog({
+                                    ChangedColumn: "Week 6 usage period",
+                                    NewValue: `${Week6UsagePeriodStartDate} - ${Week6UsagePeriodEndDate}`,
                                     EffectiveFrom: EffectiveFromDate
                                 })
                                     api.postSystemSettingWithAChangedParameter.systemSettingQueriesPostSystemSettingWithAChangedParameter({
-                                        parameterName: "Week6UsuagePeriod",
-                                        parameterValue: `${Week6UsuagePeriodStartDate} - ${Week6UsuagePeriodEndDate}`,
+                                        parameterName: "Week6UsagePeriod",
+                                        parameterValue: `${Week6UsagePeriodStartDate} - ${Week6UsagePeriodEndDate}`,
                                         effectiveFrom: EffectiveFromDate
                                     })
                                     .then(() => {
@@ -673,7 +763,7 @@ export function SystemSettingsPage(){
 
                             </thead>
 
-                            {SystemSettingChanges.map((s) => (
+                            {SystemSettingsLogs.map((s) => (
 
                                 <tbody>
                                 <tr>

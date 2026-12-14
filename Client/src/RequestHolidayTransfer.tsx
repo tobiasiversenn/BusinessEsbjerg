@@ -50,13 +50,14 @@ export function RequestHolidayTransfer(){
                         <div className="RequestHolidayTransferDiv">
             <h1>Request holiday transfer</h1>
                         <p>A maximum of one week (5 days) of holiday can be transferred to the next period</p>
-                            <p>Holiday transfers should be requested at the end of the holiday usuage period in order to move unused holiday to the next holiday period</p>
+                            <p>Holiday transfers should be requested at the end of the holiday usage period in order to move unused holiday to the next holiday period</p>
                             <p>Click on the button below in order to request holiday transfer to the next period. An accountant will review this request</p>
                             <button className="RequestHolidayTransferButton" onClick={() => {
 
                                 api.postHolidayTransfer.holidayTransferRequestsPostHolidayTransfer()
                             }}
                                 >Request holiday transfer</button>
+                            <h2 className="HolidayTransferWarningNotImplemented">Disclaimer: Currently this function with holiday transfers is not implemented so you cannot use it</h2>
                         </div>
 
                     <div className="HolidayBalanceAndPublicHolidaysContainer">
@@ -80,8 +81,8 @@ export function RequestHolidayTransfer(){
                             </div>
 
                             <div className="HolidayBalanceDivContainer">
-                                <p>Usuage period:</p>
-                                <p>{systemSettingsCurrentlyInUse?.week1To5UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodEndDate}</p>
+                                <p>Usage period:</p>
+                                <p>{systemSettingsCurrentlyInUse?.week1To5UsagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsagePeriodEndDate}</p>
                             </div>
 
 
@@ -104,8 +105,8 @@ export function RequestHolidayTransfer(){
                             </div>
 
                             <div className="HolidayBalanceDivContainer">
-                                <p>Usuage period: </p>
-                                <p>{systemSettingsCurrentlyInUse?.week6UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsuagePeriodEndDate}</p>
+                                <p>Usage period: </p>
+                                <p>{systemSettingsCurrentlyInUse?.week6UsagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsagePeriodEndDate}</p>
                             </div>
 
                             <div className="HolidayBalanceDivContainer">

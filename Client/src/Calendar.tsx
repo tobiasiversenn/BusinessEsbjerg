@@ -101,6 +101,9 @@ export function Calendar() {
 
                 <div className="CalendarTableDesign">
                     <h2 className="TableHeader">Holiday calendar</h2>
+                    <p className="CalenderTextBelowTableHeader">A "h" symbol at a table cell next to an employee's name means that employee is having holiday that day</p>
+
+
                     <div className="FormField">
                     <label className="SelectMonthLabelText">Select holiday month</label>
                         

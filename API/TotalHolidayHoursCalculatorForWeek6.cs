@@ -1,8 +1,10 @@
+using Infrastructure.BE;
+
 namespace API;
 
 public class TotalHolidayHoursCalculatorForWeek6
 {
-    public static double CalculateRequestedHours(DateOnly startDate, DateOnly endDate, List<DateOnly> publicHolidayDates)
+    public static double CalculateRequestedHours(DateOnly startDate, DateOnly endDate, List<DateOnly> publicHolidayDates, WorkingSchedule workingSchedule)
     {
         double totalHolidayHours = 0;
 
@@ -18,15 +20,30 @@ public class TotalHolidayHoursCalculatorForWeek6
                 continue;
             }
 
+            if (date.DayOfWeek == DayOfWeek.Monday)
+            {
+                totalHolidayHours += (workingSchedule.EndTimeMonday - workingSchedule.StartTimeMonday).TotalHours;
+            }
+
+            if (date.DayOfWeek == DayOfWeek.Tuesday)
+            {
+                totalHolidayHours += (workingSchedule.EndTimeTuesday - workingSchedule.StartTimeTuesday).TotalHours;
+            }
+
+            if (date.DayOfWeek == DayOfWeek.Wednesday)
+            {
+                totalHolidayHours += (workingSchedule.EndTimeWednesday - workingSchedule.StartTimeWednesday).TotalHours;
+            }
+
+            if (date.DayOfWeek == DayOfWeek.Thursday)
+            {
+                totalHolidayHours += (workingSchedule.EndTimeThursday - workingSchedule.StartTimeThursday).TotalHours;
+            }
+
             if (date.DayOfWeek == DayOfWeek.Friday)
             {
-                totalHolidayHours += 7;
+                totalHolidayHours += (workingSchedule.EndTimeFriday - workingSchedule.StartTimeFriday).TotalHours;
             }
-            else
-            {
-                totalHolidayHours += 7.5;
-            }
-            
         }
 
         return totalHolidayHours;

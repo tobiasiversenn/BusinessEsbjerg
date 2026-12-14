@@ -98,22 +98,14 @@ export interface PublicHolidays {
   date?: string;
 }
 
-export interface SystemSettingChange {
-  id?: string;
-  changedColumn?: string;
-  newValue?: string;
-  /** @format date */
-  effectiveFrom?: string;
-}
-
 export interface SystemSettings {
   id?: string;
   /** @format double */
   week1To5MonthlyEarnings?: number;
   week1To5EarningPeriodStartDate?: string;
   week1To5EarningPeriodEndDate?: string;
-  week1To5UsuagePeriodStartDate?: string;
-  week1To5UsuagePeriodEndDate?: string;
+  week1To5UsagePeriodStartDate?: string;
+  week1To5UsagePeriodEndDate?: string;
   /** @format int32 */
   mainHolidayLength?: number;
   mainHolidayPeriodStartDate?: string;
@@ -126,10 +118,48 @@ export interface SystemSettings {
   week6MonthlyEarnings?: number;
   week6MonthlyEarningPeriodStartDate?: string;
   week6MonthlyEarningPeriodEndDate?: string;
-  week6UsuagePeriodStartDate?: string;
-  week6UsuagePeriodEndDate?: string;
+  week6UsagePeriodStartDate?: string;
+  week6UsagePeriodEndDate?: string;
   /** @format date */
   effectiveFrom?: string;
+}
+
+export interface SystemSettingsLogs {
+  id?: string;
+  changedColumn?: string;
+  newValue?: string;
+  /** @format date */
+  effectiveFrom?: string;
+}
+
+export interface WorkingSchedule {
+  id?: string;
+  /** @format time */
+  startTimeMonday?: string;
+  /** @format time */
+  endTimeMonday?: string;
+  /** @format time */
+  startTimeTuesday?: string;
+  /** @format time */
+  endTimeTuesday?: string;
+  /** @format time */
+  startTimeWednesday?: string;
+  /** @format time */
+  endTimeWednesday?: string;
+  /** @format time */
+  startTimeThursday?: string;
+  /** @format time */
+  endTimeThursday?: string;
+  /** @format time */
+  startTimeFriday?: string;
+  /** @format time */
+  endTimeFriday?: string;
+  /** @format date */
+  usagePeriodStartDate?: string;
+  /** @format date */
+  usagePeriodEndDate?: string;
+  userId?: string;
+  employee?: Employee;
 }
 
 export interface Accountant {
@@ -240,22 +270,14 @@ export interface HolidayTransferRequestsPostHolidayTransferParams {
   "Employee.Email"?: string;
 }
 
-export interface SystemSettingChangeQueriesPostSystemSettingChangeParams {
-  Id?: string;
-  ChangedColumn?: string;
-  NewValue?: string;
-  /** @format date */
-  EffectiveFrom?: string;
-}
-
 export interface SystemSettingQueriesPostSystemSettingParams {
   Id?: string;
   /** @format double */
   Week1To5MonthlyEarnings?: number;
   Week1To5EarningPeriodStartDate?: string;
   Week1To5EarningPeriodEndDate?: string;
-  Week1To5UsuagePeriodStartDate?: string;
-  Week1To5UsuagePeriodEndDate?: string;
+  Week1To5UsagePeriodStartDate?: string;
+  Week1To5UsagePeriodEndDate?: string;
   /** @format int32 */
   MainHolidayLength?: number;
   MainHolidayPeriodStartDate?: string;
@@ -268,8 +290,8 @@ export interface SystemSettingQueriesPostSystemSettingParams {
   Week6MonthlyEarnings?: number;
   Week6MonthlyEarningPeriodStartDate?: string;
   Week6MonthlyEarningPeriodEndDate?: string;
-  Week6UsuagePeriodStartDate?: string;
-  Week6UsuagePeriodEndDate?: string;
+  Week6UsagePeriodStartDate?: string;
+  Week6UsagePeriodEndDate?: string;
   /** @format date */
   EffectiveFrom?: string;
 }
@@ -278,6 +300,14 @@ export interface SystemSettingQueriesPostSystemSettingWithAChangedParameterParam
   parameterName?: string;
   parameterValue?: string;
   effectiveFrom?: string;
+}
+
+export interface SystemSettingsLogsQueriesPostSystemSettingLogParams {
+  Id?: string;
+  ChangedColumn?: string;
+  NewValue?: string;
+  /** @format date */
+  EffectiveFrom?: string;
 }
 
 export interface WorkingScheduleQueriesPostWorkingScheduleParams {
@@ -999,43 +1029,6 @@ export class Api<
         ...params,
       }),
   };
-  getSystemSettingChanges = {
-    /**
-     * No description
-     *
-     * @tags SystemSettingChangeQueries
-     * @name SystemSettingChangeQueriesGetSystemSettingChanges
-     * @request GET:/GetSystemSettingChanges
-     */
-    systemSettingChangeQueriesGetSystemSettingChanges: (
-      params: RequestParams = {},
-    ) =>
-      this.request<SystemSettingChange[], any>({
-        path: `/GetSystemSettingChanges`,
-        method: "GET",
-        format: "json",
-        ...params,
-      }),
-  };
-  postSystemSettingChange = {
-    /**
-     * No description
-     *
-     * @tags SystemSettingChangeQueries
-     * @name SystemSettingChangeQueriesPostSystemSettingChange
-     * @request POST:/PostSystemSettingChange
-     */
-    systemSettingChangeQueriesPostSystemSettingChange: (
-      query: SystemSettingChangeQueriesPostSystemSettingChangeParams = {},
-      params: RequestParams = {},
-    ) =>
-      this.request<void, any>({
-        path: `/PostSystemSettingChange`,
-        method: "POST",
-        query: query,
-        ...params,
-      }),
-  };
   getSystemSettingsCurrentlyInUse = {
     /**
      * No description
@@ -1108,6 +1101,43 @@ export class Api<
         ...params,
       }),
   };
+  getSystemSettingLogs = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingsLogsQueries
+     * @name SystemSettingsLogsQueriesGetSystemSettingLogs
+     * @request GET:/GetSystemSettingLogs
+     */
+    systemSettingsLogsQueriesGetSystemSettingLogs: (
+      params: RequestParams = {},
+    ) =>
+      this.request<SystemSettingsLogs[], any>({
+        path: `/GetSystemSettingLogs`,
+        method: "GET",
+        format: "json",
+        ...params,
+      }),
+  };
+  postSystemSettingLog = {
+    /**
+     * No description
+     *
+     * @tags SystemSettingsLogsQueries
+     * @name SystemSettingsLogsQueriesPostSystemSettingLog
+     * @request POST:/PostSystemSettingLog
+     */
+    systemSettingsLogsQueriesPostSystemSettingLog: (
+      query: SystemSettingsLogsQueriesPostSystemSettingLogParams = {},
+      params: RequestParams = {},
+    ) =>
+      this.request<void, any>({
+        path: `/PostSystemSettingLog`,
+        method: "POST",
+        query: query,
+        ...params,
+      }),
+  };
   postWorkingSchedule = {
     /**
      * No description
@@ -1124,6 +1154,24 @@ export class Api<
         path: `/PostWorkingSchedule`,
         method: "POST",
         query: query,
+        ...params,
+      }),
+  };
+  getWorkingScheduleForUser = {
+    /**
+     * No description
+     *
+     * @tags WorkingScheduleQueries
+     * @name WorkingScheduleQueriesGetWorkingScheduleForUser
+     * @request GET:/GetWorkingScheduleForUser
+     */
+    workingScheduleQueriesGetWorkingScheduleForUser: (
+      params: RequestParams = {},
+    ) =>
+      this.request<WorkingSchedule, any>({
+        path: `/GetWorkingScheduleForUser`,
+        method: "GET",
+        format: "json",
         ...params,
       }),
   };

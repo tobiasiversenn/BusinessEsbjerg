@@ -1,4 +1,5 @@
 using API;
+using Infrastructure.BE;
 
 namespace Unit_tests;
 using Xunit;
@@ -7,6 +8,27 @@ using LinqToDB;
 public class UnitTestsTotalHoursCalculatorForWeek6
 {
     
+    private WorkingSchedule CreateWorkingSchedule()
+    {
+        return new WorkingSchedule
+        {
+            StartTimeMonday = new TimeOnly(8, 0),
+            EndTimeMonday = new TimeOnly(15, 30),
+
+            StartTimeTuesday = new TimeOnly(8, 0),
+            EndTimeTuesday = new TimeOnly(15, 30),
+
+            StartTimeWednesday = new TimeOnly(8, 0),
+            EndTimeWednesday = new TimeOnly(15, 30),
+
+            StartTimeThursday = new TimeOnly(8, 0),
+            EndTimeThursday = new TimeOnly(15, 30),
+
+            StartTimeFriday = new TimeOnly(8, 0),
+            EndTimeFriday = new TimeOnly(15, 0)
+        };
+    }
+    
     [Fact]
     public void CalculateFourHolidays()
     {
@@ -14,9 +36,13 @@ public class UnitTestsTotalHoursCalculatorForWeek6
         var startDate = new DateOnly(2027, 1, 5);
         var endDate = new DateOnly(2027, 1, 7);
         var publicHolidays = new List<DateOnly>();
+        var workingSchedule = CreateWorkingSchedule();
+
+        
+        
 
         //Act 
-        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays);
+        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays, workingSchedule);
         
         
         //Assert
@@ -33,9 +59,11 @@ public class UnitTestsTotalHoursCalculatorForWeek6
         var startDate = new DateOnly(2027, 3, 8);
         var endDate = new DateOnly(2027, 3, 14);
         var publicHolidays = new List<DateOnly>();
+        var workingSchedule = CreateWorkingSchedule();
+
 
         //Act 
-        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays);
+        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays, workingSchedule);
         
 
         //Assert
@@ -51,9 +79,10 @@ public class UnitTestsTotalHoursCalculatorForWeek6
         var startDate = new DateOnly(2027, 9, 18);
         var endDate = new DateOnly(2027, 9, 19);
         var publicHolidays = new List<DateOnly>();
+        var workingSchedule = CreateWorkingSchedule();
 
         //Act 
-        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays);
+        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays, workingSchedule);
 
 
         //Assert
@@ -69,14 +98,16 @@ public class UnitTestsTotalHoursCalculatorForWeek6
         var startDate = new DateOnly(2027, 3, 25);
         var endDate = new DateOnly(2027, 3, 25);
         var publicHolidays = new List<DateOnly>
+        
         {
             new DateOnly(2027, 3, 25),
         };
 
+        var workingSchedule = CreateWorkingSchedule();
+
         //Act 
-        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays);
-
-
+        var totalHolidays = TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(startDate, endDate, publicHolidays, workingSchedule);
+        
         //Assert
         Assert.Equal(0, totalHolidays);
         //2027, 3, 25 is a thursday and a public holiday so it should not count as a holiday

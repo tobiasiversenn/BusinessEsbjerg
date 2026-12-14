@@ -4,6 +4,7 @@ using Infrastructure;
 using Infrastructure.BE;
 using Infrastructure.Database;
 using LinqToDB;
+using LinqToDB.Mapping;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,8 +16,13 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+MappingSchema.Default.SetConverter<DateTime, TimeOnly>(
+    dateTime => TimeOnly.FromDateTime(dateTime));
+
 var options = new DataOptions().UseSQLite(Environment.GetEnvironmentVariable("DB") ??"Data Source=dev.db");
 builder.Services.AddSingleton(new DataOptions<MyDatabaseConnection>(options));
+
+;
 
 builder.Services.AddOpenApiDocument();
 
@@ -74,14 +80,14 @@ using (var scope = app.Services.CreateScope())
     db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<SystemSettings>(tableOptions: TableOptions.CreateIfNotExists);
-    db.CreateTable<SystemSettingChange>(tableOptions: TableOptions.CreateIfNotExists);
-    db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
-    db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
+    db.CreateTable<SystemSettingsLogs>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<PublicHolidays>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<WorkingSchedule>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<HolidayTransferRequest>(tableOptions: TableOptions.CreateIfNotExists);
     db.CreateTable<SicknessRequest>(tableOptions: TableOptions.CreateIfNotExists);
 
+    
+    
     if (!db.SystemSettings().Any())
     {
         db.Insert(new SystemSettings()
@@ -91,13 +97,13 @@ using (var scope = app.Services.CreateScope())
             Week1To5EarningPeriodStartDate = "2026-9-1",
             Week1To5EarningPeriodEndDate = "2027-8-31",
 
-            Week1To5UsuagePeriodStartDate = "2026-9-1",
-            Week1To5UsuagePeriodEndDate = "2027-12-31",
+            Week1To5UsagePeriodStartDate = "2026-9-1",
+            Week1To5UsagePeriodEndDate = "2027-12-31",
 
             MainHolidayLength = 15,
 
-            MainHolidayPeriodStartDate = "1/5",
-            MainHolidayPeriodEndDate = "30/9",
+            MainHolidayPeriodStartDate = "2027-5-1",
+            MainHolidayPeriodEndDate = "2027-9-30",
 
             MainHolidayNotice = 3,
             OtherHolidayNotice = 1,
@@ -106,8 +112,8 @@ using (var scope = app.Services.CreateScope())
             Week6MonthlyEarningPeriodStartDate = "1/1",
             Week6MonthlyEarningPeriodEndDate = "31/12",
 
-            Week6UsuagePeriodStartDate = "2026-5-1",
-            Week6UsuagePeriodEndDate = "2027-4-30",
+            Week6UsagePeriodStartDate = "2026-5-1",
+            Week6UsagePeriodEndDate = "2027-4-30",
 
 
         });
@@ -142,6 +148,23 @@ using (var scope = app.Services.CreateScope())
             UserId = charles.Id,
         });
 
+        db.Insert(new WorkingSchedule()
+        {
+            Id = Guid.NewGuid().ToString(),
+            UserId = charles.Id,
+            StartTimeMonday = new TimeOnly(8, 0),
+            EndTimeMonday = new TimeOnly(15, 30),
+            StartTimeTuesday = new TimeOnly(8, 0),
+            EndTimeTuesday = new TimeOnly(15, 30),
+            StartTimeWednesday = new TimeOnly(8, 0),
+            EndTimeWednesday = new TimeOnly(15, 30),
+            StartTimeThursday = new TimeOnly(8, 0),
+            EndTimeThursday = new TimeOnly(15, 30),
+            StartTimeFriday = new TimeOnly(8, 0),
+            EndTimeFriday = new TimeOnly(15, 0),
+            UsagePeriodStartDate = new DateOnly(2026, 12, 13),
+            UsagePeriodEndDate = new DateOnly(2040, 12, 13 )
+        });
 
 
 
@@ -168,6 +191,23 @@ using (var scope = app.Services.CreateScope())
 
         });
 
+        db.Insert(new WorkingSchedule()
+        {
+            Id = Guid.NewGuid().ToString(),
+            UserId = anders.Id,
+            StartTimeMonday = new TimeOnly(8, 0),
+            EndTimeMonday = new TimeOnly(15, 30),
+            StartTimeTuesday = new TimeOnly(8, 0),
+            EndTimeTuesday = new TimeOnly(15, 30),
+            StartTimeWednesday = new TimeOnly(8, 0),
+            EndTimeWednesday = new TimeOnly(15, 30),
+            StartTimeThursday = new TimeOnly(8, 0),
+            EndTimeThursday = new TimeOnly(15, 30),
+            StartTimeFriday = new TimeOnly(8, 0),
+            EndTimeFriday = new TimeOnly(15, 0),
+            UsagePeriodStartDate = new DateOnly(2026, 12, 13),
+            UsagePeriodEndDate = new DateOnly(2040, 12, 13 )
+        });
 
 
 
@@ -194,6 +234,24 @@ using (var scope = app.Services.CreateScope())
 
         });
         
+        db.Insert(new WorkingSchedule()
+        {
+            Id = Guid.NewGuid().ToString(),
+            UserId = sofia.Id,
+            StartTimeMonday = new TimeOnly(8, 0),
+            EndTimeMonday = new TimeOnly(15, 30),
+            StartTimeTuesday = new TimeOnly(8, 0),
+            EndTimeTuesday = new TimeOnly(15, 30),
+            StartTimeWednesday = new TimeOnly(8, 0),
+            EndTimeWednesday = new TimeOnly(15, 30),
+            StartTimeThursday = new TimeOnly(8, 0),
+            EndTimeThursday = new TimeOnly(15, 30),
+            StartTimeFriday = new TimeOnly(8, 0),
+            EndTimeFriday = new TimeOnly(15, 0),
+            UsagePeriodStartDate = new DateOnly(2026, 12, 13),
+            UsagePeriodEndDate = new DateOnly(2040, 12, 13 )
+        });
+        
         
         
         
@@ -218,6 +276,24 @@ using (var scope = app.Services.CreateScope())
             availableHours = 1000,
             UserId = testuserfortestinge2etests.Id,
 
+        });
+        
+        db.Insert(new WorkingSchedule()
+        {
+            Id = Guid.NewGuid().ToString(),
+            UserId = testuserfortestinge2etests.Id,
+            StartTimeMonday = new TimeOnly(8, 0),
+            EndTimeMonday = new TimeOnly(15, 30),
+            StartTimeTuesday = new TimeOnly(8, 0),
+            EndTimeTuesday = new TimeOnly(15, 30),
+            StartTimeWednesday = new TimeOnly(8, 0),
+            EndTimeWednesday = new TimeOnly(15, 30),
+            StartTimeThursday = new TimeOnly(8, 0),
+            EndTimeThursday = new TimeOnly(15, 30),
+            StartTimeFriday = new TimeOnly(8, 0),
+            EndTimeFriday = new TimeOnly(15, 0),
+            UsagePeriodStartDate = new DateOnly(2026, 12, 13),
+            UsagePeriodEndDate = new DateOnly(2040, 12, 13 )
         });
         
         
@@ -254,20 +330,24 @@ if (!db.Admins().Any())
 
     }
         
-    if (!db.PublicHolidays().Any())
+    var currentYear = DateTime.Today.Year;
+
+    for (int year = currentYear; year <= currentYear + 1; year++){
+        if (!db.PublicHolidays().Any(h => h.Date.Year == year))
         {
+
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "New years day",
-                Date = new DateOnly(2027, 1, 1)
+                Date = new DateOnly(year, 1, 1)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Maundy Thursday",
-                Date = new DateOnly(2027, 3, 25)
+                Date = new DateOnly(year, 3, 25)
 
 
             });
@@ -276,65 +356,65 @@ if (!db.Admins().Any())
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Good Friday",
-                Date = new DateOnly(2027, 3, 26)
+                Date = new DateOnly(year, 3, 26)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Easter Sunday",
-                Date = new DateOnly(2027, 3, 28)
+                Date = new DateOnly(year, 3, 28)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Easter Monday",
-                Date = new DateOnly(2027, 3, 29)
+                Date = new DateOnly(year, 3, 29)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Ascension day",
-                Date = new DateOnly(2027, 5, 6)
+                Date = new DateOnly(year, 5, 6)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Whit Sunday",
-                Date = new DateOnly(2027, 5, 16)
+                Date = new DateOnly(year, 5, 16)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Whit monday",
-                Date = new DateOnly(2027, 5, 17)
+                Date = new DateOnly(year, 5, 17)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "Christmas day",
-                Date = new DateOnly(2027, 12, 25)
+                Date = new DateOnly(year, 12, 25)
             });
 
             db.Insert(new PublicHolidays()
             {
                 Id = Guid.NewGuid().ToString(),
                 Name = "2nd day of christmas",
-                Date = new DateOnly(2027, 12, 26)
+                Date = new DateOnly(year, 12, 26)
             });
-
         }
+    }
 
 
-        var employees = db.Employees().ToList();
-        var admins = db.Admins().ToList();
-        var accountants = db.Accountants().ToList();
-        var publicHolidays = db.PublicHolidays().ToList();
+    var employees = db.Employees().ToList();
+    var admins = db.Admins().ToList();
+    var accountants = db.Accountants().ToList();
+    var publicHolidays = db.PublicHolidays().ToList();
 
         Console.WriteLine("BusinessEsbjerg program has been started");
         Console.WriteLine("Employee accounts: ");

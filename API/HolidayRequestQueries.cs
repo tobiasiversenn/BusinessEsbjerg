@@ -58,9 +58,11 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
             
             var availableHolidayHoursOnBalance = holidayBalance.availableHours - ExistingHolidaysWithStatusPendingSummedTogetherTotalHours;
             
+            var workingSchedule = db.WorkingSchedule().FirstOrDefault(w => w.UserId == userid);
+            
             var totalHoursRequested =
                 TotalHolidayHoursCalculatorForWeek6.CalculateRequestedHours(holidayRequest.StartDate,
-                    holidayRequest.EndDate, publicHolidayDates);
+                    holidayRequest.EndDate, publicHolidayDates, workingSchedule);
             if (totalHoursRequested > availableHolidayHoursOnBalance)
             {
                 return BadRequest("You don't have enough holiday available to use or you have holiday requests with status pending that summed up would exceed the available hours to use you have from your holiday balance");

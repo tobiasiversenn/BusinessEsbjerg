@@ -19,9 +19,9 @@ public class SystemSettings
     [Column]
     public string Week1To5EarningPeriodEndDate { get; set; }
     
-    [Column] public string Week1To5UsuagePeriodStartDate { get; set; }
+    [Column] public string Week1To5UsagePeriodStartDate { get; set; }
     
-    [Column] public string Week1To5UsuagePeriodEndDate { get; set; }
+    [Column] public string Week1To5UsagePeriodEndDate { get; set; }
 
     [Column] public int MainHolidayLength { get; set; }
 
@@ -42,9 +42,9 @@ public class SystemSettings
     [Column] public string Week6MonthlyEarningPeriodEndDate { get; set; }
 
     
-    [Column] public string Week6UsuagePeriodStartDate { get; set; }
+    [Column] public string Week6UsagePeriodStartDate { get; set; }
     
-    [Column] public string Week6UsuagePeriodEndDate { get; set; }
+    [Column] public string Week6UsagePeriodEndDate { get; set; }
     
     [Column] public DateOnly EffectiveFrom { get; set; }
 

@@ -119,14 +119,15 @@ function AppLayout() {
                             <Link to="/managerequests">
                                 <button className="ButtonNavigationBar">Holiday requests</button>
                             </Link>
+
+                    <Link to="/managesicknessrequests">
+                        <button className="ButtonNavigationBar">Sickness requests</button>
+                    </Link>
                     
                     <Link to="/transferrequests">
                         <button className="ButtonNavigationBar">Transfer requests</button>
                     </Link>
                     
-                        <Link to="/managesicknessrequests">
-                            <button className="ButtonNavigationBar">Sickness requests</button>
-                        </Link>
                     
                     <Link to="/accountantpage">
                         <button className="ButtonNavigationBar">Assign monthly accrual</button>

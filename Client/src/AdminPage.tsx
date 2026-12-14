@@ -43,9 +43,12 @@ export function AdminPage(){
 
     const [SelectedParameter, setSelectedParameter] = useState<string>("");
 
-    const [WorkingScheduleUsuagePeriodStartDate, setWorkingScheduleUsuagePeriodStartDate] = useState("");
-    const [WorkingScheduleUsuagePeriodEndDate, setWorkingScheduleUsuagePeriodEndDate] = useState("");
+    const [WorkingScheduleUsagePeriodStartDate, setWorkingScheduleUsagePeriodStartDate] = useState("");
+    const [WorkingScheduleUsagePeriodEndDate, setWorkingScheduleUsagePeriodEndDate] = useState("");
 
+    const date = new Date();
+
+    const minDate = date.toISOString().split("T")[0];
 
 
     useEffect(() => {
@@ -94,10 +97,18 @@ export function AdminPage(){
             !WorkingScheduleEndTimeThursday ||
             !WorkingScheduleStartTimeFriday ||
             !WorkingScheduleEndTimeFriday ||
-            !WorkingScheduleUsuagePeriodStartDate ||
-            !WorkingScheduleUsuagePeriodEndDate
+            !WorkingScheduleUsagePeriodStartDate ||
+            !WorkingScheduleUsagePeriodEndDate
         ) {
             alert("Please fill in the entire working schedule");
+            return;
+        }
+        if (WorkingScheduleUsagePeriodEndDate < WorkingScheduleUsagePeriodStartDate){
+            alert("End date of the usage period must come after start date")
+            return;
+        }
+        
+        if (!validateWorkingScheduleTimes()) {
             return;
         }
         
@@ -119,8 +130,8 @@ export function AdminPage(){
                 EndTimeThursday: WorkingScheduleEndTimeThursday,
                 StartTimeFriday: WorkingScheduleStartTimeFriday,
                 EndTimeFriday: WorkingScheduleEndTimeFriday,
-                UsagePeriodStartDate: WorkingScheduleUsuagePeriodStartDate,
-                UsagePeriodEndDate: WorkingScheduleUsuagePeriodEndDate,
+                UsagePeriodStartDate: WorkingScheduleUsagePeriodStartDate,
+                UsagePeriodEndDate: WorkingScheduleUsagePeriodEndDate,
             })
                 .then(() => {
                     return api.getAllEmployees.employeeQueriesGetAllEmployees()
@@ -143,8 +154,8 @@ export function AdminPage(){
             setWorkingScheduleEndTimeThursday("");
             setWorkingScheduleStartTimeFriday("");
             setWorkingScheduleEndTimeFriday("");
-            setWorkingScheduleUsuagePeriodStartDate("");
-            setWorkingScheduleUsuagePeriodEndDate("");
+            setWorkingScheduleUsagePeriodStartDate("");
+            setWorkingScheduleUsagePeriodEndDate("");
             
         
     } catch (error){
@@ -219,10 +230,17 @@ export function AdminPage(){
             !WorkingScheduleEndTimeThursday ||
             !WorkingScheduleStartTimeFriday ||
             !WorkingScheduleEndTimeFriday ||
-            !WorkingScheduleUsuagePeriodStartDate ||
-            !WorkingScheduleUsuagePeriodEndDate
+            !WorkingScheduleUsagePeriodStartDate ||
+            !WorkingScheduleUsagePeriodEndDate
         ) {
             alert("Please fill in the entire working schedule");
+            return;
+        }
+        if (WorkingScheduleUsagePeriodEndDate < WorkingScheduleUsagePeriodStartDate){
+            alert("End date of the usage period must come after start date")
+            return;
+        }
+        if (!validateWorkingScheduleTimes()) {
             return;
         }
         
@@ -244,8 +262,8 @@ export function AdminPage(){
                 EndTimeThursday: WorkingScheduleEndTimeThursday,
                 StartTimeFriday: WorkingScheduleStartTimeFriday,
                 EndTimeFriday: WorkingScheduleEndTimeFriday,
-                UsagePeriodStartDate: WorkingScheduleUsuagePeriodStartDate,
-                UsagePeriodEndDate: WorkingScheduleUsuagePeriodEndDate,
+                UsagePeriodStartDate: WorkingScheduleUsagePeriodStartDate,
+                UsagePeriodEndDate: WorkingScheduleUsagePeriodEndDate,
             })
             .then(() => {
                 return api.getAllEmployees.employeeQueriesGetAllEmployees()
@@ -269,8 +287,8 @@ export function AdminPage(){
             setWorkingScheduleEndTimeThursday("");
             setWorkingScheduleStartTimeFriday("");
             setWorkingScheduleEndTimeFriday("");
-            setWorkingScheduleUsuagePeriodStartDate("");
-            setWorkingScheduleUsuagePeriodEndDate("");
+            setWorkingScheduleUsagePeriodStartDate("");
+            setWorkingScheduleUsagePeriodEndDate("");
     } catch (error){
             console.log(error)
         }}
@@ -329,6 +347,35 @@ export function AdminPage(){
     }
 
 
+    const validateWorkingScheduleTimes = () => {
+        if (WorkingScheduleEndTimeMonday <= WorkingScheduleStartTimeMonday) {
+            alert("End time must come after start time on Monday");
+            return false;
+        }
+
+        if (WorkingScheduleEndTimeTuesday <= WorkingScheduleStartTimeTuesday) {
+            alert("End time must come after start time on Tuesday");
+            return false;
+        }
+
+        if (WorkingScheduleEndTimeWednesday <= WorkingScheduleStartTimeWednesday) {
+            alert("End time must come after start time on Wednesday");
+            return false;
+        }
+
+        if (WorkingScheduleEndTimeThursday <= WorkingScheduleStartTimeThursday) {
+            alert("End time must come after start time on Thursday");
+            return false;
+        }
+
+        if (WorkingScheduleEndTimeFriday <= WorkingScheduleStartTimeFriday) {
+            alert("End time must come after start time on Friday");
+            return false;
+        }
+
+        return true;
+    };
+    
     return (
         <>
             <div className="PageContent">
@@ -468,13 +515,13 @@ export function AdminPage(){
 
                             <div className="DateFieldSystemSettingsPage">
                                 <p>Working schedule usage period start date</p>
-                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodStartDate ?? ""} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodStartDate(e.target.value)}/>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsagePeriodStartDate ?? ""} min={minDate} type="date" onChange={(e) => setWorkingScheduleUsagePeriodStartDate(e.target.value)}/>
                             </div>
 
 
                             <div className="DateFieldSystemSettingsPage">
                                 <p>Working schedule usage period end date</p>
-                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodEndDate} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodEndDate(e.target.value)}/>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsagePeriodEndDate} min={minDate} type="date" onChange={(e) => setWorkingScheduleUsagePeriodEndDate(e.target.value)}/>
                             </div>
 
                         
@@ -667,14 +714,14 @@ export function AdminPage(){
 
 
                             <div className="DateFieldSystemSettingsPage">
-                                <p>Usuage period start date</p>
-                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodStartDate ?? ""} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodStartDate(e.target.value)}/>
+                                <p>Usage period start date</p>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsagePeriodStartDate ?? ""} min={minDate} type="date" onChange={(e) => setWorkingScheduleUsagePeriodStartDate(e.target.value)}/>
                             </div>
 
 
                             <div className="DateFieldSystemSettingsPage">
-                                <p>Usuage period end date</p>
-                                <input className="SystemSettingsInputField" value={WorkingScheduleUsuagePeriodEndDate} type="date" onChange={(e) => setWorkingScheduleUsuagePeriodEndDate(e.target.value)}/>
+                                <p>Usage period end date</p>
+                                <input className="SystemSettingsInputField" value={WorkingScheduleUsagePeriodEndDate} min={minDate} type="date" onChange={(e) => setWorkingScheduleUsagePeriodEndDate(e.target.value)}/>
                             </div>
                             
                             

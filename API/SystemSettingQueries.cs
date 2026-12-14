@@ -3,6 +3,7 @@ using Infrastructure.Database;
 using LinqToDB;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Globalization;
 
 
 namespace API;
@@ -55,8 +56,8 @@ public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
             Week1To5MonthlyEarnings = currentSystemSetting.Week1To5MonthlyEarnings,
             Week1To5EarningPeriodStartDate = currentSystemSetting.Week1To5EarningPeriodStartDate,
             Week1To5EarningPeriodEndDate = currentSystemSetting.Week1To5EarningPeriodEndDate,
-            Week1To5UsuagePeriodStartDate = currentSystemSetting.Week1To5UsuagePeriodStartDate,
-            Week1To5UsuagePeriodEndDate = currentSystemSetting.Week1To5UsuagePeriodEndDate,
+            Week1To5UsagePeriodStartDate = currentSystemSetting.Week1To5UsagePeriodStartDate,
+            Week1To5UsagePeriodEndDate = currentSystemSetting.Week1To5UsagePeriodEndDate,
             MainHolidayLength = currentSystemSetting.MainHolidayLength,
             MainHolidayPeriodStartDate = currentSystemSetting.MainHolidayPeriodStartDate,
             MainHolidayPeriodEndDate = currentSystemSetting.MainHolidayPeriodEndDate,
@@ -65,8 +66,8 @@ public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
             Week6MonthlyEarnings = currentSystemSetting.Week6MonthlyEarnings,
             Week6MonthlyEarningPeriodStartDate = currentSystemSetting.Week6MonthlyEarningPeriodStartDate,
             Week6MonthlyEarningPeriodEndDate = currentSystemSetting.Week6MonthlyEarningPeriodEndDate,
-            Week6UsuagePeriodStartDate = currentSystemSetting.Week6UsuagePeriodStartDate,
-            Week6UsuagePeriodEndDate = currentSystemSetting.Week6UsuagePeriodEndDate,
+            Week6UsagePeriodStartDate = currentSystemSetting.Week6UsagePeriodStartDate,
+            Week6UsagePeriodEndDate = currentSystemSetting.Week6UsagePeriodEndDate,
             EffectiveFrom = DateOnly.Parse(effectiveFrom)
 
         };
@@ -75,7 +76,7 @@ public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
         
         if (parameterName == "Week1To5MonthlyEarnings")
         {
-            newSystemSetting.Week1To5MonthlyEarnings = double.Parse(parameterValue);
+            newSystemSetting.Week1To5MonthlyEarnings = double.Parse(parameterValue, CultureInfo.InvariantCulture);
             
         }
         
@@ -89,13 +90,13 @@ public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
 
         }
         
-        else if (parameterName == "Week1To5UsuagePeriod")
+        else if (parameterName == "Week1To5UsagePeriod")
         {
             var dates = parameterValue.Split(" - ");
-            var usuagePeriodStartDate = dates[0];
-            var usuagePeriodEndDate = dates[1];
-            newSystemSetting.Week1To5UsuagePeriodStartDate = usuagePeriodStartDate;
-            newSystemSetting.Week1To5UsuagePeriodEndDate = usuagePeriodEndDate;
+            var usagePeriodStartDate = dates[0];
+            var usagePeriodEndDate = dates[1];
+            newSystemSetting.Week1To5UsagePeriodStartDate = usagePeriodStartDate;
+            newSystemSetting.Week1To5UsagePeriodEndDate = usagePeriodEndDate;
             
         }
         
@@ -129,7 +130,7 @@ public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
         
         else if (parameterName == "Week6MonthlyEarnings")
         {
-            newSystemSetting.Week6MonthlyEarnings = double.Parse(parameterValue);
+            newSystemSetting.Week6MonthlyEarnings = double.Parse(parameterValue, CultureInfo.InvariantCulture);
             
         }
         
@@ -143,13 +144,13 @@ public class SystemSettingQueries(MyDatabaseConnection db) : ControllerBase
             
         }
         
-        else if (parameterName == "Week6UsuagePeriod")
+        else if (parameterName == "Week6UsagePeriod")
         {
             var  dates = parameterValue.Split(" - ");
-            var usuagePeriodStartDate = dates[0];
-            var usuagePeriodEndDate = dates[1];
-            newSystemSetting.Week6UsuagePeriodStartDate = usuagePeriodStartDate;
-            newSystemSetting.Week6UsuagePeriodEndDate = usuagePeriodEndDate;
+            var usagePeriodStartDate = dates[0];
+            var usagePeriodEndDate = dates[1];
+            newSystemSetting.Week6UsagePeriodStartDate = usagePeriodStartDate;
+            newSystemSetting.Week6UsagePeriodEndDate = usagePeriodEndDate;
         }
 
         var existingSystemSetting = db.SystemSettings().FirstOrDefault(s => s.EffectiveFrom == effectiveFromDate);

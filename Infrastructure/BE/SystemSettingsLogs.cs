@@ -3,8 +3,8 @@ using DataType = LinqToDB.DataType;
 
 namespace Infrastructure.BE;
 
-[Table("SystemSettingChange")]
-public class SystemSettingChange
+[Table("SystemSettingLogs")]
+public class SystemSettingsLogs
 {
     [PrimaryKey]
     public string Id { get; set; }

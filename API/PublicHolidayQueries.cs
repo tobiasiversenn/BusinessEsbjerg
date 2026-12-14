@@ -21,6 +21,6 @@ public class PublicHolidayQueries (MyDatabaseConnection db) : ControllerBase
     [HttpGet(nameof(GetAllPublicHolidays))]
     public List<PublicHolidays> GetAllPublicHolidays()
     {
-        return db.PublicHolidays().ToList().OrderBy(h => h.Date).ToList();
+        return db.PublicHolidays().ToList().GroupBy(h => h.Date).Select(g => g.First()).OrderBy(h => h.Date).ToList();
     }
 }

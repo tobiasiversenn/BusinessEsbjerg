@@ -360,6 +360,10 @@ body {
   padding-left: 10px;
 }
 
+.CalenderTextBelowTableHeader {
+  padding-left: 10px;
+}
+
 
 .RegisterPopUp {
   width: 450px;
@@ -1018,4 +1022,9 @@ margin: 0;
 
 .SicknessDescription {
   margin-left: 10px;
+}
+
+.HolidayTransferWarningNotImplemented {
+  color: red;
+  padding-left: 10px;
 }

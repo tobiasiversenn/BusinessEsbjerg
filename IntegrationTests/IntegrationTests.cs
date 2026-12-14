@@ -42,7 +42,7 @@ public class IntegrationTests
         _db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
         _db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
         _db.CreateTable<SystemSettings>(tableOptions: TableOptions.CreateIfNotExists);
-        _db.CreateTable<SystemSettingChange>(tableOptions: TableOptions.CreateIfNotExists);
+        _db.CreateTable<SystemSettingsLogs>(tableOptions: TableOptions.CreateIfNotExists);
         _db.CreateTable<HolidayWeek1to5Balance>(tableOptions: TableOptions.CreateIfNotExists);
         _db.CreateTable<HolidayWeek6Balance>(tableOptions: TableOptions.CreateIfNotExists);
         _db.CreateTable<PublicHolidays>(tableOptions: TableOptions.CreateIfNotExists);

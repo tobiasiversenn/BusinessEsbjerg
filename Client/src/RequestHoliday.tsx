@@ -80,7 +80,7 @@ export function RequestHoliday() {
                 <div className="ModalOverlay">
                     <div className="RegisterPopUp">
                         
-                        <h1> All holidays</h1>
+                        <h1>All public holidays</h1>
                         
                         <div className="PublicHolidaysContainerWithoutHeader">
                             
@@ -88,22 +88,20 @@ export function RequestHoliday() {
                             
                         <div className="publicHolidaysLeftContainer">
                             
-                            {allPublicHolidays.slice(0, middle).map((h) => (
-                                <p>
-                                    {h.date?.split("-")[2]} {months[Number(h.date?.split("-")[1]) - 1]}, {h.name}
-                                </p>
-                            ))}
+                            <p>1 January, New years day</p>
+                            <p>25 March, Maundy Thursday</p>
+                            <p>26 March, Good Friday</p>
+                            <p>28 March, Easter Sunday</p>
+                            <p>29 March, Easter Monday</p>
                         
                         </div>
 
                         <div className="publicHolidaysRightContainer">
-                            {allPublicHolidays.slice(middle).map((h) => (
-                                <p>
-                                    {h.date?.split("-")[2]} {months[Number(h.date?.split("-")[1]) - 1]}, {h.name}
-
-                                </p>
-                            ))}
-                               
+                            <p>6 May, Ascension day</p>
+                            <p>16 May, Whit Sunday</p>
+                            <p>17 May, Whit Monday</p>
+                            <p>25 December, Christmas day</p>
+                            <p>26 December, 2nd day of Christmas</p>
                         </div>
                             
                         </div>
@@ -139,7 +137,7 @@ export function RequestHoliday() {
                             <option value="Summer holiday" onChange={(e) => setHolidayType(e.target.value)}>Summer holiday</option>
                         </select>
                         <label>When requesting normal holiday, please submit your holiday request {systemSettingsCurrentlyInUse?.otherHolidayNotice} month before the holiday</label>
-                        <label>When requesting summer holiday, please submit your holiday request {systemSettingsCurrentlyInUse?.mainHolidayNotice} month before the holiday</label>
+                        <label>When requesting summer holiday, please submit your holiday request {systemSettingsCurrentlyInUse?.mainHolidayNotice} months before the holiday</label>
                         <label>Summer holidays should be requested in the period {systemSettingsCurrentlyInUse?.mainHolidayPeriodStartDate} - {systemSettingsCurrentlyInUse?.mainHolidayPeriodEndDate}</label>
                         
                     </div>
@@ -206,6 +204,21 @@ export function RequestHoliday() {
                             alert(`You must request holiday at least ${noticeMonths} months before the holiday`)
                             return;
                         }
+                        
+                        
+                    }
+
+                    if (holidayType == "Summer holiday") {
+                        const start = new Date(startDate);
+                        const end = new Date(endDate);
+                        const summerPeriodStart = new Date(systemSettingsCurrentlyInUse!.mainHolidayPeriodStartDate!);
+                        const summerPeriodEnd = new Date(systemSettingsCurrentlyInUse!.mainHolidayPeriodEndDate!);
+                        if (start < summerPeriodStart || end > summerPeriodEnd) {
+                            alert(`Summer holidays should be requested in the period ${systemSettingsCurrentlyInUse?.mainHolidayPeriodStartDate} - ${systemSettingsCurrentlyInUse?.mainHolidayPeriodEndDate}`);
+                            setStartDate("");
+                            setEndDate("");
+                            return;
+                        }
                     }
                     
                     api.createHolidayRequest.holidayRequestQueriesCreateHolidayRequest({
@@ -258,8 +271,8 @@ export function RequestHoliday() {
                     </div>
                     
                     <div className="HolidayBalanceDivContainer">
-                        <p>Usuage period:</p>
-                        <p>{systemSettingsCurrentlyInUse?.week1To5UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsuagePeriodEndDate}</p>
+                        <p>Usage period:</p>
+                        <p>{systemSettingsCurrentlyInUse?.week1To5UsagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week1To5UsagePeriodEndDate}</p>
                     </div>
                     
                     
@@ -282,8 +295,8 @@ export function RequestHoliday() {
                     </div>
                     
                     <div className="HolidayBalanceDivContainer">
-                        <p>Usuage period: </p>
-                        <p>{systemSettingsCurrentlyInUse?.week6UsuagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsuagePeriodEndDate}</p>
+                        <p>Usage period: </p>
+                        <p>{systemSettingsCurrentlyInUse?.week6UsagePeriodStartDate} - {systemSettingsCurrentlyInUse?.week6UsagePeriodEndDate}</p>
                     </div>
                    
                     <div className="HolidayBalanceDivContainer">

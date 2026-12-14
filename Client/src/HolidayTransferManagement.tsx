@@ -22,6 +22,7 @@ export function HolidayTransferManagement(){
 
                     <div className="UsersTableDesign">
                         <h2 className="TableHeader">Manage holiday transfer requests</h2>
+                        <h2 className="HolidayTransferWarningNotImplemented">Disclaimer: Currently this function with holiday transfers is not implemented so approving/declining holiday transfer requests will not do anything</h2>
 
                         <table className="Table">
                             <thead>
