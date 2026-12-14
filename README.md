@@ -12,6 +12,9 @@ Employees also have a page for keeping track of whether their holiday requests h
 <h2>To use the program</h2>
 <p>You can use the program in two ways, either you can open the website from this deployed link: <code>LinkToBeInserted</code></p>
 <p>Or you can download the project and in the project root terminal, type <code>docker compose up --build</code></p>
+<p>Which will start the frontend at: http://localhost:3000/</p>
+<p>And the backend at: http://localhost:5000</p>
+<p>To see all the swagger methods (all controller methods) in the program, you can use this link: http://localhost:5000/swagger</p>
 
 <p>You can also run it via docker compose </p>
 
