@@ -132,8 +132,15 @@ public class HolidayRequestQueries(MyDatabaseConnection db) : ControllerBase
         {
             var week1to5balance = db.HolidayWeek1to5Balance().FirstOrDefault(hb => hb.UserId == employee.Id);
             var week6balance = db.Week6Balance().FirstOrDefault(hb => hb.UserId == employee.Id);
-            week1to5balance.MonthlyBalanceIncreaseHolidays();
-            week6balance.MonthlyBalanceIncreaseHolidays();
+            
+                
+            var today = DateOnly.FromDateTime(DateTime.Today);
+            var monthlyHolidayAmountToIncreaseWeek1To5 = db.SystemSettings().Where(s => s.EffectiveFrom <= today).OrderByDescending(s => s.EffectiveFrom).FirstOrDefault().Week1To5MonthlyEarnings;
+            week1to5balance.availableDays += monthlyHolidayAmountToIncreaseWeek1To5;
+                
+            var monthlyHolidayAmountToIncreaseWeek6 = db.SystemSettings().Where(s => s.EffectiveFrom <= today).OrderByDescending(s => s.EffectiveFrom).FirstOrDefault().Week6MonthlyEarnings;
+            week6balance.availableHours += monthlyHolidayAmountToIncreaseWeek6;
+                
             db.Update(week1to5balance);
             db.Update(week6balance);
         }

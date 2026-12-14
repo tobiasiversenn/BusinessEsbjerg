@@ -14,11 +14,7 @@ public class HolidayWeek1to5Balance
     
     [Column]
     public int availableHours  { get; set; }
-
-    public void MonthlyBalanceIncreaseHolidays()
-    {
-        availableDays+=2.08;
-    }
+    
 
 
     [Column]

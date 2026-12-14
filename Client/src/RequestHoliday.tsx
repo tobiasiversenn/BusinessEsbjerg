@@ -263,7 +263,7 @@ export function RequestHoliday() {
                     
                     <div className="HolidayBalanceDivContainer">
                     <p>Holidays available</p>
-                    <p>{currentWeek1To5HolidayBalance?.availableDays} days of holiday to use</p>
+                    <p>{currentWeek1To5HolidayBalance?.availableDays?.toFixed(2)} days of holiday to use</p>
                     </div>
                     
                     <div className="HolidayBalanceDivContainer"><p>Earning period:</p>
@@ -286,7 +286,7 @@ export function RequestHoliday() {
                     <h2>Weeks 6 balance</h2>
                     <div className="HolidayBalanceDivContainer">
                     <p>Holidays available</p>
-                    <p>{currentWeek6HolidayBalance?.availableHours} hours of holiday to use</p>
+                    <p>{currentWeek6HolidayBalance?.availableHours?.toFixed(2)} hours of holiday to use</p>
                     </div>
                     
                     <div className="HolidayBalanceDivContainer">
