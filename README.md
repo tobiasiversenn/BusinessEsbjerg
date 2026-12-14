@@ -242,6 +242,9 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 
 
 <h3>You must show that you worked with sustainability. (A screenshot of before and after Lighthouse)</h3>
+Sustainability lighthouse report: <br/>
+<img width="361" height="353" alt="image" src="https://github.com/user-attachments/assets/bacd1e74-cba8-4d33-9435-aa3f53843840" />
+
 
 
 <h3>You must disclose further work. Things you did not do, but would have done with more time.</h3>
