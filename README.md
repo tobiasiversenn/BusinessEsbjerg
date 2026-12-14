@@ -188,11 +188,11 @@ I am also testing a method to calculate the total hours of holiday requested for
 For these 2 methods, I am running multiple tests, 8 unit tests in total, on both the methods in order to ensure the methods work properly.</p>
 
 <h2>Integration tests</h2>
-<p>Integration tests are about testing multiple components together. For integration tests the database is often used in the testing.</p>
-<p>For integrations tests I am testing many of the controllers methods from the API layer, I am testing 11 methods from the API layer here in order to ensure that everything in the program works as intended. I am testing a lot of the most essential methods in the integration tests, although you could test more methods but they are not as significant.</p>
+<p>Integration tests are about testing multiple components together. For integration tests the database is used in testing, alongside with using the controllers methods from the API layer to request information to the database.</p>
+<p>For integrations tests I am testing many of the controllers methods from the API layer, I am testing 11 methods from the API layer here in order to ensure that everything in the program works as intended. I am testing a lot of the most essential methods for the integration tests, although you could test more methods but they are not as significant.</p>
 
 <h2>E2E tests</h2>
-<p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things, this is written in a programming language what the user does. The E2E tests includes the following tests:</p>
+<p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things. This simulation of the user doing some things is written in a programming language. The E2E tests includes 8 E2E tests, which are the following tests:</p>
 <p>Testing that that the login page can be opened</p>
 <p>Testing that you can login to the application as an employee</p>
 <p>Testing that an incorrect login does not log you into the application</p>
@@ -201,6 +201,8 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <p>Testing that the program gives you an error when you set the end date before the start date to a holiday request</p>
 <p>Testing that as an accountant you can approve a holiday request</p>
 <p>Testing as an accountant that you can decline a holiday request</p>
+
+<h3>All the tests can be found in the folders for Unit tests, Integration tests or E2E tests</h3>
 
 
 <h3>You must show a progression of your GitHub Project board (Halfway and at the end)</h3>
@@ -215,11 +217,15 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 
 
 <h3>You must disclose further work. Things you did not do, but would have done with more time.</h3>
-<p>A lot of the features and requirements have been implemented and have been tested that it is working. However, you can always add more features in order to enhance the programs functionality further. Examples from the project requirement include: </p>
+<p>A lot of the features and requirements have been implemented and have been tested very thoroughly that it is working. However, you can always add more features with more time in order to enhance the programs functionality further. Examples from the project requirement include: </p>
 <p>Having the ability to have a negative holiday debt of 5 days and adding so the holiday debt must not be negative after the 31st of August</p>
-<p>The ability that the system settings automatically adjust themselves after a year has passed so an admin does not need to configure them again, although this does not take much time to configure as you just set them with new dates.</p>
+
 <p>Right now, the holiday transfer GUI is implemented and it is also set up so an employee requests holiday transfer and this is sent to the accountant. The account sees transfer requests from employees, however, the approve/decline buttons to holiday transfers do not do anything. However, from the project description it was also specified that Business Esbjerg was not allowing this at the moment but our system should implement it in order to future-proof it.</p>
 
+<h3>Examples I could come up with myself in order to improve the program further</h3>
+<p>The ability that the system settings automatically adjust themselves after a year has passed so an admin does not need to configure them again, although this does not take much time to configure as you just set them with new dates.</p>
+<p>Being rate limited when trying to log in to the program too many times</p>
+<p>Having the ability to take the action back as an Accountant when clicking on assign the monthly holiday accrual to every employee</p>
 
 <h3>AI Disclosure</h3>
 Throughout this project, AI has been used. AI has been used as a tool to help me explain concepts, explain code, help me with a few complex methods that I could not get working and troubleshoot code errors. However, I have been coding the application myself and navigating the different structures myself, but only AI as an assiting tool as mentioned.
