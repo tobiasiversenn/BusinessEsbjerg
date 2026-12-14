@@ -242,6 +242,12 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 
 
 <h3>You must show that you worked with sustainability. (A screenshot of before and after Lighthouse)</h3>
+<p>1. Chrome DevTools (Network Tab): Measure total payload transferred (MB), number of HTTP requests, and response times. </p>
+<p>Total payload transferred: 2.0 MB transferred. </p>
+<p>Number of HTTP requests on the login page: 5. However, when you log in to the program the program will make some API requests to the database in order to fetch information. </p>
+<p>Response times finish: 263 ms</p>
+
+
 Sustainability lighthouse report: <br/>
 <img width="361" height="353" alt="image" src="https://github.com/user-attachments/assets/bacd1e74-cba8-4d33-9435-aa3f53843840" />
 
