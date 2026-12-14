@@ -102,7 +102,34 @@ Employees also have a page for keeping track of whether their holiday requests h
 <p>The program contains authentication. This is used so when a user logs in to the system with a username and password, then the login credentials must match an existing user found in the database with that username and password. If a user logs in with an incorrect username or password, they will get an error message saying invalid login credentials. If they log in with a valid username and password, they will successfully be logged in to the system and the system will check which role is tied to the account and log in to either the employeepage, accountantpage or adminpage depending on what the users role is.</p>
 
 <h3>Authorization</h3>
-<p>The program uses role-based authorization. This means employees can only access employee related things. Accountants can access accountant related things and admins can access admin related things. In the API layer there are different classes which manage database related things. All the methods from these classes make use of ASP.NET core Authorization technology. The methods from these classes in the API layer makes use of this keyword  <code>Authorize[Roles = "TheRolesThatUseThis"]</code> endpoint. For example, a method from the systemsettingqueries in the API layer has this endpoint written <code>Authorize[Roles = "Admin"]</code>. This does so only users with the <code>admin</code> role can access this method from the program. You can also assign this keyword at the top of a class, which does so all methods from that class will inherit this keyword instead of assigning it to a specific method.</p>
+<p>The program uses role-based authorization. This means employees can only access employee related things. Accountants can access accountant related things and admins can access admin related things.
+
+<table>
+<thead>
+  <tr>
+    <th>User role</th>
+    <th>Can access what</th>
+  </tr>
+</thead>
+  <tbody>
+    <tr>
+      <td>Employee</td>
+      <td>Request holiday, My holiday requests, Request sickness, Request holiday transfer, Calendar</td>
+    </tr>
+    <tr>
+      <td>Accountant</td>
+      <td>Manage holiday requests, Manage sickness requests, Manage holiday transfer requests, Assign monthly accrual</td>
+    </tr>
+    <tr>
+      <td>Admin</td>
+      <td>Manage users, manage system settings</td>
+    </tr>
+    </tr>
+  </tbody>
+</table>
+
+  
+In the API layer there are different classes which manage database related things. All the methods from these classes make use of ASP.NET core Authorization technology. The methods from these classes in the API layer makes use of this keyword  <code>Authorize[Roles = "TheRolesThatUseThis"]</code> endpoint. For example, a method from the systemsettingqueries in the API layer has this endpoint written <code>Authorize[Roles = "Admin"]</code>. This does so only users with the <code>admin</code> role can access this method from the program. You can also assign this keyword at the top of a class, which does so all methods from that class will inherit this keyword instead of assigning it to a specific method.</p>
 
 <h3>Password hashing</h3>
 <p>The program makes use of argon2id password hashing. Argon2id is a very strong password hashing algorithm that transforms the users password into a long hashed string that is then stored in the database. This is useful for the application in case the database is compromised. In that case, then all the passwords will not be stored directly in the database, but they will instead be in a hashed format. This does so that the person that compromises the database will have no use of these hashes. When a user is registered in the program, the password hasher from the security folder in the API layer manages hashing their password, and the password is then subsequently stored as a hash in the database.</p>
@@ -215,6 +242,15 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 
 
 <h3>You must show that you worked with sustainability. (A screenshot of before and after Lighthouse)</h3>
+<p>1. Chrome DevTools (Network Tab): Measure total payload transferred (MB), number of HTTP requests, and response times. </p>
+<p>Total payload transferred: 2.0 MB transferred. </p>
+<p>Number of HTTP requests on the login page: 5. However, when you log in to the program the program will make some API requests to the database in order to fetch information. </p>
+<p>Response times finish: 263 ms</p>
+
+
+Sustainability lighthouse report: <br/>
+<img width="361" height="353" alt="image" src="https://github.com/user-attachments/assets/bacd1e74-cba8-4d33-9435-aa3f53843840" />
+
 
 
 <h3>You must disclose further work. Things you did not do, but would have done with more time.</h3>
