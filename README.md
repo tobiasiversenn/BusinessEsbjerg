@@ -182,11 +182,14 @@ Old system setting parameters are not deleted, as they are kept in the database 
 <p>I used the TL (test last) for this project where I worked on coding the application first, then testing everything after being done developing the program. During programming the application, I did always make sure through the graphical user interface that the program was working as intended. Lastly, I tested many things and the most essential things from the program with both Unit tests, Integrations tests and E2E tests</p>
 
 <h2>Unit tests</h2>
-<p>Unit testing is about testing methods from the program that are isolated to other things, like databases and other dependencies.</p>
-<p>For unit tests, I am testing a method to calculate the total amount of holidays requested for a specific period requested. This method takes into account both holidays, weekends and public holidays and decides the total amount of holidays. </p>
+<p>Unit testing is about testing methods from the program that are isolated to other things, where things like databases and other dependencies are not involved.</p>
+<p>For unit tests, I am testing a method to calculate the total amount of holidays requested for a specific period requested for the weeks 1-5 balance. This method takes into account both holidays, weekends and public holidays and decides the total amount of holidays.
+I am also testing a method to calculate the total hours of holiday requested for a specific period requested for the week 6 balance. This method takes into account both holidays, weekends, public holidays and the employee's working schedule and decides the total amount of holidays.
+For these 2 methods, I am running multiple tests, 8 unit tests in total, on both the methods in order to ensure the methods work properly.</p>
 
 <h2>Integration tests</h2>
-<p>For integrations tests I am testing many of the controllers methods from the API layer and also testing the database along with this. I am testing a lot of the most essential methods in the integration tests, although you could test more methods but they are not as significant.</p>
+<p>Integration tests are about testing multiple components together. For integration tests the database is often used in the testing.</p>
+<p>For integrations tests I am testing many of the controllers methods from the API layer, I am testing 11 methods from the API layer here in order to ensure that everything in the program works as intended. I am testing a lot of the most essential methods in the integration tests, although you could test more methods but they are not as significant.</p>
 
 <h2>E2E tests</h2>
 <p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things, this is written in a programming language what the user does. The E2E tests includes the following tests:</p>
