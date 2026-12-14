@@ -228,6 +228,7 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <p>Testing that the program gives you an error when you set the end date before the start date to a holiday request</p>
 <p>Testing that as an accountant you can approve a holiday request</p>
 <p>Testing as an accountant that you can decline a holiday request</p>
+<h2>In order to run the E2E tests you must navigate to the E2E folder, install playwright, have both the backend and frontend running and write <strong>npx playwright test</strong> in the terminal from the E2E tests folder</h2>
 
 <h3>All the tests can be found in the folders for Unit tests, Integration tests or E2E tests</h3>
 
