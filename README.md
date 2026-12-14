@@ -211,6 +211,7 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <img width="869" height="902" alt="image" src="https://github.com/user-attachments/assets/f9a20382-b139-456f-a05e-72f2044d1f0c" />
 <br/>
 <p>At the end</p>
+<img width="1118" height="1056" alt="image" src="https://github.com/user-attachments/assets/39426c18-7a7b-4cb6-8efb-9e261453f357" />
 
 
 <h3>You must show that you worked with sustainability. (A screenshot of before and after Lighthouse)</h3>
