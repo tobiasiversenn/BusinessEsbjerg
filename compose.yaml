@@ -1,0 +1,22 @@
+services:
+
+  backend:
+    build:
+      context: .
+      dockerfile: API/Dockerfile
+    ports:
+      - "5000:8080"
+    volumes:
+      - kvistbjaelkeaps-db:/app/data
+    environment:
+      - Jwt__Key=${JWT_KEY}
+
+  frontend:
+    build:
+      context: ./Client
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+
+volumes:
+  businessesbjerg-db:
