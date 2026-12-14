@@ -1,6 +1,13 @@
 <h1>Business Esbjerg</h1>
 <h2>Brief description of the system and its core functionality</h2>
-<p>This is a holiday management system. It contains the roles <code>Employee</code>, <code>Accountant</code>, <code>Admin</code>. Employees can apply for holiday, see their holiday requests and see whether the requests have been approved/declined. Approved holiday requests will be shown into the system for employees as upcoming holidays. Employees can also see their colleagues holiday and see when public holidays fall. The rules for holiday and holiday periods are presented for employees. Employees can also see how much holiday they have available to use and when these holidays must be used. Furthermore, employees also have a function to see how much holiday they would have on a future date. Accountants can see all holiday requests from employees and approve/decline holiday requests. Admins can change the system settings and when changing a system setting parameter, they can set which date this should come into effect. In this way, old system settings will still be stored with their values used back then, only after the requeted date the system settings will change to using these new values so the old periods are not overwritten. Admins can also perform CRUD operations on Employees witch is viewing, creating, updating and deleting employees. When creating an employee, they can also assign the employee a working schedule.<p>
+<p>This is a holiday management system made for Business Esbjerg since they needed a new system for managing holiday. This holiday management system contains three user roles: <code>Employee</code>, <code>Accountant</code>, <code>Admin</code>. Employees have an overview where they can apply for holiday, see their account balances from weeks 1-5 and week 6 along with account balance rules and also see when public holidays fall.
+Employees also have a page for keeping track of whether their holiday requests have been approved/declined. Approved holiday requests will be shown into the system for employees as upcoming holidays. Employees have the option to request holiday sickness on approved holiday requests. For Employees there is also a seperate page for seeing every employees holiday in the system for all dates, which works as a calender.</p>
+  
+<p>Accountants can see all holiday requests from employees and approve/decline holiday requests. The same they can do with holiday sickess requests. Accountants also have a page for assigning the monthly holiday accrual for weeks 1-5 and week 6 accounts for every employee in the system which will add holiday to all employees' account balances. </p>
+
+<p>Admins have a page where they can perform CRUD operations on Employees, Accountants and Admins whitch is viewing, creating, updating and deleting information. When creating or editing an employee, they can also assign the employee a working schedule.
+  
+<p>Admins also have a page where they can change the system settings and when changing a system setting parameter, they can set which date this should come into effect along with setting new parameters to be used. In this way, old system settings are never rewritten in order to keep track of older system settings.</p>
 
 <h2>To use the program</h2>
 <p>You can use the program in two ways, either you can open the website from this deployed link: <code>LinkToBeInserted</code></p>
@@ -46,13 +53,13 @@
     <tr>
       <td>Charles</td>
       <td>mypassword</td>
-      <td>charles@businessesbjerg.com</td>
+      <td>Charles@businessesbjerg.com</td>
       <td>Employee</td>
     </tr>
     <tr>
       <td>Anders</td>
       <td>mypassword</td>
-      <td>anders@businessesbjerg.com</td>
+      <td>Anders@businessesbjerg.com</td>
       <td>Employee</td>
     </tr>
     <tr>
@@ -64,13 +71,13 @@
     <tr>
       <td>Laurits</td>
       <td>mypassword</td>
-      <td>laurits@businessesbjerg.com</td>
+      <td>Laurits@businessesbjerg.com</td>
       <td>Accountant</td>
     </tr>
     <tr>
       <td>Michael</td>
       <td>mypassword</td>
-      <td>michael@businessesbjerg.com</td>
+      <td>Michael@businessesbjerg.com</td>
       <td>Admin</td>
     </tr>
     </tr>
