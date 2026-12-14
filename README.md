@@ -11,6 +11,7 @@ Employees also have a page for keeping track of whether their holiday requests h
 
 <h2>To use the program</h2>
 <p>You can use the program in two ways, either you can open the website from this deployed link: <code>LinkToBeInserted</code></p>
+<p>Or you can download the project and in the project root terminal, type <code>docker compose up --build</code></p>
 
 <p>You can also run it via docker compose </p>
 
