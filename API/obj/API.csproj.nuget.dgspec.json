@@ -66,6 +66,10 @@
               "target": "Package",
               "version": "[14.8.0, )"
             },
+            "Npgsql": {
+              "target": "Package",
+              "version": "[10.0.4, )"
+            },
             "linq2db": {
               "target": "Package",
               "version": "[6.6.0, )"
@@ -552,7 +556,7 @@
           "dependencies": {
             "linq2db": {
               "target": "Package",
-              "version": "[6.5.1, )"
+              "version": "[6.6.0, )"
             }
           },
           "imports": [

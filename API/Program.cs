@@ -19,20 +19,43 @@ var builder = WebApplication.CreateBuilder(args);
 MappingSchema.Default.SetConverter<DateTime, TimeOnly>(
     dateTime => TimeOnly.FromDateTime(dateTime));
 
-var options = new DataOptions().UseSQLite(Environment.GetEnvironmentVariable("DB") ??"Data Source=dev.db");
+var postgresConnectionString = Environment.GetEnvironmentVariable("POSTGRES_CONNECTION_STRING");
+
+DataOptions options;
+
+if (!string.IsNullOrWhiteSpace(postgresConnectionString))
+{
+    options = new DataOptions().UsePostgreSQL(postgresConnectionString);
+}
+else
+{
+    options = new DataOptions().UseSQLite("Data Source=dev.db");
+}
+
 builder.Services.AddSingleton(new DataOptions<MyDatabaseConnection>(options));
 
-;
 
 builder.Services.AddOpenApiDocument();
 
+
+var frontendUrl = Environment.GetEnvironmentVariable("FRONTEND_URL");
+
+var allowedOrigins = new List<string>
+{
+    "http://localhost:3000"
+};
+
+if (!string.IsNullOrWhiteSpace(frontendUrl))
+{
+    allowedOrigins.Add(frontendUrl);
+}
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
         policy
-            .WithOrigins("http://localhost:3000")
+            .WithOrigins(allowedOrigins.ToArray())
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -409,52 +432,9 @@ if (!db.Admins().Any())
             });
         }
     }
-
-
-    var employees = db.Employees().ToList();
-    var admins = db.Admins().ToList();
-    var accountants = db.Accountants().ToList();
-    var publicHolidays = db.PublicHolidays().ToList();
+    
 
         Console.WriteLine("BusinessEsbjerg program has been started");
-        Console.WriteLine("Employee accounts: ");
-        foreach (var e in employees)
-        {
-            Console.WriteLine(e.Name);
-            Console.WriteLine(e.PasswordHash);
-            Console.WriteLine("");
-        }
-
-        Console.WriteLine("");
-
-        Console.WriteLine("Admin accounts: ");
-        foreach (var a in admins)
-        {
-            Console.WriteLine(a.Name);
-            Console.WriteLine(a.PasswordHash);
-            Console.WriteLine("");
-
-        }
-
-        Console.WriteLine("");
-
-
-        Console.WriteLine("Accountant accounts: ");
-        foreach (var ac in accountants)
-        {
-            Console.WriteLine(ac.Name);
-            Console.WriteLine(ac.PasswordHash);
-            Console.WriteLine("");
-
-        }
-
-        Console.WriteLine("");
-
-        foreach (var h in publicHolidays)
-        {
-            Console.WriteLine(h.Name);
-            Console.WriteLine(h.Date);
-        }
         
     }
 

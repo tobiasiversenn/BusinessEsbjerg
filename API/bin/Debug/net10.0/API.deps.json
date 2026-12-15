@@ -13,6 +13,7 @@
           "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.0",
           "Microsoft.Data.Sqlite": "11.0.0",
           "NSwag.AspNetCore": "14.8.0",
+          "Npgsql": "10.0.4",
           "linq2db": "6.6.0"
         },
         "runtime": {
@@ -214,6 +215,15 @@
             "assemblyVersion": "11.6.2.0",
             "fileVersion": "11.6.2.0",
             "localPath": "NJsonSchema.Yaml.dll"
+          }
+        }
+      },
+      "Npgsql/10.0.4": {
+        "runtime": {
+          "lib/net10.0/Npgsql.dll": {
+            "assemblyVersion": "10.0.4.0",
+            "fileVersion": "10.0.4.0",
+            "localPath": "Npgsql.dll"
           }
         }
       },
@@ -696,6 +706,13 @@
       "sha512": "sha512-oJO09DsmArkJa/gUP6/T/oDcvtncZa2w64goVYcVs6r2+7TSNby+ixC6RJwcq4woKNbJfOLBCgM2N1JKUzfs1w==",
       "path": "njsonschema.yaml/11.6.2",
       "hashPath": "njsonschema.yaml.11.6.2.nupkg.sha512"
+    },
+    "Npgsql/10.0.4": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw==",
+      "path": "npgsql/10.0.4",
+      "hashPath": "npgsql.10.0.4.nupkg.sha512"
     },
     "NSwag.Annotations/14.8.0": {
       "type": "package",

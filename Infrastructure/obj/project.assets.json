@@ -2,10 +2,10 @@
   "version": 4,
   "targets": {
     "net10.0": {
-      "linq2db/6.5.1": {
+      "linq2db/6.6.0": {
         "type": "package",
         "dependencies": {
-          "linq2db.Analyzers": "6.5.1"
+          "linq2db.Analyzers": "6.6.0"
         },
         "compile": {
           "lib/net10.0/linq2db.dll": {
@@ -18,7 +18,7 @@
           }
         }
       },
-      "linq2db.Analyzers/6.5.1": {
+      "linq2db.Analyzers/6.6.0": {
         "type": "package",
         "build": {
           "buildTransitive/linq2db.Analyzers.targets": {}
@@ -27,42 +27,41 @@
     }
   },
   "libraries": {
-    "linq2db/6.5.1": {
-      "sha512": "kti9Ry00fN96JHEmlfGecm2F7S8MGtTOP8D3vfiShSEMlTETSSuZT2V0H6Y9PHImxbNqiGBCZxeoPu2DgMg23w==",
+    "linq2db/6.6.0": {
+      "sha512": "sn8qoy0zjMfbvpDebvhtCpMn190PhYj0WBkhTqtqZT0sDadhohaM3/o4TAC3tRwXgbOi5+iK6PpYopffNfapjg==",
       "type": "package",
-      "path": "linq2db/6.5.1",
+      "path": "linq2db/6.6.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "images/icon.png",
         "lib/net10.0/linq2db.dll",
         "lib/net10.0/linq2db.xml",
+        "lib/net11.0/linq2db.dll",
+        "lib/net11.0/linq2db.xml",
         "lib/net462/linq2db.dll",
         "lib/net462/linq2db.xml",
-        "lib/net8.0/linq2db.dll",
-        "lib/net8.0/linq2db.xml",
-        "lib/net9.0/linq2db.dll",
-        "lib/net9.0/linq2db.xml",
         "lib/netstandard2.0/linq2db.dll",
         "lib/netstandard2.0/linq2db.xml",
-        "linq2db.6.5.1.nupkg.sha512",
+        "linq2db.6.6.0.nupkg.sha512",
         "linq2db.nuspec",
-        "readme.md"
+        "readme.md",
+        "runtimes/browser-wasm/lib/net11.0/linq2db.dll"
       ]
     },
-    "linq2db.Analyzers/6.5.1": {
-      "sha512": "ttsakXkP48Ea4j9OcbfTwL3CMTS6ojAN2q7YDBKh40CiNEyJfA5YgCd28jx5Mfk6ePPM3ph6tSuVCsWFsym1dQ==",
+    "linq2db.Analyzers/6.6.0": {
+      "sha512": "0P5SWSs7d2lhYzCQprw/ZxcqWnctypXwoyQc0ecaQm6Hs3jGijXTjxJpe5Sj6NO+MEsVoimP2jIDOD/4dWb/6g==",
       "type": "package",
-      "path": "linq2db.analyzers/6.5.1",
+      "path": "linq2db.analyzers/6.6.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "analyzers/dotnet/roslyn4.8/cs/LinqToDB.Analyzers.CodeFixes.dll",
-        "analyzers/dotnet/roslyn4.8/cs/LinqToDB.Analyzers.dll",
+        "analyzers/dotnet/roslyn5.0/cs/LinqToDB.Analyzers.CodeFixes.dll",
+        "analyzers/dotnet/roslyn5.0/cs/LinqToDB.Analyzers.dll",
         "build/linq2db.Analyzers.targets",
         "buildTransitive/linq2db.Analyzers.targets",
         "images/icon.png",
-        "linq2db.analyzers.6.5.1.nupkg.sha512",
+        "linq2db.analyzers.6.6.0.nupkg.sha512",
         "linq2db.analyzers.nuspec",
         "readme.md"
       ]
@@ -70,7 +69,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "linq2db >= 6.5.1"
+      "linq2db >= 6.6.0"
     ]
   },
   "packageFolders": {
@@ -120,7 +119,7 @@
         "dependencies": {
           "linq2db": {
             "target": "Package",
-            "version": "[6.5.1, )"
+            "version": "[6.6.0, )"
           }
         },
         "imports": [
