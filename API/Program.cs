@@ -64,7 +64,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<MyDatabaseConnection>();
 builder.Services.AddScoped<IPasswordHasher, Argon2PasswordHasher>();
 
-builder.WebHost.UseUrls("http://localhost:5000");
+builder.WebHost.UseUrls("http://0.0.0.0:8080");
 
 var app = builder.Build();
 
