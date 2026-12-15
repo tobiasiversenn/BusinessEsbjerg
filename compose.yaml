@@ -18,6 +18,8 @@ services:
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
+      environment:
+      - BUN_PUBLIC_API_URL=http://localhost:5000
 
 volumes:
   businessesbjerg-db:
