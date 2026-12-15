@@ -10,6 +10,7 @@ services:
       - businessesbjerg-db:/app/data
     environment:
       - Jwt__Key=${JWT_KEY}
+      - ASPNETCORE_URLS=http://+:8080
 
   frontend:
     build:
