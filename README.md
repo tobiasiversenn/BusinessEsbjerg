@@ -18,7 +18,7 @@ Employees also have a page for keeping track of whether their holiday requests h
 <p>2. Download the project</p>
 <p>3. Open a terminal in the project without going into any folders and type <code>docker compose up --build</code></p>
 <p>Which will start the frontend at: http://localhost:3000/</p>
-<p>And the backend at: http://localhost:5000</p>
+<p>And the backend at: http://localhost:5000/</p>
 <p>For the backend, add /swagger/index.html at the end of the url so the url becomes http://localhost:5000/swagger/index.html in order to see the swagger methods</p>
 
 
