@@ -35,7 +35,7 @@ Employees also have a page for keeping track of whether their holiday requests h
 <h2>Tests</h2>
 <b>Unit and integration tests: xUnit</b>
 <br/>
-<b>Playwright: Playwright</b>
+<b>E2E tests: Playwright</b>
 
 <h2>Deployment</h2>
 <b>Fly.io</b>
