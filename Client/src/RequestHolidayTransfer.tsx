@@ -73,7 +73,7 @@ export function RequestHolidayTransfer(){
 
                             <div className="HolidayBalanceDivContainer">
                                 <p>Holidays available</p>
-                                <p>{currentWeek1To5HolidayBalance?.availableDays?.toFixed(2)
+                                <p>{Number(currentWeek1To5HolidayBalance?.availableDays?.toFixed(2))
                                 } days of holiday to use</p>
                             </div>
 
@@ -97,7 +97,7 @@ export function RequestHolidayTransfer(){
                             <h2>Weeks 6 balance</h2>
                             <div className="HolidayBalanceDivContainer">
                                 <p>Holidays available</p>
-                                <p>{currentWeek6HolidayBalance?.availableHours?.toFixed(2)} hours of holiday to use</p>
+                                <p>{Number(currentWeek6HolidayBalance?.availableHours?.toFixed(2))} hours of holiday to use</p>
                             </div>
 
                             <div className="HolidayBalanceDivContainer">
