@@ -10,13 +10,16 @@ Employees also have a page for keeping track of whether their holiday requests h
 <p>Admins also have a page where they can change the system settings and when changing a system setting parameter, they can set which date this should come into effect along with setting new parameters to be used. In this way, old system settings are never rewritten in order to keep track of older system settings.</p>
 
 <h2>To use the program</h2>
-<p>You can use the program in two ways, either you can open the website from this deployed link: <code>LinkToBeInserted</code></p>
-<p>Or you can download the project and in the project root terminal, type <code>docker compose up --build</code></p>
+<p>Link to deployed system: https://businessesbjerg-client.fly.dev/</code></p>
+<p>Link to backend with swagger methods: https://businessesbjerg-small-lake-4100.fly.dev/swagger/index.html</p>
+
+<p>If you want to run the program locally via docker instead, you can do the following:</p>
+<p>1. Download docker desktop</p>
+<p>2. Download the project</p>
+<p>3. Open a terminal in the project without going into any folders and type <code>docker compose up --build</code></p>
 <p>Which will start the frontend at: http://localhost:3000/</p>
 <p>And the backend at: http://localhost:5000</p>
-<p>To see all the swagger methods (all controller methods) in the program, you can use this link: http://localhost:5000/swagger</p>
-
-<p>You can also run it via docker compose </p>
+<p>For the backend, add /swagger/index.html at the end of the url so the url becomes http://localhost:5000/swagger/index.html in order to see the swagger methods</p>
 
 
 <h2>Technologies used to build the program</h2>
@@ -203,18 +206,6 @@ You can also delete employees which will remove their account, this is used when
   
 Old system setting parameters are not deleted, as they are kept in the database so you can look up system setting parameters that were used previously. When changing the system settings, there is a box below which works to display system settings logs that will display the system setting value that was changed, the new parameter value when this happened and the date it was applied on.</p>
 
-
-
-
-<h3>Supply link for deployed system (API (preferably link directly to swagger) and and client app)</h3>
-<p>To access link to swagger and client app, do the following</p>
-<p>Download the project</p>
-<p>Open a terminal in the root directory (not going into any folders)</p>
-<p>Make sure docker desktop is installed on your computer and docker desktop is running</p>
-<p>Type <code>docker compose up --build</code> in the terminal from the root directory</p>
-<p>Open google, copy and paste these links: </p>
-<p>http://localhost:3000/</p>
-<p>http://localhost:5000/swagger/index.html</p>
 
 <h3>Testing strategy (TDD / TL)</h3>
 <h2>Test last</h2>
