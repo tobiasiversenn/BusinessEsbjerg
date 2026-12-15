@@ -221,7 +221,7 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <h2>Integration tests</h2>
 <p>Integration tests are about testing multiple components together. For integration tests the database is used in testing, alongside with using the controllers methods from the API layer to request information to the database.</p>
 <p>For integrations tests I am testing many of the controllers methods from the API layer, I am testing 11 methods from the API layer here in order to ensure that everything in the program works as intended. I am testing a lot of the most essential methods for the integration tests, although you could test more methods but they are not as significant. All the integration tests have been tested and they all pass.</p>
-<p>To run the integration tests, you must install xUnit</p>
+<p>To run the integration tests, you must install xUnit.</p>
 
 <h2>E2E tests</h2>
 <p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things. This simulation of the user doing some things is written in a programming language. The E2E tests includes 8 E2E tests, which are the following tests:</p>
@@ -234,7 +234,7 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <p>Testing that as an accountant you can approve a holiday request</p>
 <p>Testing as an accountant that you can decline a holiday request</p>
 <p>All the E2E tests have been tested and they all pass</p>
-<h3>In order to run the E2E tests you must navigate to the E2E folder, install playwright, have both the backend and frontend running and write <code>npx playwright test</code> in the terminal from the E2E tests folder</h3>
+<p>In order to run the E2E tests you must navigate to the E2E folder, install playwright, have both the backend and frontend running and write <code>npx playwright test</code> in the terminal from the E2E tests folder</p>
 
 <h3>All the tests can be found in the folders for Unit tests, Integration tests or E2E tests</h3>
 
