@@ -236,7 +236,7 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <p>All the E2E tests have been tested and they all pass</p>
 <p>In order to run the E2E tests you must navigate to the E2E folder, install playwright, have both the backend and frontend running and write <code>npx playwright test</code> in the terminal from the E2E tests folder</p>
 
-<h3>All the tests can be found in the folders for Unit tests, Integration tests or E2E tests</h3>
+<p>All the tests can be found in the folders for Unit tests, Integration tests or E2E tests</p>
 
 
 <h3>You must show a progression of your GitHub Project board (Halfway and at the end)</h3>
