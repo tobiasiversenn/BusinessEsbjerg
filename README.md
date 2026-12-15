@@ -5,7 +5,7 @@ Employees also have a page for keeping track of whether their holiday requests h
   
 <p>Accountants can see all holiday requests from employees and approve/decline holiday requests. The same they can do with holiday sickess requests. Accountants also have a page for assigning the monthly holiday accrual for weeks 1-5 and week 6 accounts for every employee in the system which will add holiday to all employees' account balances. </p>
 
-<p>Admins have a page where they can perform CRUD operations on Employees, Accountants and Admins whitch is viewing, creating, updating and deleting information. When creating or editing an employee, they can also assign the employee a working schedule.
+<p>Admins have a page where they can perform CRUD operations on Employees, Accountants and Admins which is viewing, creating, updating and deleting information. When creating or editing an employee, they can also assign the employee a working schedule.
   
 <p>Admins also have a page where they can change the system settings and when changing a system setting parameter, they can set which date this should come into effect along with setting new parameters to be used. In this way, old system settings are never rewritten in order to keep track of older system settings.</p>
 
