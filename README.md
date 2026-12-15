@@ -14,7 +14,7 @@ Employees also have a page for keeping track of whether their holiday requests h
 <p>Link to backend with swagger methods: https://businessesbjerg-small-lake-4100.fly.dev/swagger/index.html</p>
 
 <p>If you want to run the program locally via docker instead, you can do the following:</p>
-<p>1. Download docker desktop</p>
+<p>1. Download docker desktop and have docker desktop running</p>
 <p>2. Download the project</p>
 <p>3. Open a terminal in the project without going into any folders and type <code>docker compose up --build</code></p>
 <p>Which will start the frontend at: http://localhost:3000/</p>
