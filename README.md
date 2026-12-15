@@ -192,7 +192,7 @@ The GUI to the transfer requests page is set up so you can see the employee that
 <h3>Assign monthly accrual</h3>
 For the accountant page, you have the monthly accrual page where the system loads the current monthly accrual for weeks 1 to 5 and week 6 from the system setting value. 
 At this page, you have a button which will assign the monthly accrual to every employee in the system for both the weeks 1 to 5 account and week 6 account.
-This function should only be used once per month as all employees earn only receive this monthly accrual once per month. This works but if you wanted to make the system better, you could program so this would happen automatically, rather than requiring a human to assign everyone holiday for each month and also introducing a rate limit so an accountant cannot overabuse this.</p>
+This function should only be used once per month as all employees should only receive this monthly accrual once per month. This works but if you wanted to make the system better, you could program so this would happen automatically, rather than requiring a human to assign everyone holiday for each month and also introducing a rate limit so an accountant cannot overabuse this.</p>
 
 
 <h2>Admin page</h2>
