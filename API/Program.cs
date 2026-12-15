@@ -29,7 +29,11 @@ if (!string.IsNullOrWhiteSpace(postgresConnectionString))
 }
 else
 {
-    options = new DataOptions().UseSQLite("Data Source=dev.db");
+    var sqliteConnectionString =
+        Environment.GetEnvironmentVariable("SQLITE_CONNECTION_STRING")
+        ?? "Data Source=dev.db";
+
+    options = new DataOptions().UseSQLite(sqliteConnectionString);
 }
 
 builder.Services.AddSingleton(new DataOptions<MyDatabaseConnection>(options));

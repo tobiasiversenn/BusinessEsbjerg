@@ -50,8 +50,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const getToken = () => token;
 
     async function login(request: LoginRequest): Promise<string> {
-        const response = await fetch("http://localhost:5000/Login", {
-            method: "POST",
+        const response = await fetch(`${process.env.BUN_PUBLIC_API_URL || "http://localhost:5000"}/Login`, {            method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
