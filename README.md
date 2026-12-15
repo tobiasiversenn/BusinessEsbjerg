@@ -149,7 +149,7 @@ Employees also have a page for keeping track of whether their holiday requests h
 <h2>Summarize the current state of the project (what works, known bugs, etc)</h2>
 
 <h2>Login page</h2>
-<p>The login page works. You log in with a username and password and the program then figures out what role your account is tied to and logs you in to either the Employee, accountant or admin page depending on what role your account points to. If a user logs in with a username and password that does not match and exisiting account stored in the database, an error message is shown for the user.</p>
+<p>The login page works. You log in with a username and password and the program then figures out what role your account is tied to and logs you in to either the Employee, accountant or admin page depending on what role your account points to. If a user logs in with a username and password that does not match an exisiting account stored in the database, an error message is shown for the user.</p>
 
 <h2>Employee pages</h2>
 <h3>Request holiday page</h3>
