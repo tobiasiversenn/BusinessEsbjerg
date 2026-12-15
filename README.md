@@ -207,6 +207,14 @@ Old system setting parameters are not deleted, as they are kept in the database 
 
 
 <h3>Supply link for deployed system (API (preferably link directly to swagger) and and client app)</h3>
+<p>To access link to swagger and client app, do the following</p>
+<p>Download the project</p>
+<p>Open a terminal in the root directory (not going into any folders)</p>
+<p>Make sure docker desktop is installed on your computer and docker desktop is running</p>
+<p>Type <code>docker compose up --build</code> in the terminal from the root directory</p>
+<p>Open google, copy and paste these links: </p>
+<p>http://localhost:3000/</p>
+<p>http://localhost:5000/swagger/index.html</p>
 
 <h3>Testing strategy (TDD / TL)</h3>
 <h2>Test last</h2>
