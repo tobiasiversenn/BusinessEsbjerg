@@ -219,8 +219,8 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <p>To run the unit tests, you must install xUnit.</p>
 
 <h2>Integration tests</h2>
-<p>Integration tests are about testing multiple components together. For integration tests the database is used in testing, alongside with using the controllers methods from the API layer to request information to the database.</p>
-<p>For integration tests I am testing many of the controllers methods from the API layer, I am testing 11 methods from the API layer here in order to ensure that everything in the program works as intended. I am testing a lot of the most essential methods for the integration tests, although you could test more methods but they are not as significant. All the integration tests have been tested and they all pass.</p>
+<p>Integration tests are about testing multiple components together. For integration tests the database is used in testing, alongside with using controller methods from the API layer to request information to the database.</p>
+<p>For integration tests I am testing many of the controller methods from the API layer, I am testing 11 methods from the API layer here in order to ensure that everything in the program works as intended. I am testing a lot of the most essential methods for the integration tests, although you could test more methods but they are not as significant. All the integration tests have been tested and they all pass.</p>
 <p>To run the integration tests, you must install xUnit.</p>
 
 <h2>E2E tests</h2>
