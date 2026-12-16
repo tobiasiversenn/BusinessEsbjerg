@@ -224,7 +224,7 @@ For these 2 methods, I am running multiple tests, 8 unit tests in total, on both
 <p>To run the integration tests, you must install xUnit.</p>
 
 <h2>E2E tests</h2>
-<p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things. This simulation of the user doing some things is written in a programming language. The E2E tests includes 8 E2E tests, which are the following tests:</p>
+<p>The program contains E2E tests which are end to end tests. These tests simulates that a user logs in to the application and does some specific things. The E2E tests includes 8 E2E tests, which are the following tests:</p>
 <p>Testing that that the login page can be opened</p>
 <p>Testing that you can login to the application as an employee</p>
 <p>Testing that an incorrect login does not log you into the application</p>
